@@ -1,0 +1,40 @@
+# STORY-214 — Deprecate web/native app builds in CI
+
+🟢 `complete` · [[story|Stories]] · 2026-07-17 · agent · edited 2026-07-18
+
+## Value
+
+As a lazyspec maintainer, CI publishes no binary assets to GitHub releases — releases are immutable (no post-release `--clobber` uploads), and the failing tauri app build is gone. Install path is crates.io (release-plz publish).
+
+## Acceptance Criteria
+
+- AC1: `publish.yml` has no `upload-assets` job — no `cargo tauri build`, no CLI tarball uploads, no `gh release upload --clobber`.
+- AC2: release-plz release + release-PR jobs unchanged; crates.io publish remains the artifact channel.
+- AC3: README no longer advertises release binaries or the native app; notes deprecation.
+- AC4: `app`/`web` cargo features and `src/app`, `src/web`, `src/bin/lazyspec-app.rs` stay in-tree (code deprecated, not deleted).
+
+## Out of scope
+
+Deleting the app/web source code or cargo features — separate decision.
+
+---
+
+## Relations
+
+**Implemented by** — 1/1 complete
+
+- 🟢 [[ITERATION-307|ITERATION-307-remove-release-asset-uploads-and-tauri-build-from-publish-workflow]] Remove release asset uploads and tauri build from publish workflow
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_307["ITERATION-307 Remove release asset uploads and tauri build from publish workflow"]
+  STORY_214["STORY-214 Deprecate web/native app builds in CI"]
+  ITERATION_307 -->|implements| STORY_214
+  style STORY_214 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md) · mirror, do not edit here</sub>

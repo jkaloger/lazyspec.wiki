@@ -1,0 +1,173 @@
+# ITERATION-015 — Test Infrastructure
+
+🟢 `accepted` · [[iteration|Iterations]] · 2026-03-05 · agent · edited 2026-03-27
+
+> **Implements** [[STORY-028|STORY-028-engine-and-cli-quality]] Engine and CLI Quality 🟢
+
+## Problem
+
+17 test files repeat the same setup patterns: create tempdir, create doc directories, write YAML frontmatter fixtures, load Config + Store. There are no shared test helpers. Setup functions like `setup_with_chain`, `setup_app`, `write_doc`, `setup_dirs` exist as file-local copies with slight variations.
+
+## Changes
+
+### Task 1: Create `tests/common/mod.rs` with `TestFixture`
+
+**ACs addressed:** AC-9 (shared helpers in `tests/common/mod.rs` are available)
+
+**Files:**
+- Create: `tests/common/mod.rs`
+
+**What to implement:**
+
+A `TestFixture` struct that encapsulates the three most duplicated test patterns: tempdir + directory creation, writing doc fixtures, and loading Config/Store.
+
+[tests/common/mod.rs#TestFixture @ eee1e75](https://github.com/jkaloger/lazyspec/blob/eee1e75d7e0b2fc3f9dc72c187aebf11298fa3ef/tests/common/mod.rs#L8-L10)
+
+The exact API may need minor adjustments during migration (e.g. adding `tags` parameter to `write_rfc` if tests need it). Discover the real needs during Tasks 2-4 and extend minimally.
+
+**How to verify:**
+```
+cargo test
+```
+No tests use it yet, but it should compile as part of the test crate.
+
+---
+
+### Task 2: Migrate CLI test files (batch 1)
+
+**ACs addressed:** AC-9
+
+**Files:**
+- Modify: `tests/cli_validate_test.rs`
+- Modify: `tests/cli_query_test.rs`
+- Modify: `tests/cli_create_test.rs`
+- Modify: `tests/cli_status_test.rs`
+- Modify: `tests/cli_json_test.rs`
+
+**What to implement:**
+
+Each of these files has inline or file-local setup that creates tempdirs, doc directories, writes fixtures, and loads Config/Store. Replace with `TestFixture`:
+
+- Remove file-local `setup()` functions and inline tempdir/directory creation
+- Add `mod common;` at top of each file
+- Use `common::TestFixture::new()` for setup
+- Use `fixture.write_rfc()`, `fixture.store()`, etc. instead of inline equivalents
+- Keep test assertions and logic unchanged
+
+Example migration pattern:
+```rust
+// Before:
+fn setup() -> (TempDir, Store) {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    fs::create_dir_all(root.join("docs/rfcs")).unwrap();
+    // ... more dirs ...
+    fs::write(root.join("docs/rfcs/RFC-001.md"), "---\n...").unwrap();
+    let config = Config::default();
+    let store = Store::load(root, &config).unwrap();
+    (dir, store)
+}
+
+// After:
+let fixture = common::TestFixture::new();
+fixture.write_rfc("RFC-001.md", "Title", "draft");
+let store = fixture.store();
+```
+
+If any test needs functionality not yet on `TestFixture` (e.g. tags, custom frontmatter), extend `TestFixture` minimally or use `fixture.write_doc()` with raw content.
+
+**How to verify:**
+```
+cargo test cli_validate_test cli_query_test cli_create_test cli_status_test cli_json_test
+```
+All tests must pass with identical behavior.
+
+---
+
+### Task 3: Migrate CLI test files (batch 2)
+
+**ACs addressed:** AC-9
+
+**Files:**
+- Modify: `tests/cli_expanded_validate_test.rs`
+- Modify: `tests/cli_context_test.rs`
+- Modify: `tests/cli_mutate_test.rs`
+- Modify: `tests/cli_link_test.rs`
+
+**What to implement:**
+
+These files have more complex setups (document chains, multi-doc fixtures, specialized helpers like `setup_with_chain`, `setup_two_docs`, `write_doc`). Replace with `TestFixture`:
+
+- `cli_expanded_validate_test.rs`: Has `setup_with_chain(rfc_status, story_status, iter_status)` and `setup_with_two_stories(...)`. Replace with `TestFixture::new()` + `write_rfc` + `write_story` + `write_iteration` calls. The chain-building logic moves from a file-local helper to inline use of fixture methods.
+- `cli_context_test.rs`: Has `setup()` that creates an RFC->Story->Iteration chain. Same pattern.
+- `cli_mutate_test.rs`: Has `write_doc(dir)`. Replace with `fixture.write_rfc(...)`.
+- `cli_link_test.rs`: Has `setup_two_docs(dir)`. Replace with `fixture.write_rfc(...)` x2.
+
+**How to verify:**
+```
+cargo test cli_expanded_validate_test cli_context_test cli_mutate_test cli_link_test
+```
+
+---
+
+### Task 4: Migrate engine and TUI test files
+
+**ACs addressed:** AC-9
+
+**Files:**
+- Modify: `tests/store_test.rs`
+- Modify: `tests/tui_create_form_test.rs`
+- Modify: `tests/tui_submit_form_test.rs`
+- Modify: `tests/tui_delete_dialog_test.rs`
+- Modify: `tests/tui_navigation_test.rs`
+
+**What to implement:**
+
+- `store_test.rs`: Has `setup_test_dir()`. Replace with `TestFixture::new()` + doc writes.
+- `tui_create_form_test.rs`: Has `setup_app()` returning `(TempDir, App)`. Replace tempdir/dir setup with `TestFixture`, keep the `App::new(store)` construction.
+- `tui_submit_form_test.rs`: Has `setup_app_with_rfc()`. Replace with fixture + write_rfc + App construction.
+- `tui_delete_dialog_test.rs`: Has `setup_dirs`, `write_rfc`, `write_story_implementing`, `setup_app_with_rfc`. Replace all with `TestFixture` methods.
+- `tui_navigation_test.rs`: Has `setup_app()` and `setup_app_with_docs()`. Replace with fixture.
+
+Skip `document_test.rs` and `config_test.rs` -- they don't use Store fixtures.
+
+**How to verify:**
+```
+cargo test store_test tui_create_form_test tui_submit_form_test tui_delete_dialog_test tui_navigation_test
+```
+
+## Test Plan
+
+No new tests. The existing 102 tests are the verification. Every test must pass unchanged after migration.
+
+| Test suite | What it verifies | Properties |
+|------------|-----------------|------------|
+| All 102 existing tests | Behavior preserved after fixture migration | Fast, Isolated, Deterministic |
+
+## Notes
+
+- `document_test.rs` and `config_test.rs` don't use Store fixtures, so they're excluded from migration.
+- If `TestFixture` needs to grow during migration (e.g. adding a `tags` parameter), extend it in the task that discovers the need.
+- `cli_init_test.rs` creates a tempdir but doesn't use doc directories or Store -- may not benefit from `TestFixture`. Migrate only if it simplifies the test.
+
+---
+
+## Relations
+
+**Implements**
+
+- 🟢 [[STORY-028|STORY-028-engine-and-cli-quality]] Engine and CLI Quality
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_015["ITERATION-015 Test Infrastructure"]
+  STORY_028["STORY-028 Engine and CLI Quality"]
+  ITERATION_015 -->|implements| STORY_028
+  style ITERATION_015 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/iterations/ITERATION-015-test-infrastructure.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-015-test-infrastructure.md) · mirror, do not edit here</sub>

@@ -1,0 +1,110 @@
+# STORY-008 — Delete Confirmation Dialog
+
+🟢 `accepted` · [[story|Stories]] · 2026-03-05 · jkaloger · edited 2026-03-27
+[[#tui|Tag-tui]] [[#deletion|Tag-deletion]] [[#modal|Tag-modal]]
+
+> **Implements** [[RFC-004|RFC-004-tui-document-deletion]] TUI Document Deletion 🟢
+
+## Context
+
+The TUI currently supports document creation but not deletion. Users must drop to the CLI to remove documents, breaking their browsing flow. This story adds a confirmation dialog that lets users delete a selected document without leaving the TUI, while surfacing any documents that reference the target so users understand the impact.
+
+## Acceptance Criteria
+
+### AC1: Open delete dialog
+
+**Given** a document is selected in the DocList panel
+**When** the user presses `d`
+**Then** a centered confirmation dialog appears showing the document's title
+
+### AC2: Show referencing documents
+
+**Given** the delete dialog is open for a document that other documents reference
+**When** the dialog renders
+**Then** the referencing documents and their relation types are listed in the dialog
+
+### AC3: No references
+
+**Given** the delete dialog is open for a document with no incoming references
+**When** the dialog renders
+**Then** the references section is omitted
+
+### AC4: Confirm deletion
+
+**Given** the delete dialog is open
+**When** the user presses `Enter`
+**Then** the document file is removed from disk and the store updates to reflect the removal
+
+### AC5: Cancel deletion
+
+**Given** the delete dialog is open
+**When** the user presses `Esc`
+**Then** the dialog closes and no file is modified
+
+### AC6: Selection adjustment
+
+**Given** a document has just been deleted
+**When** the document list re-renders
+**Then** the selection index stays in bounds (moves up if the deleted item was last in the list)
+
+### AC7: No document selected
+
+**Given** the DocList panel is focused but empty (no documents of this type exist)
+**When** the user presses `d`
+**Then** nothing happens
+
+### AC8: Dialog blocks other input
+
+**Given** the delete dialog is open
+**When** the user presses any key other than `Enter` or `Esc`
+**Then** the keypress is ignored
+
+## Scope
+
+### In Scope
+
+- Delete confirmation modal overlay
+- Keybinding (`d`) from the DocList panel
+- Reference lookup and display
+- Delegation to existing `cli::delete::run()`
+- Selection index adjustment after deletion
+
+### Out of Scope
+
+- Bulk/multi-document deletion
+- Undo/trash (deletion is permanent, recoverable via git only)
+- Cleaning up stale references in other documents after deletion
+
+---
+
+## Relations
+
+**Implemented by** — 0/1 complete
+
+- 🟢 [[ITERATION-004|ITERATION-004-delete-confirmation-dialog]] Delete Confirmation Dialog
+
+**Implements**
+
+- 🟢 [[RFC-004|RFC-004-tui-document-deletion]] TUI Document Deletion
+
+**Related to**
+
+- 🟡 [[SPEC-016|SPEC-016-tui-document-operations]] TUI Document Operations
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_004["ITERATION-004 Delete Confirmation Dialog"]
+  RFC_004["RFC-004 TUI Document Deletion"]
+  SPEC_016["SPEC-016 TUI Document Operations"]
+  STORY_008["STORY-008 Delete Confirmation Dialog"]
+  STORY_008 -->|implements| RFC_004
+  ITERATION_004 -->|implements| STORY_008
+  SPEC_016 -->|related-to| STORY_008
+  style STORY_008 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/stories/STORY-008-delete-confirmation-dialog.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-008-delete-confirmation-dialog.md) · mirror, do not edit here</sub>

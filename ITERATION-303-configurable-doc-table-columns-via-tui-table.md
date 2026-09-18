@@ -1,0 +1,57 @@
+# ITERATION-303 — Configurable doc-table columns via tui.table
+
+🟢 `complete` · [[iteration|Iterations]] · 2026-07-17 · agent · edited 2026-07-17
+
+> **Implements** [[STORY-216|STORY-216-customisable-columns-in-the-types-view-doc-table]] Customisable columns in the types view doc table 🟢
+
+## Objective
+
+`[tui.table] columns` config drives types-view doc table; defaults match today.
+
+## Satisfies
+
+[[STORY-216|STORY-216-customisable-columns-in-the-types-view-doc-table]] AC1–AC5.
+
+## Context
+
+- Touch: `src/tui/views/panels.rs:263` (`doc_table_widths` — fixed 7), header `panels.rs:860-868`, `DocCellWidths` `panels.rs:341-363`
+- Copy pattern: `GraphConfig` (`src/engine/config.rs:489-495`), `graph_column_cell` (`panels.rs:1711-1721` — unknown id = custom attr name)
+
+## Tasks
+
+1. `TableConfig` in `UiConfig`: `columns: Vec<String>`, default `["status", "tags", "provenance"]` (today's set). `[tui.table]` TOML.
+2. Doc table render: fixed gutter/tree/ID/DOC + configured columns. Column cell resolution shared w/ `graph_column_cell` (extract helper — two uses now).
+3. Width calc: dynamic per configured column count.
+4. `config --json` exposes; `config_write` round-trips. Round-trip test.
+5. README: `[tui.table]` block.
+6. Tests: default render unchanged, custom attr column shows value. `cargo test`.
+
+## Out of scope
+
+Interactive column toggle. Per-type columns. Graph view (already configurable).
+
+## Verification
+
+`cargo test`. Manual: no config → identical table; `columns = ["status", "priority"]` → attr column renders.
+
+---
+
+## Relations
+
+**Implements**
+
+- 🟢 [[STORY-216|STORY-216-customisable-columns-in-the-types-view-doc-table]] Customisable columns in the types view doc table
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_303["ITERATION-303 Configurable doc-table columns via tui.table"]
+  STORY_216["STORY-216 Customisable columns in the types view doc table"]
+  ITERATION_303 -->|implements| STORY_216
+  style ITERATION_303 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/iterations/ITERATION-303-configurable-doc-table-columns-via-tui-table.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-303-configurable-doc-table-columns-via-tui-table.md) · mirror, do not edit here</sub>

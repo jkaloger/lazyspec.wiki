@@ -1,0 +1,54 @@
+# STORY-237 — Post and read comments live via a git-ref store
+
+⚫ `rejected` · [[story|Stories]] · 2026-07-21 · jack · edited 2026-07-22
+
+> **Implements** [[RFC-060|RFC-060-comment-layer-documents-as-a-blackboard-for-agent-orchestration]] ~~Comment layer: attributed append-only annotations on documents~~ ⚫
+
+## Story
+
+As an agent (or a human working fast), I want to post and read comments through a low-latency local git-ref store, so that rapid chatter is conflict-free and lock-free without committing a file per note.
+
+This is the second concrete comment store, and it is what justifies extracting the `CommentStore` trait (convention principle 6: indirection when there are two concrete uses). Reuses the reservation-ref / lease machinery already in the codebase.
+
+## Scope
+
+- `CommentStore` trait extracted (`append`, `thread`, `since`) with the filesystem impl refactored behind it and a new git-ref impl added.
+- Git-ref impl: body → `git hash-object -w` (immutable blob); pointer → `refs/lazyspec/comments/<doc>/<ulid>`. `git update-ref` old-value check as atomic compare-and-swap for optimistic concurrency.
+- `comment_store` config: project default plus optional per-type override, values `filesystem | git-ref` (remote adapters are their own stories).
+- `comment add` / `comments` work unchanged against whichever store is configured.
+
+Out of scope: `fetch` materialization to markdown (next story); `--since`; remote adapters; TUI/web.
+
+## Acceptance Criteria
+
+- **Given** `comment_store = "git-ref"`, **when** I run `comment add <doc> --body "x"`, **then** a blob is written and a ref under `refs/lazyspec/comments/<doc>/` points at it — with no commit and no branch pollution.
+- **Given** two concurrent writers to the same thread, **then** the `update-ref` CAS yields exactly one winner per ref and neither corrupts the other — distinct ULIDs never contend.
+- **Given** `comment_store = "git-ref"`, **when** I run `comments <doc> --json`, **then** the folded thread is rendered via `git cat-file` (comments are not files on disk in this store).
+- **Given** a per-type `comment_store` override, **then** that type's documents use the overriding store while others use the project default.
+- The engine fold is store-agnostic — the same fold serves filesystem and git-ref.
+
+## Notes
+
+Trade-off: git-ref comments are opaque (not `cat`-able) and GitHub rejects pushes to `refs/lazyspec/*` — so this store is local / self-hosted / bare-remote. Cross-host sharing is the `fetch`-materialize story.
+
+---
+
+## Relations
+
+**Implements**
+
+- ⚫ [[RFC-060|RFC-060-comment-layer-documents-as-a-blackboard-for-agent-orchestration]] ~~Comment layer: attributed append-only annotations on documents~~
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  RFC_060["RFC-060 Comment layer: attributed append-only annotations on documents"]
+  STORY_237["STORY-237 Post and read comments live via a git-ref store"]
+  STORY_237 -->|implements| RFC_060
+  style STORY_237 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/stories/STORY-237-post-and-read-comments-live-via-a-git-ref-store.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-237-post-and-read-comments-live-via-a-git-ref-store.md) · mirror, do not edit here</sub>

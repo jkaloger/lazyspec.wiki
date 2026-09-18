@@ -1,0 +1,62 @@
+# STORY-246 — Link ordinary relations on GitHub-authored issues
+
+🟡 `draft` · [[story|Stories]] · 2026-07-24 · jkaloger · edited 2026-07-27
+
+> **Related to** [[BUG-014|BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment]] ordinary relation link fails on github issue without lazyspec body comment ⚪
+
+## Problem
+
+As a user linking docs, I can't add an ordinary relation (`related-to`, `supersedes`, …) to a github-issues doc whose issue was authored directly on GitHub. The remote body has no lazyspec HTML comment, and the body-merge write path (`GithubIssuesStore::merge_relation_to_remote`) hard-fails on `issue_body::deserialize`:
+
+```
+$ lazyspec link PARENT-88 related-to PARENT-64
+Error: no lazyspec HTML comment found in issue body
+```
+
+The link aborts before the remote write and before the cache mirror, so the relation exists nowhere — Relations tab and `context` show nothing. Native relations (sub-issue, dependency, milestone) work on the same issues because they bypass the body, which disguises the failure as "related-to doesn't show up". The fetch side already tolerates comment-less bodies (`parse_issue` falls back to synthesized meta); the write side doesn't. Root cause in [[BUG-014|BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment]].
+
+## Goal
+
+Linking or unlinking an ordinary relation on any github-issues doc succeeds regardless of whether the remote body carries a lazyspec comment. The first lazyspec write **adopts** a GitHub-authored issue: it writes the lazyspec comment with the merged relation and preserves the entire pre-existing body as prose beneath it. Behaviour is identical from CLI `link`/`unlink` and the TUI link editor (both share `ops::link`).
+
+## Design
+
+In `merge_relation_to_remote` (src/engine/store_dispatch.rs), when `issue_body::deserialize` fails, fall back the way `parse_issue` (src/engine/issue_cache.rs) does: synthesize `DocMeta` from the remote issue's fields (title, labels → type/tags, open/closed → lifecycle status, created date, empty `related`), and treat the whole remote body as prose. Then apply the relation delta and serialize as normal. Extract the fallback shared with `parse_issue` only if it falls out naturally — two call sites justify it (convention principle 6).
+
+Out of scope: the clickup merge path and `push_cache`/`check_lock` — audit them for the same failure class and file follow-ups if affected, but don't bundle fixes here.
+
+## Acceptance Criteria
+
+- [ ] Given a github-issues doc whose remote body is empty or prose-only (no lazyspec comment), when I `lazyspec link <doc> related-to <other>`, then the link succeeds, the remote body gains a lazyspec comment carrying the relation, and the relation appears in `context --json` and the TUI Relations tab.
+- [ ] Given that adopted issue, when I `lazyspec unlink` the same relation, then the unlink succeeds and the relation is removed from the remote comment and the cache.
+- [ ] Given a remote body with pre-existing prose and no comment, when the first ordinary link lands, then the prose is preserved verbatim beneath the new comment.
+- [ ] Native-relation link/unlink behaviour is unchanged.
+- [ ] Full check green: `cargo fmt --check`, `cargo clippy`, `cargo test`.
+
+---
+
+## Relations
+
+**Implemented by** — 1/1 complete
+
+- 🟢 [[ITERATION-349|ITERATION-349-adopt-comment-less-github-issue-body-on-ordinary-relation-merge]] Adopt comment-less github issue body on ordinary relation merge
+
+**Related to**
+
+- ⚪ [[BUG-014|BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment]] ordinary relation link fails on github issue without lazyspec body comment
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  BUG_014["BUG-014 ordinary relation link fails on github issue without lazyspec body comment"]
+  ITERATION_349["ITERATION-349 Adopt comment-less github issue body on ordinary relation merge"]
+  STORY_246["STORY-246 Link ordinary relations on GitHub-authored issues"]
+  STORY_246 -->|related-to| BUG_014
+  ITERATION_349 -->|implements| STORY_246
+  style STORY_246 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/stories/STORY-246-link-ordinary-relations-on-github-authored-issues.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-246-link-ordinary-relations-on-github-authored-issues.md) · mirror, do not edit here</sub>

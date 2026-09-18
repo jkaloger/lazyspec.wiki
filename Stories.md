@@ -1,0 +1,311 @@
+# Stories
+
+Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+
+**🟡 draft**
+
+- 🟡 [[STORY-014|STORY-014-metrics-mode]] Metrics Mode
+- 🟡 [[STORY-018|STORY-018-validation-indicators]] Validation Indicators
+- 🟡 [[STORY-025|STORY-025-tree-view]] Tree View
+- 🟡 [[STORY-026|STORY-026-summary-view]] Summary View
+- 🟡 [[STORY-027|STORY-027-bulk-update]] Bulk Update
+- 🟡 [[STORY-032|STORY-032-mode-aware-help-overlay]] Mode-Aware Help Overlay
+- 🟡 [[STORY-033|STORY-033-direct-mode-switching]] Direct Mode Switching
+- 🟡 [[STORY-035|STORY-035-tui-rendering-consolidation]] TUI Rendering Consolidation
+- 🟡 [[STORY-043|STORY-043-cli-create-for-folder-based-documents]] CLI create for folder-based documents
+- 🟡 [[STORY-050|STORY-050-tag-editor-with-autocomplete]] Tag editor with autocomplete
+- 🟡 [[STORY-072|STORY-072-cli-spinners-for-git-remote-operations]] CLI spinners for git remote operations
+- 🟡 [[STORY-086|STORY-086-certification-workflow]] Certification Workflow
+- 🟡 [[STORY-087|STORY-087-drift-detection-and-signals]] Drift Detection and Signals
+- 🟡 [[STORY-089|STORY-089-relationship-model-and-coverage-advisories]] Relationship Model and Coverage Advisories
+- 🟡 [[STORY-090|STORY-090-skill-and-workflow-updates]] Skill and Workflow Updates
+- 🟡 [[STORY-099|STORY-099-cross-backend-relationship-resolution]] Cross-backend relationship resolution
+- 🟡 [[STORY-163|STORY-163-route-fetch-warnings-to-the-tui-warnings-panel]] Route fetch warnings to the TUI warnings panel
+- 🟡 [[STORY-246|STORY-246-link-ordinary-relations-on-github-authored-issues]] Link ordinary relations on GitHub-authored issues
+- 🟡 [[STORY-263|STORY-263-declare-edges-from-the-configure-type-write-steps]] Declare edges from the configure-type write steps
+- 🟡 [[STORY-264|STORY-264-structure-unsatisfied-edge-findings-in-validate-json]] Structure unsatisfied-edge findings in validate --json
+- 🟡 [[STORY-278|STORY-278-decide-the-fate-of-the-staleness-age-short-circuit]] Decide the fate of the staleness age short-circuit
+- 🟡 [[STORY-279|STORY-279-make-the-test-support-seams-cheap-to-use]] Make the test-support seams cheap to use
+- 🟡 [[STORY-285|STORY-285-route-agent-edits-through-the-cli-and-inject-their-specs]] Route agent edits through the CLI and inject their specs
+- 🟡 [[STORY-286|STORY-286-ask-next-what-to-do-with-a-document]] Ask next what to do with a document
+- 🟡 [[STORY-287|STORY-287-see-findings-for-the-document-i-just-changed]] See findings for the document I just changed
+- 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
+- 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
+
+**🟣 review**
+
+- 🟣 [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph
+
+**🟢 accepted**
+
+- 🟢 [[STORY-001|STORY-001-document-model-and-store]] Document Model and Store
+- 🟢 [[STORY-002|STORY-002-cli-commands]] CLI Commands
+- 🟢 [[STORY-003|STORY-003-tui-dashboard]] TUI Dashboard
+- 🟢 [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types
+- 🟢 [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills
+- 🟢 [[STORY-006|STORY-006-create-form-ui-and-input-handling]] Create Form UI and Input Handling
+- 🟢 [[STORY-007|STORY-007-document-creation-on-submit]] Document Creation on Submit
+- 🟢 [[STORY-008|STORY-008-delete-confirmation-dialog]] Delete Confirmation Dialog
+- 🟢 [[STORY-009|STORY-009-flat-navigation-model]] Flat Navigation Model
+- 🟢 [[STORY-010|STORY-010-read-only-relations-tab]] Read-Only Relations Tab
+- 🟢 [[STORY-011|STORY-011-simplified-border-highlighting]] Simplified Border Highlighting
+- 🟢 [[STORY-012|STORY-012-mode-system-and-view-switching]] Mode System and View Switching
+- 🟢 [[STORY-013|STORY-013-filters-mode]] Filters Mode
+- 🟢 [[STORY-015|STORY-015-graph-mode]] Graph Mode
+- 🟢 [[STORY-016|STORY-016-status-picker]] Status Picker
+- 🟢 [[STORY-017|STORY-017-open-in-editor]] Open in Editor
+- 🟢 [[STORY-019|STORY-019-context-command]] Context Command
+- 🟢 [[STORY-020|STORY-020-status-command]] Status Command
+- 🟢 [[STORY-021|STORY-021-json-everywhere]] JSON Everywhere
+- 🟢 [[STORY-023|STORY-023-styled-cli-output]] Styled CLI Output
+- 🟢 [[STORY-028|STORY-028-engine-and-cli-quality]] Engine and CLI Quality
+- 🟢 [[STORY-029|STORY-029-tui-test-coverage]] TUI Test Coverage
+- 🟢 [[STORY-030|STORY-030-validate-ignore-flag]] Validate-Ignore Flag
+- 🟢 [[STORY-031|STORY-031-subfolder-document-discovery]] Subfolder Document Discovery
+- 🟢 [[STORY-034|STORY-034-frontmatter-utility-extraction]] Frontmatter Utility Extraction
+- 🟢 [[STORY-036|STORY-036-yagni-dead-code-removal]] YAGNI Dead Code Removal
+- 🟢 [[STORY-037|STORY-037-config-driven-type-definitions]] Config-driven type definitions
+- 🟢 [[STORY-038|STORY-038-config-driven-validation-rules]] Config-driven validation rules
+- 🟢 [[STORY-039|STORY-039-propagate-types-through-cli]] Propagate types through CLI and TUI
+- 🟢 [[STORY-040|STORY-040-child-document-discovery]] Child document discovery
+- 🟢 [[STORY-041|STORY-041-cli-child-document-support]] CLI child document support
+- 🟢 [[STORY-042|STORY-042-tui-expandable-tree-nodes]] TUI expandable tree nodes
+- 🟢 [[STORY-044|STORY-044-store-parse-error-collection]] Store parse error collection
+- 🟢 [[STORY-045|STORY-045-frontmatter-fix-command]] Frontmatter fix command
+- 🟢 [[STORY-046|STORY-046-tui-warnings-panel]] TUI warnings panel
+- 🟢 [[STORY-047|STORY-047-table-widget-for-document-list]] Table widget for document list
+- 🟢 [[STORY-048|STORY-048-scroll-padding-and-half-page-navigation]] Scroll padding and half-page navigation
+- 🟢 [[STORY-049|STORY-049-scrollbar-for-focused-views]] Scrollbar for focused views
+- 🟢 [[STORY-052|STORY-052-agent-management-screen]] Agent management screen
+- 🟢 [[STORY-054|STORY-054-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
+- 🟢 [[STORY-055|STORY-055-ref-parsing-and-expansion-pipeline]] Ref parsing and expansion pipeline
+- 🟢 [[STORY-056|STORY-056-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
+- 🟢 [[STORY-057|STORY-057-rendering-integration]] Rendering integration
+- 🟢 [[STORY-058|STORY-058-ref-expansion-hardening-and-performance]] Ref expansion hardening and performance
+- 🟢 [[STORY-059|STORY-059-conflict-detection-and-renumbering]] Conflict detection and renumbering
+- 🟢 [[STORY-060|STORY-060-reference-cascade]] Reference cascade
+- 🟢 [[STORY-061|STORY-061-graceful-degradation-for-duplicate-ids]] Graceful degradation for duplicate IDs
+- 🟢 [[STORY-062|STORY-062-validation-diagnostic-for-duplicate-ids]] Validation diagnostic for duplicate IDs
+- 🟢 [[STORY-063|STORY-063-diagram-rendering-pipeline]] Diagram rendering pipeline
+- 🟢 [[STORY-064|STORY-064-sqids-numbering-and-config]] Sqids numbering and config
+- 🟢 [[STORY-065|STORY-065-id-resolution-for-mixed-formats]] ID resolution for mixed formats
+- 🟢 [[STORY-066|STORY-066-fix-numbering-format-conversion]] Fix numbering format conversion
+- 🟢 [[STORY-067|STORY-067-gfm-extensions-for-markdown-preview]] GFM extensions for markdown preview
+- 🟢 [[STORY-068|STORY-068-universal-id-resolution]] Universal ID Resolution
+- 🟢 [[STORY-069|STORY-069-tui-link-editor]] TUI Link Editor
+- 🟢 [[STORY-070|STORY-070-shell-completions]] Shell Completions
+- 🟢 [[STORY-071|STORY-071-progress-aware-reservation-api]] Progress-aware reservation API
+- 🟢 [[STORY-073|STORY-073-tui-async-document-creation]] TUI async document creation
+- 🟢 [[STORY-074|STORY-074-core-reservation-mechanism]] Core reservation mechanism
+- 🟢 [[STORY-075|STORY-075-reserved-numbering-config-and-validation]] Reserved numbering config and validation
+- 🟢 [[STORY-076|STORY-076-reservation-management]] Reservation management
+- 🟢 [[STORY-077|STORY-077-git-status-gutter-in-main-document-list]] Git status gutter in main document list
+- 🟢 [[STORY-078|STORY-078-git-status-gutter-in-search-and-filtered-views]] Git status gutter in search and filtered views
+- 🟢 [[STORY-079|STORY-079-engine-safety-and-error-propagation]] Engine Safety and Error Propagation
+- 🟢 [[STORY-080|STORY-080-dry-consolidation]] DRY Consolidation
+- 🟢 [[STORY-081|STORY-081-tui-nesting-naming-and-module-splits]] TUI Nesting, Naming, and Module Splits
+- 🟢 [[STORY-082|STORY-082-cli-fix-module-restructure]] CLI Fix Module Restructure
+- 🟢 [[STORY-083|STORY-083-engine-module-splits]] Engine Module Splits
+- 🟢 [[STORY-084|STORY-084-solid-refactors]] SOLID Refactors
+- 🟢 [[STORY-085|STORY-085-blob-pinning-with-semantic-hashing]] Blob Pinning with Semantic Hashing
+- 🟢 [[STORY-088|STORY-088-spec-document-type-and-migration]] Spec Document Type and Migration
+- 🟢 [[STORY-091|STORY-091-story-to-spec-migration-and-create-scaffolding]] Spec Create Scaffolding and Story Linking
+- 🟢 [[STORY-092|STORY-092-id-based-relationship-targets]] ID-based relationship targets
+- 🟢 [[STORY-093|STORY-093-issue-body-format-and-parsing]] Issue body format and parsing
+- 🟢 [[STORY-094|STORY-094-gh-cli-integration-layer]] gh CLI integration layer
+- 🟢 [[STORY-095|STORY-095-issue-crud-and-store-dispatch]] Issue CRUD and store dispatch
+- 🟢 [[STORY-096|STORY-096-hybrid-cache-and-fetch]] Hybrid cache and fetch
+- 🟢 [[STORY-097|STORY-097-github-issues-config-init-and-setup]] GitHub Issues config init and setup
+- 🟢 [[STORY-098|STORY-098-github-issues-tui-integration]] GitHub Issues TUI integration
+- 🟢 [[STORY-100|STORY-100-cli-body-editing-for-github-issues-documents]] CLI body editing for github-issues documents
+- 🟢 [[STORY-101|STORY-101-default-convention-and-dictum-content]] Default Convention and Dictum Content
+- 🟢 [[STORY-102|STORY-102-convention-cli-subcommand]] Convention CLI Subcommand
+- 🟢 [[STORY-103|STORY-103-singleton-and-parent-type-constraints]] Singleton and Parent Type Constraints
+- 🟢 [[STORY-104|STORY-104-skill-and-hook-integration]] Skill and Hook Integration
+- 🟢 [[STORY-105|STORY-105-status-bar-widget-and-default-components]] Status bar widget and default components
+- 🟢 [[STORY-106|STORY-106-git-branch-search-and-type-filter-components]] Git branch, search, and type filter components
+- 🟢 [[STORY-107|STORY-107-status-bar-configuration]] Status bar configuration
+- 🟢 [[STORY-108|STORY-108-gitrefops-trait-and-lease-engine]] GitRefOps trait and lease engine
+- 🟢 [[STORY-109|STORY-109-git-ref-storage-backend]] Git-ref storage backend
+- 🟢 [[STORY-110|STORY-110-engine-support-for-provenance-frontmatter]] Engine support for provenance frontmatter
+- 🟢 [[STORY-111|STORY-111-cli-provenance-subcommand]] CLI provenance subcommand
+- 🟢 [[STORY-112|STORY-112-tui-provenance-column-and-detail]] TUI provenance column and detail
+- 🟢 [[STORY-113|STORY-113-tui-provenance-add-affordance]] TUI provenance add affordance
+- 🟢 [[STORY-115|STORY-115-expandable-document-list-rows]] Expandable document list rows
+- 🟢 [[STORY-116|STORY-116-markdown-newline-preservation]] Markdown newline preservation
+- 🟢 [[STORY-117|STORY-117-gfm-table-multi-line-cells]] GFM table multi-line cells
+- 🟢 [[STORY-118|STORY-118-ci-workflow]] CI workflow
+- 🟢 [[STORY-119|STORY-119-nix-flake]] Nix flake
+- 🟢 [[STORY-120|STORY-120-claude-code-lease-hooks-and-heartbeat-throttle]] Claude Code lease hooks and heartbeat throttle
+- 🟢 [[STORY-121|STORY-121-inverse-relationship-aliases-for-link-and-unlink]] Inverse relationship aliases for link and unlink
+- 🟢 [[STORY-122|STORY-122-multi-parent-context-graph-and-depth-n-hydration]] Multi-parent context graph and depth-N hydration
+- 🟢 [[STORY-123|STORY-123-tui-graph-view-consumes-unified-context-resolution]] TUI graph view consumes unified context resolution
+- 🟢 [[STORY-124|STORY-124-tui-relations-tab-consumes-unified-context-resolution]] TUI relations tab consumes unified context resolution
+- 🟢 [[STORY-125|STORY-125-strict-config-driven-document-types]] Strict config-driven document types
+- 🟢 [[STORY-126|STORY-126-relationship-vocabulary-as-config]] Relationship vocabulary as config
+- 🟢 [[STORY-127|STORY-127-init-writes-relationships-and-rules]] init writes relationships and rules
+- 🟢 [[STORY-128|STORY-128-fix-config-migration]] fix --config migration
+- 🟢 [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation
+- 🟢 [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions
+- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
+- 🟢 [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] Interactive agent run mode with configurable command
+- 🟢 [[STORY-137|STORY-137-settings-view-mode-and-read-only-config-display]] Settings view mode and read-only config display
+- 🟢 [[STORY-138|STORY-138-reloadable-session-config-and-config-file-watching]] Reloadable session config and config-file watching
+- 🟢 [[STORY-139|STORY-139-inline-scalar-config-editing-with-atomic-save]] Inline scalar config editing with atomic save
+- 🟢 [[STORY-140|STORY-140-config-dependency-auto-scaffolding]] Config dependency auto-scaffolding
+- 🟢 [[STORY-141|STORY-141-settings-collection-management]] Settings collection management
+- 🟢 [[STORY-142|STORY-142-document-impact-guard-on-type-field-changes]] Document-impact guard on type field changes
+- 🟢 [[STORY-143|STORY-143-settings-interface-category-and-status-bar-ordering]] Settings Interface category and status bar ordering
+- 🟢 [[STORY-144|STORY-144-consistent-settings-rendering-and-interaction]] Consistent settings rendering and interaction
+- 🟢 [[STORY-145|STORY-145-config-axes-status-dag-and-transition-enforcement]] Config axes, status DAG, and transition enforcement
+- 🟢 [[STORY-146|STORY-146-config-introspection-and-mutation-cli]] Config introspection and mutation CLI
+- 🟢 [[STORY-147|STORY-147-generic-verb-skills-and-skills-install]] Generic verb skills and skills install
+- 🟢 [[STORY-148|STORY-148-enriched-templates-and-init-materialization]] Enriched templates and init materialization
+- 🟢 [[STORY-149|STORY-149-configure-type-meta-skill]] Configure-type meta-skill
+- 🟢 [[STORY-150|STORY-150-custom-frontmatter-attribute-schema-capture-and-validation]] Custom frontmatter attribute schema, capture, and validation
+- 🟢 [[STORY-151|STORY-151-engine-anchored-forest-and-context-json-anchor]] Engine anchored forest and context --json --anchor
+- 🟢 [[STORY-152|STORY-152-expose-document-attributes-in-show-and-status-json]] Expose document attributes in show and status --json
+- 🟢 [[STORY-153|STORY-153-graph-view-pivot-sidebar-for-anchor-type-selection]] Graph view pivot sidebar for anchor type selection
+- 🟢 [[STORY-154|STORY-154-graph-view-nested-table-with-config-columns-and-sort]] Graph view nested table with config columns and sort
+- 🟢 [[STORY-168|STORY-168-milestone-related-issues-surfaced-in-frontmatter]] Milestone related-issues surfaced in frontmatter
+- 🟢 [[STORY-169|STORY-169-config-driven-context-traversal]] Config-driven context traversal
+- 🟢 [[STORY-171|STORY-171-constrain-relation-vocabulary-by-store-for-github-milestones]] Constrain relation vocabulary by store for github-milestones
+- 🟢 [[STORY-181|STORY-181-github-oauth-read-gate-membership-check-session-cookies-flip-bind-to-hosted]] GitHub OAuth read gate, membership check, session cookies; flip bind to hosted
+- 🟢 [[STORY-206|STORY-206-tag-add-and-remove-commands]] Tag add and remove commands
+- 🟢 [[STORY-252|STORY-252-read-hydra-interviews-as-documents]] Read hydra interviews as documents
+- 🟢 [[STORY-253|STORY-253-trace-a-document-back-to-the-interview-that-produced-it]] Trace a document back to the interview that produced it
+
+**🔵 in-progress**
+
+- 🔵 [[STORY-129|STORY-129-engine-fuzzy-matcher-and-ranked-search]] Engine fuzzy matcher and ranked search
+- 🔵 [[STORY-130|STORY-130-tui-fuzzy-filter-with-match-highlight]] TUI fuzzy filter with match highlight
+- 🔵 [[STORY-131|STORY-131-cli-search-ranking-and-score-output]] CLI search ranking and score output
+- 🔵 [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] App in-process protocol bridge: Tauri custom scheme over the web router
+- 🔵 [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents
+- 🔵 [[STORY-187|STORY-187-app-live-reload-via-a-web-reachable-file-watcher]] App live reload via a web-reachable file watcher
+- 🔵 [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle
+- 🔵 [[STORY-244|STORY-244-github-native-blocks-blocked-by-via-issue-dependencies]] GitHub-native blocks/blocked-by via issue dependencies
+
+**🟢 complete**
+
+- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
+- 🟢 [[STORY-155|STORY-155-graphql-layer-and-cached-schema-snapshot]] GraphQL layer and cached schema snapshot
+- 🟢 [[STORY-156|STORY-156-attribute-write-path-and-github-attribute-round-trip]] Attribute write path and github attribute round-trip
+- 🟢 [[STORY-157|STORY-157-native-issue-type-as-document-attribute]] Native issue-type as document attribute
+- 🟢 [[STORY-158|STORY-158-milestones-store-backend-and-association-relation]] Milestones store backend and association relation
+- 🟢 [[STORY-159|STORY-159-sub-issues-from-subdirectory-children]] Sub-issues from subdirectory children
+- 🟢 [[STORY-160|STORY-160-github-issue-comments-read-through]] GitHub issue comments read-through
+- 🟢 [[STORY-161|STORY-161-project-board-store-and-membership-relation]] Project board store and membership relation
+- 🟢 [[STORY-162|STORY-162-per-board-project-field-attributes]] Per-board project field attributes
+- 🟢 [[STORY-164|STORY-164-github-projects-board-creation]] github-projects board creation
+- 🟢 [[STORY-165|STORY-165-org-vs-user-account-detection-for-native-github-resolvers]] Org-vs-user account detection for native github resolvers
+- 🟢 [[STORY-166|STORY-166-author-github-sub-issues-through-the-cli]] Author github sub-issues through the CLI
+- 🟢 [[STORY-167|STORY-167-reconcile-native-relation-writes-with-the-issue-body-conflict-guard]] Reconcile native-relation writes with the issue-body conflict guard
+- 🟢 [[STORY-170|STORY-170-reconcile-ordinary-relation-writes-with-the-issue-body-conflict-guard]] Reconcile ordinary-relation writes with the issue-body conflict guard
+- 🟢 [[STORY-172|STORY-172-plugin-shell-manifest-and-same-repo-marketplace]] Plugin shell: manifest and same-repo marketplace
+- 🟢 [[STORY-173|STORY-173-convention-hook-via-hooks-json]] Convention hook via hooks.json
+- 🟢 [[STORY-174|STORY-174-plugin-install-documentation]] Plugin install documentation
+- 🟢 [[STORY-175|STORY-175-end-to-end-plugin-validation]] End-to-end plugin validation
+- 🟢 [[STORY-176|STORY-176-serve-skeleton-feature-flag-axum-server-arc-store-document-list]] serve skeleton: feature flag, axum server, Arc<Store>, document list
+- 🟢 [[STORY-177|STORY-177-document-page-frontmatter-header-markdown-to-html-ref-expansion]] Document page: frontmatter header, markdown-to-HTML, @ref expansion
+- 🟢 [[STORY-178|STORY-178-search-route-over-engine-search]] Search route over engine search
+- 🟢 [[STORY-179|STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render]] Lift flatten_forest/compare_siblings into engine; GET /graph tree render
+- 🟢 [[STORY-180|STORY-180-github-deep-links-repo-coordinates-engine-github-url-per-backend]] GitHub deep-links: repo coordinates + engine::github_url per backend
+- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
+- 🟢 [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome
+- 🟢 [[STORY-189|STORY-189-release-workflow]] Release workflow
+- 🟢 [[STORY-190|STORY-190-custom-github-label-per-document-type]] Custom GitHub label per document type
+- 🟢 [[STORY-191|STORY-191-github-issue-type-tag-classification-config-schema]] GitHub issue-type/tag classification config schema
+- 🟢 [[STORY-192|STORY-192-per-type-match-rule-plumbing-for-issue-classification]] Per-type match-rule plumbing for issue classification
+- 🟢 [[STORY-193|STORY-193-issue-type-graphql-discovery-for-github-issues-fetch]] Issue-type GraphQL discovery for github-issues fetch
+- 🟢 [[STORY-194|STORY-194-dual-materialization-for-overlapping-type-matches]] Dual materialization for overlapping type matches
+- 🟢 [[STORY-195|STORY-195-push-native-issue-type-on-lazyspec-created-github-issues]] Push native issue type on lazyspec-created GitHub issues
+- 🟢 [[STORY-196|STORY-196-document-github-issue-tag-and-github-issue-type-in-readme]] Document github_issue_tag and github_issue_type in README
+- 🟢 [[STORY-197|STORY-197-connect-lazyspec-to-a-clickup-account]] Connect lazyspec to a ClickUp account
+- 🟢 [[STORY-198|STORY-198-fetch-clickup-tasks-as-read-only-lazyspec-docs]] Fetch ClickUp tasks as read-only lazyspec docs
+- 🟢 [[STORY-199|STORY-199-write-through-create-update-and-advance-to-clickup]] Write through create, update and advance to ClickUp
+- 🟢 [[STORY-200|STORY-200-link-clickup-tasks-to-lazyspec-docs-via-relations]] Link ClickUp tasks to lazyspec docs via relations
+- 🟢 [[STORY-201|STORY-201-task-status-colours-derived-from-clickup]] Task status colours derived from ClickUp
+- 🟢 [[STORY-202|STORY-202-unify-fetch-behind-an-engine-sync-all-and-migrate-the-cli]] Unify fetch behind an engine sync_all and migrate the CLI
+- 🟢 [[STORY-203|STORY-203-migrate-the-tui-background-poll-onto-sync-all]] Migrate the TUI background poll onto sync_all
+- 🟢 [[STORY-204|STORY-204-assert-clickup-custom-task-type-on-clickup-tasks-types]] Assert ClickUp custom task type on clickup-tasks types
+- 🟢 [[STORY-205|STORY-205-emit-json-schema-for-lazyspec-toml-via-config-schema-command]] Emit JSON Schema for .lazyspec.toml via config schema command
+- 🟢 [[STORY-207|STORY-207-tag-mutations-propagate-to-every-backend-or-fail-loudly]] Tag mutations propagate to every backend or fail loudly
+- 🟢 [[STORY-208|STORY-208-remove-the-lease-subsystem]] Remove the lease subsystem
+- 🟢 [[STORY-209|STORY-209-cache-state-survives-crashes-and-interrupted-fetches]] Cache state survives crashes and interrupted fetches
+- 🟢 [[STORY-210|STORY-210-mutating-commands-fail-cleanly-and-report-truthfully]] Mutating commands fail cleanly and report truthfully
+- 🟢 [[STORY-211|STORY-211-machine-readable-output-for-all-mutating-commands]] Machine-readable output for all mutating commands
+- 🟢 [[STORY-212|STORY-212-tui-and-cli-share-one-engine-operations-layer]] TUI and CLI share one engine operations layer
+- 🟢 [[STORY-213|STORY-213-config-commands-round-trip-custom-attribute-definitions]] Config commands round-trip custom attribute definitions
+- 🟢 [[STORY-214|STORY-214-deprecate-web-native-app-builds-in-ci]] Deprecate web/native app builds in CI
+- 🟢 [[STORY-215|STORY-215-configurable-status-colours-for-custom-lifecycle-statuses]] Configurable status colours for custom lifecycle statuses
+- 🟢 [[STORY-216|STORY-216-customisable-columns-in-the-types-view-doc-table]] Customisable columns in the types view doc table
+- 🟢 [[STORY-217|STORY-217-surface-custom-attributes-in-the-tui]] Surface custom attributes in the TUI
+- 🟢 [[STORY-218|STORY-218-git-ref-stores-are-live-by-default]] Git-ref stores are live by default
+- 🟢 [[STORY-219|STORY-219-open-documents-in-external-viewers]] Open documents in external viewers
+- 🟢 [[STORY-220|STORY-220-tui-stays-responsive-during-background-sync]] TUI stays responsive during background sync
+- 🟢 [[STORY-221|STORY-221-documents-are-created-in-a-valid-lifecycle-state]] Documents are created in a valid lifecycle state
+- 🟢 [[STORY-222|STORY-222-assignee-as-first-class-frontmatter]] Assignee as first-class frontmatter
+- 🟢 [[STORY-223|STORY-223-github-backed-docs-inherit-remote-status]] GitHub-backed docs inherit remote status
+- 🟢 [[STORY-224|STORY-224-remote-backed-types-inherit-their-store-s-canonical-lifecycle]] Remote-backed types inherit their store's canonical lifecycle
+- 🟢 [[STORY-225|STORY-225-add-a-document-type-interactively]] Add a document type interactively
+- 🟢 [[STORY-226|STORY-226-interactive-add-type-attributes-lifecycle-gates-and-relations]] Interactive add-type: attributes, lifecycle, gates and relations
+- 🟢 [[STORY-227|STORY-227-interactive-project-bootstrap-from-the-starter-config]] Interactive project bootstrap from the starter config
+- 🟢 [[STORY-228|STORY-228-interactive-bootstrap-full-dag-designer-from-scratch]] Interactive bootstrap: full DAG designer from scratch
+- 🟢 [[STORY-229|STORY-229-interactive-init-wizard-ux-polish]] Interactive init wizard UX polish
+- 🟢 [[STORY-230|STORY-230-tui-loading-face-create-overlay-and-sync-header]] TUI loading face: create overlay and sync header
+- 🟢 [[STORY-231|STORY-231-cli-loading-face-operation-spinners-and-init-greeting]] CLI loading face: operation spinners and init greeting
+- 🟢 [[STORY-245|STORY-245-relationship-driven-github-native-sub-issues]] Relationship-driven GitHub-native sub-issues
+- 🟢 [[STORY-247|STORY-247-graph-pivot-surfaces-reverse-chain-lineage-as-an-inverted-subtree]] Graph pivot surfaces reverse chain lineage as an inverted subtree
+- 🟢 [[STORY-248|STORY-248-board-status-as-the-lifecycle-authority-for-a-github-issues-type]] Board Status as the lifecycle authority for a github-issues type
+- 🟢 [[STORY-249|STORY-249-one-request-refreshes-milestones-org-issue-types-and-every-board-s-field-schema]] One request refreshes milestones, org issue types and every board's field schema
+- 🟢 [[STORY-250|STORY-250-every-configured-type-s-issues-arrive-complete-one-request-per-page-round]] Every configured type's issues arrive complete, one request per page round
+- 🟢 [[STORY-251|STORY-251-sub-issues-blocked-by-edges-and-board-fields-ride-the-issue-request]] Sub-issues, blocked-by edges and board fields ride the issue request
+- 🟢 [[STORY-254|STORY-254-declare-an-edge-whose-target-may-be-any-of-several-types]] Declare an edge whose target may be any of several types
+- 🟢 [[STORY-256|STORY-256-wildcard-edge-endpoints-for-a-short-starter-config]] Wildcard edge endpoints for a short starter config
+- 🟢 [[STORY-257|STORY-257-walk-the-document-dag-from-the-edge-table]] Walk the document DAG from the edge table
+- 🟢 [[STORY-258|STORY-258-migrate-an-existing-config-to-the-edge-table]] Migrate an existing config to the edge table
+- 🟢 [[STORY-259|STORY-259-retire-the-rules-table]] Retire the rules table
+- 🟢 [[STORY-260|STORY-260-edit-edges-in-the-tui-settings-panel]] Edit edges in the TUI settings panel
+- 🟢 [[STORY-261|STORY-261-edit-edges-from-the-config-cli-and-init]] Edit edges from the config CLI and init
+- 🟢 [[STORY-262|STORY-262-derive-agent-type-boundaries-from-the-edge-table]] Derive agent type boundaries from the edge table
+- 🟢 [[STORY-265|STORY-265-find-the-documents-that-govern-a-file]] Find the documents that govern a file
+- 🟢 [[STORY-266|STORY-266-read-validation-findings-as-objects-in-validate-json]] Read validation findings as objects in validate --json
+- 🟢 [[STORY-267|STORY-267-catch-a-pin-that-matches-no-file]] Catch a pin that matches no file
+- 🟢 [[STORY-268|STORY-268-find-code-no-document-governs]] Find code no document governs
+- 🟢 [[STORY-269|STORY-269-look-up-governing-documents-from-the-tui-and-web]] Look up governing documents from the TUI and web
+- 🟢 [[STORY-270|STORY-270-stamp-a-document-as-reviewed-against-current-code]] Stamp a document as reviewed against current code
+- 🟢 [[STORY-271|STORY-271-repair-a-pin-after-a-module-rename]] Repair a pin after a module rename
+- 🟢 [[STORY-272|STORY-272-see-how-stale-a-document-is]] See how stale a document is
+- 🟢 [[STORY-273|STORY-273-report-stale-documents-as-validation-findings]] Report stale documents as validation findings
+- 🟢 [[STORY-274|STORY-274-stamp-reviewed-when-i-move-a-document-s-status]] Stamp reviewed when I move a document's status
+- 🟢 [[STORY-275|STORY-275-show-the-staleness-band-where-documents-are-inspected]] Show the staleness band where documents are inspected
+- 🟢 [[STORY-276|STORY-276-bound-the-cost-of-staleness-on-the-validation-path]] Bound the cost of staleness on the validation path
+- 🟢 [[STORY-277|STORY-277-tidy-the-residue-of-the-staleness-batch]] Tidy the residue of the staleness batch
+- 🟢 [[STORY-281|STORY-281-read-a-type-s-documents-from-a-shared-git-repo]] Read a type's documents from a shared git repo
+- 🟢 [[STORY-282|STORY-282-write-documents-back-to-the-shared-git-repo]] Write documents back to the shared git repo
+- 🟢 [[STORY-283|STORY-283-resolve-every-type-s-doc-root-to-one-path-shape]] Resolve every type's doc root to one path shape
+- 🟢 [[STORY-284|STORY-284-adopt-a-shared-doc-set-with-a-one-line-config]] Adopt a shared doc set with a one-line config
+
+**⚫ rejected**
+
+- ⚫ [[STORY-232|STORY-232-post-a-comment-on-a-document-and-read-it-back]] ~~Post a comment on a document and read it back~~
+- ⚫ [[STORY-233|STORY-233-reply-to-a-comment-and-see-the-thread-nest]] ~~Reply to a comment and see the thread nest~~
+- ⚫ [[STORY-234|STORY-234-tag-a-comment-with-project-vocabulary]] ~~Tag a comment with project vocabulary~~
+- ⚫ [[STORY-235|STORY-235-customize-the-comment-vocabulary-for-my-project]] ~~Customize the comment vocabulary for my project~~
+- ⚫ [[STORY-236|STORY-236-resolve-a-comment-thread]] ~~Resolve a comment thread~~
+- ⚫ [[STORY-237|STORY-237-post-and-read-comments-live-via-a-git-ref-store]] ~~Post and read comments live via a git-ref store~~
+- ⚫ [[STORY-238|STORY-238-fetch-materializes-git-ref-comments-to-markdown]] ~~Fetch materializes git-ref comments to markdown~~
+- ⚫ [[STORY-239|STORY-239-catch-up-on-comments-since-a-revision]] ~~Catch up on comments since a revision~~
+- ⚫ [[STORY-240|STORY-240-github-issues-comment-adapter]] ~~GitHub-issues comment adapter~~
+- ⚫ [[STORY-241|STORY-241-clickup-comment-adapter]] ~~ClickUp comment adapter~~
+- ⚫ [[STORY-242|STORY-242-tui-comment-thread-pane]] ~~TUI comment thread pane~~
+- ⚫ [[STORY-243|STORY-243-web-view-comment-thread]] ~~Web-view comment thread~~
+- ⚫ [[STORY-255|STORY-255-gate-document-creation-on-the-target-s-status]] ~~Gate document creation on the target's status~~
+
+**⚫ superseded**
+
+- ⚫ [[STORY-022|STORY-022-expanded-validation]] ~~Expanded Validation~~
+- ⚫ [[STORY-024|STORY-024-upward-consistency-validation]] ~~Upward Consistency Validation~~
+- ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~
+- ⚫ [[STORY-053|STORY-053-custom-agent-prompts]] ~~Custom agent prompts~~

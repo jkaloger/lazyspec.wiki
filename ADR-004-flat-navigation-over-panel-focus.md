@@ -1,0 +1,51 @@
+# ADR-004 — Flat navigation over panel focus
+
+🟢 `accepted` · [[adr|ADRs]] · 2026-03-05 · jkaloger · edited 2026-03-27
+
+> **Related to** [[RFC-005|RFC-005-tui-flat-navigation-model]] TUI Flat Navigation Model 🟢
+
+## Decision
+
+Use a flat navigation model where `h/l` cycles document types and `j/k` navigates documents, rather than the current panel-focus model where `h/l` switches between independently navigable panels.
+
+## Context
+
+The original TUI followed a common pattern for multi-panel layouts: each panel is a focusable surface, and directional keys switch focus between them. This works well when panels contain different kinds of content that users interact with equally. In lazyspec, the Types panel contains four static items and the DocList is where all real interaction happens. The panel-focus model adds a layer of indirection (tracking which panel is active) without proportional benefit.
+
+The Relations tab compounds this by hijacking `j/k` when active, creating context-dependent keybindings that are hard to predict.
+
+## Alternatives Considered
+
+**Keep panel focus, simplify relations.** We could have kept the panel model and only removed the relation navigation hijack. This would reduce the worst surprise but still leave users managing panel focus for a four-item list that rarely changes.
+
+**Tab bar instead of sidebar.** Replace the Types sidebar with a horizontal tab bar. This would reclaim horizontal space but changes the layout significantly. The sidebar works fine visually; the issue is the interaction model, not the layout.
+
+## Consequences
+
+- The `Panel` enum and `active_panel` field are removed. Any code that branches on active panel needs updating.
+- `selected_relation` is removed. The relations tab becomes view-only.
+- Border highlighting becomes static rather than reactive, since there is only one navigable surface.
+- `d` for delete no longer gates on `active_panel == DocList`. It gates on whether a document is selected.
+- Future features that add new navigable panels would need a different approach (modal overlays, new keybindings) rather than extending the panel focus model.
+
+---
+
+## Relations
+
+**Related to**
+
+- 🟢 [[RFC-005|RFC-005-tui-flat-navigation-model]] TUI Flat Navigation Model
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ADR_004["ADR-004 Flat navigation over panel focus"]
+  RFC_005["RFC-005 TUI Flat Navigation Model"]
+  ADR_004 -->|related-to| RFC_005
+  style ADR_004 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/adrs/ADR-004-flat-navigation-over-panel-focus.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/adrs/ADR-004-flat-navigation-over-panel-focus.md) · mirror, do not edit here</sub>

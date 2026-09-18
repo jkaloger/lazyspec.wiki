@@ -1,0 +1,65 @@
+# ITERATION-339 — Interactive add-type talking face greeting
+
+🟢 `complete` · [[iteration|Iterations]] · 2026-07-20 · Jack Kaloger · edited 2026-07-20
+[[#cli|Tag-cli]]
+
+> **Implements** [[STORY-231|STORY-231-cli-loading-face-operation-spinners-and-init-greeting]] CLI loading face: operation spinners and init greeting 🟢
+
+<!-- intent: plan the concrete changes that satisfy a story's acceptance criteria -->
+
+## Objective
+
+Interactive `config add-type` greets with the talking full-box face, same as `init`.
+
+## Satisfies
+
+[[STORY-231|STORY-231-cli-loading-face-operation-spinners-and-init-greeting]] AC5 (talking greeting + `--json`/non-TTY guard), extended to the add-type wizard.
+
+## Context
+
+- Story + AC: [[STORY-231|STORY-231-cli-loading-face-operation-spinners-and-init-greeting]]. `say` pattern already built ([[ITERATION-335|ITERATION-335-init-wizard-talking-face-greeting]]).
+- Reuse (no new code): `spinner::say`, `spinner::should_greet` (`src/cli/spinner.rs`); `console::colors_enabled` (see `init.rs:117`).
+- Precedent (copy gate): `init.rs:117-118` — greet inside interactive flow, gated `should_greet(false, stdout.is_terminal(), colors_enabled())`.
+- TOUCH: `src/main.rs` `Config`/`AddType`/`AddTypeInvocation::Prompt` branch — greet AFTER the `interactive` guard, BEFORE `run_add_type_interactive`.
+
+## Changes
+
+1. `main.rs` Prompt branch: after `interactive` confirmed, `if should_greet(json, stdout.is_terminal(), colors_enabled()) { say("...let's add a document type"); }`. Import `console::colors_enabled`.
+2. Greeting stays at dispatch site (not inside `run_add_type_interactive`) → keeps that fn pure/`ScriptedPrompter`-driveable, no ESC in tests.
+
+## Test Plan
+
+- No new unit test: `should_greet` guard already covered (`spinner.rs`); greeting is terminal side-effect, not in the pure path.
+- Manual TTY: `config add-type` (no args) talks then prompts.
+- Guard: existing `ScriptedPrompter` add-type tests stay green (greeting not on their path).
+
+## Out of scope
+
+- Idle animation during prompts (deprioritised).
+- `set-lifecycle` / `add-gate` greetings (no interactive path).
+
+## Notes
+
+Dictum 2: guard suppresses under `--json`/non-TTY/no-colour — no ESC bytes reach machine-readable output.
+
+---
+
+## Relations
+
+**Implements**
+
+- 🟢 [[STORY-231|STORY-231-cli-loading-face-operation-spinners-and-init-greeting]] CLI loading face: operation spinners and init greeting
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_339["ITERATION-339 Interactive add-type talking face greeting"]
+  STORY_231["STORY-231 CLI loading face: operation spinners and init greeting"]
+  ITERATION_339 -->|implements| STORY_231
+  style ITERATION_339 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/iterations/ITERATION-339-interactive-add-type-talking-face-greeting.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-339-interactive-add-type-talking-face-greeting.md) · mirror, do not edit here</sub>

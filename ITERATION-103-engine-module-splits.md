@@ -1,0 +1,64 @@
+# ITERATION-103 — Engine Module Splits
+
+🟢 `accepted` · [[iteration|Iterations]] · 2026-03-23 · unknown · edited 2026-03-27
+
+> **Implements** [[STORY-083|STORY-083-engine-module-splits]] Engine Module Splits 🟢
+
+## Context
+
+Implements [[STORY-083|STORY-083-engine-module-splits]] ([[RFC-032|RFC-032-code-quality-remediation-audit-007-findings]] streams 5e and 5f). `store.rs` (604 lines) and `refs.rs` (425 lines) each combine multiple concerns. This iteration splits them into focused submodules using the Rust 2021 `file.rs` + `file/` subdirectory layout.
+
+## Changes
+
+### Split store.rs (stream 5e)
+
+- [ ] Create `src/engine/store/` directory
+- [ ] Extract `load`, `load_type_directory`, and `parse_document_entry` into `src/engine/store/loader.rs`
+- [ ] Extract `forward_links`, `reverse_links`, `related_to`, and `referenced_by` into `src/engine/store/links.rs`
+- [ ] Retain `Store` struct and query API (`list`, `get`, `resolve_shorthand`) in `store.rs`
+- [ ] Add `mod loader;` and `mod links;` declarations in `store.rs`, re-exporting items consumed outside the module
+
+### Split refs.rs (stream 5f)
+
+- [ ] Create `src/engine/refs/` directory
+- [ ] Extract `find_fenced_code_ranges` into `src/engine/refs/code_fence.rs`
+- [ ] Extract `resolve_ref`, `resolve_head_short_sha`, and `language_from_extension` into `src/engine/refs/resolve.rs`
+- [ ] Retain `RefExpander`, `expand`, and `expand_cancellable` in `refs.rs`
+- [ ] Add `mod code_fence;` and `mod resolve;` declarations in `refs.rs`
+
+### Update import paths
+
+- [ ] Search for any `use crate::engine::store::` and `use crate::engine::refs::` references across `src/` and update to the new submodule paths where needed
+- [ ] Verify no broken imports remain (`cargo check`)
+
+## Test Plan
+
+- [ ] `cargo check` passes with no errors after each module split (run incrementally: store first, then refs)
+- [ ] `cargo test` passes without modifying any test assertions — only import paths should change
+- [ ] Manual smoke test: `cargo run -- list` and `cargo run -- show <any-doc-id>` produce correct output
+
+## Notes
+
+The module splits are purely structural. No logic changes, no renamed functions, no altered signatures. If a test assertion needs changing (beyond import paths), that is a regression and should be investigated before merging.
+
+---
+
+## Relations
+
+**Implements**
+
+- 🟢 [[STORY-083|STORY-083-engine-module-splits]] Engine Module Splits
+
+<details><summary>Graph</summary>
+
+```mermaid
+graph LR
+  ITERATION_103["ITERATION-103 Engine Module Splits"]
+  STORY_083["STORY-083 Engine Module Splits"]
+  ITERATION_103 -->|implements| STORY_083
+  style ITERATION_103 stroke-width:3px
+```
+
+</details>
+
+<sub>Source: [docs/iterations/ITERATION-103-engine-module-splits.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-103-engine-module-splits.md) · mirror, do not edit here</sub>
