@@ -1,8 +1,8 @@
 # STORY-185 — App in-process protocol bridge: Tauri custom scheme over the web router
 
-🔵 `in-progress` · [[story|Stories]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[story|Stories]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view 🟢
+> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~ ⚫
 
 ## Context
 
@@ -122,24 +122,30 @@ feature must never reach into `tui` or `cli`.
 
 **Implemented by** — 1/1 complete
 
-- 🟢 [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] App bridge walking skeleton: render GET / in a Tauri window via the web router
+- ⚫ [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] ~~App bridge walking skeleton: render GET / in a Tauri window via the web router~~
 
 **Implements**
 
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_252["ITERATION-252 App bridge walking skeleton: render GET / in a Tauri window via the web router"]
   RFC_054["RFC-054 Native macOS desktop app bundling the read-only web view"]
   STORY_185["STORY-185 App in-process protocol bridge: Tauri custom scheme over the web router"]
   STORY_185 -->|implements| RFC_054
+  ADR_037 -->|supersedes| STORY_185
   ITERATION_252 -->|implements| STORY_185
   style STORY_185 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router.md) · mirror, do not edit here</sub>

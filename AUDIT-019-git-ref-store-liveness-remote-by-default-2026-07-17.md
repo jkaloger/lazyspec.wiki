@@ -64,4 +64,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/audits/AUDIT-019-git-ref-store-liveness-remote-by-default-2026-07-17.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/audits/AUDIT-019-git-ref-store-liveness-remote-by-default-2026-07-17.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/audits/AUDIT-019-git-ref-store-liveness-remote-by-default-2026-07-17.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/audits/AUDIT-019-git-ref-store-liveness-remote-by-default-2026-07-17.md) · mirror, do not edit here</sub>

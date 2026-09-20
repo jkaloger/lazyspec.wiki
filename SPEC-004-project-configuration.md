@@ -9,7 +9,7 @@ All project configuration lives in a single `.lazyspec.toml` file at the reposit
 
 ## Config Loading
 
-**src/engine/config.rs** @ `021d597` (Config)
+**src/engine/config.rs** @ `2c56ed0` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -66,7 +66,7 @@ pub struct Config {
 
 The `Config::load` method checks for `.lazyspec.toml` at the project root via the injected `FileSystem` trait. If the file exists, its contents are passed to `Config::parse`; otherwise `Config::default()` produces the full default configuration. There is no config merging: the file either exists and is parsed in full, or defaults apply wholesale.
 
-**src/engine/config.rs** @ `021d597` (RawConfig)
+**src/engine/config.rs** @ `2c56ed0` (RawConfig)
 ```rust
 struct RawConfig {
     /// The document types this project declares, one per `[[types]]` block. At
@@ -151,7 +151,7 @@ Parsing uses a `RawConfig` intermediate struct. TOML is deserialized into `RawCo
 
 ## Type Definitions
 
-**src/engine/config.rs** @ `021d597` (TypeDef)
+**src/engine/config.rs** @ `2c56ed0` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -290,7 +290,7 @@ The legacy path (`types_from_directories`) only produces four types (rfc, story,
 
 ## Numbering Strategies
 
-**src/engine/config.rs** @ `021d597` (NumberingStrategy)
+**src/engine/config.rs** @ `2c56ed0` (NumberingStrategy)
 ```rust
 pub enum NumberingStrategy {
     #[default]
@@ -304,7 +304,7 @@ The `NumberingStrategy` enum has three variants: `Incremental` (the default), `S
 
 ### Sqids
 
-**src/engine/config.rs** @ `021d597` (SqidsConfig)
+**src/engine/config.rs** @ `2c56ed0` (SqidsConfig)
 ```rust
 pub struct SqidsConfig {
     pub salt: String,
@@ -317,7 +317,7 @@ When any type uses `Sqids` numbering, a `[numbering.sqids]` section must be pres
 
 ### Reserved
 
-**src/engine/config.rs** @ `021d597` (ReservedConfig)
+**src/engine/config.rs** @ `2c56ed0` (ReservedConfig)
 ```rust
 pub struct ReservedConfig {
     #[serde(default = "default_reserved_remote")]
@@ -346,7 +346,7 @@ The `Naming` struct holds a single `pattern` string. The default is `{type}-{n:0
 
 ## UI Configuration
 
-**src/engine/config.rs** @ `021d597` (UiConfig)
+**src/engine/config.rs** @ `2c56ed0` (UiConfig)
 ```rust
 pub struct UiConfig {
     #[serde(default)]
@@ -381,4 +381,4 @@ The `[tui]` section contains a single boolean, `ascii_diagrams`, which defaults 
 
 ---
 
-<sub>Source: [docs/specs/SPEC-004-project-configuration.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/specs/SPEC-004-project-configuration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-004-project-configuration.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-004-project-configuration.md) · mirror, do not edit here</sub>

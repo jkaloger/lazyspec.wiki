@@ -1,8 +1,8 @@
 # ITERATION-182 — Prompt template discovery and minijinja rendering
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-06-19
+⚫ `superseded` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering 🟢
+> **Implements** [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~ ⚫
 
 ## Context
 
@@ -211,18 +211,24 @@ Per CLAUDE.md: the CLI interface does NOT change in this slice (no new command/f
 
 **Implements**
 
-- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
+- ⚫ [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_182["ITERATION-182 Prompt template discovery and minijinja rendering"]
   STORY_133["STORY-133 Prompt templates from .lazyspec/agents with minijinja rendering"]
   ITERATION_182 -->|implements| STORY_133
+  ADR_037 -->|supersedes| ITERATION_182
   style ITERATION_182 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-182-prompt-template-discovery-and-minijinja-rendering.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-182-prompt-template-discovery-and-minijinja-rendering.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-182-prompt-template-discovery-and-minijinja-rendering.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-182-prompt-template-discovery-and-minijinja-rendering.md) · mirror, do not edit here</sub>

@@ -50,15 +50,7 @@ This RFC supersedes [[RFC-016|RFC-016-init-agents-from-tui]]. Stories [[STORY-05
 - SIGTERM triggers graceful shutdown: stop accepting new work, wait for running agents to finish their current tool call, then exit
 - SIGINT triggers immediate shutdown: send SIGKILL to child processes and exit
 
-**src/tui/agent.rs** @ `021d597` (AgentSpawner)
-```rust
-pub struct AgentSpawner {
-    running: Vec<(String, Child)>,
-    pub records: Vec<AgentRecord>,
-    runner: Arc<dyn AgentRunner>,
-    history_dir: PathBuf,
-}
-```
+> [unresolved: src/tui/agent.rs#AgentSpawner]
 
 The existing `AgentSpawner` struct is replaced by daemon-side agent management. The TUI becomes a thin client that reads from the socket.
 
@@ -90,18 +82,7 @@ The context file is generated per-agent by running `lazyspec context <iteration-
 
 The daemon reads each process's stdout line-by-line, parsing stream-json events. Each event is tagged with the agent's session ID and forwarded to subscribed IPC clients.
 
-**src/tui/agent.rs** @ `021d597` (AgentRecord)
-```rust
-pub struct AgentRecord {
-    pub session_id: String,
-    pub doc_title: String,
-    pub doc_path: PathBuf,
-    pub action: String,
-    pub status: AgentStatus,
-    pub started_at: String,
-    pub finished_at: Option<String>,
-}
-```
+> [unresolved: src/tui/agent.rs#AgentRecord]
 
 ### Work Assignment
 
@@ -194,116 +175,8 @@ Keybindings:
 
 When the daemon is not running, the view renders agent metadata from `refs/lazyspec/agents/*` as a read-only table. A banner indicates the daemon is offline and offers `d` to start it.
 
-**src/tui/views/panels.rs** @ `021d597` (draw_agents_screen)
-```rust
-pub fn draw_agents_screen(f: &mut Frame, app: &App, area: Rect) {
-    let layout = Layout::default()
-        .direction(Direction::Vertical)
-        .constraints([Constraint::Min(0), Constraint::Length(1)])
-        .split(area);
-
-    let main_area = layout[0];
-    let footer_area = layout[1];
-
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_type(BorderType::Rounded)
-        .border_style(Style::default().fg(Color::Cyan))
-        .title(" Agents ");
-
-    if app.agent_spawner.records.is_empty() {
-        let paragraph = Paragraph::new(
-            "No agents have been invoked yet. Press `a` on a document to start one.",
-        )
-        .style(Style::default().fg(Color::DarkGray))
-        .alignment(ratatui::layout::Alignment::Center)
-        .block(block);
-        f.render_widget(paragraph, main_area);
-    } else {
-        let rows: Vec<Row> = app
-            .agent_spawner
-            .records
-            .iter()
-            .map(|record| {
-                let (icon, color) = match record.status {
-                    AgentStatus::Running => ("●", Color::Yellow),
-                    AgentStatus::Complete => ("✔", Color::Green),
-                    AgentStatus::Failed => ("✘", Color::Red),
-                };
-                Row::new(vec![
-                    Cell::from(Span::styled(
-                        format!("  {}", icon),
-                        Style::default().fg(color),
-                    )),
-                    Cell::from(Span::raw(format!(
-                        "{:<14}",
-                        record
-                            .session_id
-                            .split('-')
-                            .next()
-                            .unwrap_or(&record.session_id)
-                    ))),
-                    Cell::from(Span::raw(&*record.doc_title)),
-                    Cell::from(Span::raw(&*record.action)),
-                    Cell::from(Span::styled(
-                        &*record.started_at,
-                        Style::default().fg(Color::DarkGray),
-                    )),
-                ])
-            })
-            .collect();
-
-        let widths = [
-            Constraint::Length(4),
-            Constraint::Length(14),
-            Constraint::Fill(1),
-            Constraint::Length(18),
-            Constraint::Min(20),
-        ];
-
-        let table = Table::new(rows, widths)
-            .block(block)
-            .header(
-                Row::new(vec!["  ", "Session", "Document", "Action", "Started"]).style(
-                    Style::default()
-                        .fg(Color::DarkGray)
-                        .add_modifier(Modifier::BOLD),
-                ),
-            )
-            .row_highlight_style(Style::default().add_modifier(Modifier::REVERSED));
-
-        let mut state = TableState::default().with_selected(Some(app.agent_selected_index));
-        f.render_stateful_widget(table, main_area, &mut state);
-    }
-
-    let footer = Line::from(vec![
-        Span::styled("e", Style::default().fg(Color::Cyan)),
-        Span::raw(": open document  "),
-        Span::styled("r", Style::default().fg(Color::Cyan)),
-        Span::raw(": resume session  "),
-        Span::styled("`", Style::default().fg(Color::Cyan)),
-        Span::raw(": switch view"),
-    ]);
-    f.render_widget(
-        Paragraph::new(footer).style(Style::default().fg(Color::DarkGray)),
-        footer_area,
-    );
-}
-```
-**src/tui/state/forms.rs** @ `021d597` (AgentDialog)
-```rust
-pub struct AgentDialog {
-    pub active: bool,
-    pub selected_index: usize,
-    pub actions: Vec<AgentAction>,
-    /// Stems named in the type's `agents` list with no matching loaded template.
-    /// Captured here for the next unit's missing-template footer.
-    pub missing: Vec<String>,
-    pub doc_path: PathBuf,
-    pub doc_title: String,
-    pub text_input: Option<String>,
-}
-```
+> [unresolved: src/tui/views/panels.rs#draw_agents_screen]
+> [unresolved: src/tui/state/forms.rs#AgentDialog]
 
 ### Integration with [[RFC-035|RFC-035-git-ref-document-storage-with-lease-based-claiming]]
 
@@ -329,7 +202,7 @@ default_allowed_tools = "Read,Edit,Bash,Glob,Grep"
 watch_poll_interval = "30s"
 ```
 
-**.lazyspec.toml** @ `021d597`
+**.lazyspec.toml** @ `2c56ed0`
 ```toml
 [coordination]
 remote = "origin"
@@ -599,4 +472,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-036-agent-orchestration-daemon.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-036-agent-orchestration-daemon.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-036-agent-orchestration-daemon.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-036-agent-orchestration-daemon.md) · mirror, do not edit here</sub>

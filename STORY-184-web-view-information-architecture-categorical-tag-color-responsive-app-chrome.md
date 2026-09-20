@@ -1,8 +1,8 @@
 # STORY-184 — Web view: information architecture, categorical tag color, responsive app chrome
 
-🟢 `complete` · [[story|Stories]] · 2026-07-01 · jkaloger · edited 2026-07-01
+⚫ `superseded` · [[story|Stories]] · 2026-07-01 · jkaloger · edited 2026-09-20
 
-> **Implements** [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design 🟢
+> **Implements** [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~ ⚫
 
 ## Story
 
@@ -41,24 +41,30 @@ Order: 249 independent; 250 before 251.
 
 **Implemented by** — 3/3 complete
 
-- 🟢 [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] List rows: tags and status color with deterministic tag hue
-- 🟢 [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail
-- 🟢 [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] Full-height collapsing icon rail and responsive double-sidebar reflow
+- ⚫ [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] ~~List rows: tags and status color with deterministic tag hue~~
+- ⚫ [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] ~~Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail~~
+- ⚫ [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] ~~Full-height collapsing icon rail and responsive double-sidebar reflow~~
 
 **Implements**
 
-- 🟢 [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design
+- ⚫ [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_249["ITERATION-249 List rows: tags and status color with deterministic tag hue"]
   ITERATION_250["ITERATION-250 Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail"]
   ITERATION_251["ITERATION-251 Full-height collapsing icon rail and responsive double-sidebar reflow"]
   RFC_053["RFC-053 Web view design system: Neo Swiss industrial information design"]
   STORY_184["STORY-184 Web view: information architecture, categorical tag color, responsive app chrome"]
   STORY_184 -->|implements| RFC_053
+  ADR_037 -->|supersedes| STORY_184
   ITERATION_249 -->|implements| STORY_184
   ITERATION_250 -->|implements| STORY_184
   ITERATION_251 -->|implements| STORY_184
@@ -67,4 +73,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # ADR-018 — Multi-document agent dispatch is single-launch over a documents render scope, not fan-out
 
-🟡 `draft` · [[adr|ADRs]] · 2026-06-18 · jkaloger · edited 2026-06-19
+⚫ `superseded` · [[adr|ADRs]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Related to** [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch 🟡
 
@@ -33,16 +33,22 @@ Rejected: fan-out (one agent per document). It reintroduces the multi-agent life
 
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
   ADR_018["ADR-018 Multi-document agent dispatch is single-launch over a documents render scope, not fan-out"]
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_047["RFC-047 TUI multi-document selection and agent dispatch"]
   ADR_018 -->|related-to| RFC_047
+  ADR_037 -->|supersedes| ADR_018
   style ADR_018 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/adrs/ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/adrs/ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/adrs/ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out.md) · mirror, do not edit here</sub>

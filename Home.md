@@ -1,6 +1,6 @@
 # Home
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 ## Convention
 
@@ -42,10 +42,13 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟡 [[SPEC-016|SPEC-016-tui-document-operations]] TUI Document Operations
 - 🟡 [[SPEC-017|SPEC-017-tui-content-rendering]] TUI Content Rendering
 - 🟡 [[SPEC-018|SPEC-018-git-status-integration]] Git Status Integration
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
 - 🟡 [[SPEC-020|SPEC-020-tui-graph-view]] TUI Graph View
 - 🟡 [[SPEC-021|SPEC-021-tui-filters-view]] TUI Filters View
 - 🟡 [[SPEC-022|SPEC-022-tui-search-overlay]] TUI Search Overlay
+
+**⚫ superseded**
+
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~
 
 ## [[RFCs]]
 
@@ -103,9 +106,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[RFC-048|RFC-048-config-driven-agent-skills-and-workflow]] Config-driven agent skills and workflow
 - 🟢 [[RFC-049|RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping]] Extensible frontmatter attributes, TUI sort heuristics, and decomposition grouping
 - 🟢 [[RFC-050|RFC-050-deeper-github-native-integration]] Deeper GitHub-native integration
-- 🟢 [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs
-- 🟢 [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
 - 🟢 [[RFC-055|RFC-055-github-issue-type-as-a-classification-signal-for-the-github-issues-store]] GitHub issue-type as a classification signal for the github-issues store
 - 🟢 [[RFC-056|RFC-056-clickup-store]] ClickUp store
 - 🟢 [[RFC-057|RFC-057-store-agnostic-unified-fetch-behind-a-typesync-trait]] Store-agnostic unified fetch behind a TypeSync trait
@@ -138,6 +138,9 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - ⚫ [[RFC-036|RFC-036-agent-orchestration-daemon]] ~~Agent Orchestration Daemon~~
 - ⚫ [[RFC-044|RFC-044-fast-linked-document-creation]] ~~Fast linked-document creation~~
 - ⚫ [[RFC-045|RFC-045-external-markdown-viewer]] ~~External markdown viewer~~
+- ⚫ [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~
+- ⚫ [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
 - ⚫ [[RFC-064|RFC-064-context-engine-packed-assembly-citation-comments-and-trust-signals]] ~~Context engine: packed assembly, citation comments, and trust signals~~
 
 ## [[Stories]]
@@ -172,17 +175,12 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
 - 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
 
-**🟣 review**
-
-- 🟣 [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph
-
 **🟢 accepted**
 
 - 🟢 [[STORY-001|STORY-001-document-model-and-store]] Document Model and Store
 - 🟢 [[STORY-002|STORY-002-cli-commands]] CLI Commands
 - 🟢 [[STORY-003|STORY-003-tui-dashboard]] TUI Dashboard
 - 🟢 [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types
-- 🟢 [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills
 - 🟢 [[STORY-006|STORY-006-create-form-ui-and-input-handling]] Create Form UI and Input Handling
 - 🟢 [[STORY-007|STORY-007-document-creation-on-submit]] Document Creation on Submit
 - 🟢 [[STORY-008|STORY-008-delete-confirmation-dialog]] Delete Confirmation Dialog
@@ -216,7 +214,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-047|STORY-047-table-widget-for-document-list]] Table widget for document list
 - 🟢 [[STORY-048|STORY-048-scroll-padding-and-half-page-navigation]] Scroll padding and half-page navigation
 - 🟢 [[STORY-049|STORY-049-scrollbar-for-focused-views]] Scrollbar for focused views
-- 🟢 [[STORY-052|STORY-052-agent-management-screen]] Agent management screen
 - 🟢 [[STORY-054|STORY-054-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
 - 🟢 [[STORY-055|STORY-055-ref-parsing-and-expansion-pipeline]] Ref parsing and expansion pipeline
 - 🟢 [[STORY-056|STORY-056-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
@@ -285,10 +282,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-126|STORY-126-relationship-vocabulary-as-config]] Relationship vocabulary as config
 - 🟢 [[STORY-127|STORY-127-init-writes-relationships-and-rules]] init writes relationships and rules
 - 🟢 [[STORY-128|STORY-128-fix-config-migration]] fix --config migration
-- 🟢 [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation
-- 🟢 [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions
-- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
-- 🟢 [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] Interactive agent run mode with configurable command
 - 🟢 [[STORY-137|STORY-137-settings-view-mode-and-read-only-config-display]] Settings view mode and read-only config display
 - 🟢 [[STORY-138|STORY-138-reloadable-session-config-and-config-file-watching]] Reloadable session config and config-file watching
 - 🟢 [[STORY-139|STORY-139-inline-scalar-config-editing-with-atomic-save]] Inline scalar config editing with atomic save
@@ -320,15 +313,11 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🔵 [[STORY-129|STORY-129-engine-fuzzy-matcher-and-ranked-search]] Engine fuzzy matcher and ranked search
 - 🔵 [[STORY-130|STORY-130-tui-fuzzy-filter-with-match-highlight]] TUI fuzzy filter with match highlight
 - 🔵 [[STORY-131|STORY-131-cli-search-ranking-and-score-output]] CLI search ranking and score output
-- 🔵 [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] App in-process protocol bridge: Tauri custom scheme over the web router
-- 🔵 [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents
 - 🔵 [[STORY-187|STORY-187-app-live-reload-via-a-web-reachable-file-watcher]] App live reload via a web-reachable file watcher
-- 🔵 [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle
 - 🔵 [[STORY-244|STORY-244-github-native-blocks-blocked-by-via-issue-dependencies]] GitHub-native blocks/blocked-by via issue dependencies
 
 **🟢 complete**
 
-- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
 - 🟢 [[STORY-155|STORY-155-graphql-layer-and-cached-schema-snapshot]] GraphQL layer and cached schema snapshot
 - 🟢 [[STORY-156|STORY-156-attribute-write-path-and-github-attribute-round-trip]] Attribute write path and github attribute round-trip
 - 🟢 [[STORY-157|STORY-157-native-issue-type-as-document-attribute]] Native issue-type as document attribute
@@ -351,8 +340,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-178|STORY-178-search-route-over-engine-search]] Search route over engine search
 - 🟢 [[STORY-179|STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render]] Lift flatten_forest/compare_siblings into engine; GET /graph tree render
 - 🟢 [[STORY-180|STORY-180-github-deep-links-repo-coordinates-engine-github-url-per-backend]] GitHub deep-links: repo coordinates + engine::github_url per backend
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
-- 🟢 [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome
 - 🟢 [[STORY-189|STORY-189-release-workflow]] Release workflow
 - 🟢 [[STORY-190|STORY-190-custom-github-label-per-document-type]] Custom GitHub label per document type
 - 🟢 [[STORY-191|STORY-191-github-issue-type-tag-classification-config-schema]] GitHub issue-type/tag classification config schema
@@ -426,6 +413,7 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-282|STORY-282-write-documents-back-to-the-shared-git-repo]] Write documents back to the shared git repo
 - 🟢 [[STORY-283|STORY-283-resolve-every-type-s-doc-root-to-one-path-shape]] Resolve every type's doc root to one path shape
 - 🟢 [[STORY-284|STORY-284-adopt-a-shared-doc-set-with-a-one-line-config]] Adopt a shared doc set with a one-line config
+- 🟢 [[STORY-290|STORY-290-remove-web-app-agent-source-and-cargo-features]] Remove web/app/agent source and cargo features
 
 **⚫ rejected**
 
@@ -445,10 +433,23 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **⚫ superseded**
 
+- ⚫ [[STORY-005|STORY-005-agent-workflow-skills]] ~~Agent Workflow Skills~~
 - ⚫ [[STORY-022|STORY-022-expanded-validation]] ~~Expanded Validation~~
 - ⚫ [[STORY-024|STORY-024-upward-consistency-validation]] ~~Upward Consistency Validation~~
 - ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~
+- ⚫ [[STORY-052|STORY-052-agent-management-screen]] ~~Agent management screen~~
 - ⚫ [[STORY-053|STORY-053-custom-agent-prompts]] ~~Custom agent prompts~~
+- ⚫ [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] ~~Agent runner trait and headless Claude implementation~~
+- ⚫ [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~
+- ⚫ [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] ~~Per-type opt-in config for agent actions~~
+- ⚫ [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+- ⚫ [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] ~~Interactive agent run mode with configurable command~~
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+- ⚫ [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] ~~Web doc page renders anchored context graph~~
+- ⚫ [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] ~~Web view: information architecture, categorical tag color, responsive app chrome~~
+- ⚫ [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] ~~App in-process protocol bridge: Tauri custom scheme over the web router~~
+- ⚫ [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~
+- ⚫ [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~
 
 ## [[Iterations]]
 
@@ -513,9 +514,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[ITERATION-042|ITERATION-042-scroll-padding-and-half-page-navigation]] Scroll padding and half-page navigation
 - 🟢 [[ITERATION-043|ITERATION-043-scrollbar-widget-for-focused-views]] Scrollbar widget for focused views
 - 🟢 [[ITERATION-044|ITERATION-044-status-picker-overlay]] Status picker overlay
-- 🟢 [[ITERATION-045|ITERATION-045-agent-execution-actions]] Agent execution actions
-- 🟢 [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] Agent dialog and keybinding
-- 🟢 [[ITERATION-047|ITERATION-047-agent-management-screen]] Agent management screen
 - 🟢 [[ITERATION-048|ITERATION-048-agent-feature-flag]] Agent feature flag
 - 🟢 [[ITERATION-049|ITERATION-049-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
 - 🟢 [[ITERATION-050|ITERATION-050-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
@@ -660,11 +658,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **🟢 complete**
 
-- 🟢 [[ITERATION-181|ITERATION-181-agentrunner-trait-and-claudep-headless-implementation]] AgentRunner trait and ClaudeP headless implementation
-- 🟢 [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] Prompt template discovery and minijinja rendering
-- 🟢 [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] Per-type agent opt-in config and resolution
-- 🟢 [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
-- 🟢 [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] Interactive agent run mode with terminal handover
 - 🟢 [[ITERATION-196|ITERATION-196-config-axes-and-status-newtype-data-model]] Config axes and status newtype data model
 - 🟢 [[ITERATION-197|ITERATION-197-transition-enforcement-parent-status-gates-and-config-migration]] Transition enforcement, parent-status gates, and config migration
 - 🟢 [[ITERATION-198|ITERATION-198-config-introspection-and-mutation-cli]] Config introspection and mutation CLI
@@ -702,22 +695,8 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[ITERATION-239|ITERATION-239-web-serve-skeleton-feature-gate-axum-server-arc-store-get-document-list]] web serve skeleton: feature gate, axum server, Arc<Store>, GET / document list
 - 🟢 [[ITERATION-240|ITERATION-240-search-route-over-engine-search]] Search route over engine search
 - 🟢 [[ITERATION-241|ITERATION-241-github-deep-links-engine-github-url-per-backend-repo-coordinates]] GitHub deep-links: engine::github_url per backend + repo coordinates
-- 🟢 [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] Web view stylesheet foundation: tokens, theming, embedded fonts
-- 🟢 [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] Web view document page: grid, metadata, status encoding
-- 🟢 [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] Web view list, search, filter, and graph tree styling
-- 🟢 [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] Web view app shell: sidebar + header, back-link, clickable tag filter
-- 🟢 [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] Web graph view pivot picker (parity with TUI)
-- 🟢 [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] Web view CSS fixes: search width, full-height surface
-- 🟢 [[ITERATION-248|ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways]] Web doc view renders anchored context graph both ways
-- 🟢 [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] List rows: tags and status color with deterministic tag hue
-- 🟢 [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail
-- 🟢 [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] Full-height collapsing icon rail and responsive double-sidebar reflow
-- 🟢 [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] App bridge walking skeleton: render GET / in a Tauri window via the web router
-- 🟢 [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] Native app project picker and launch-load
-- 🟢 [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] Native app recents, File menu, and project switching
 - 🟢 [[ITERATION-255|ITERATION-255-web-reachable-file-watcher-engine-watch-set-lift-and-arc-store-swap]] Web-reachable file watcher: engine watch-set lift and Arc Store swap
 - 🟢 [[ITERATION-256|ITERATION-256-wire-live-reload-watcher-into-serve-and-re-point-on-project-switch]] Wire live-reload watcher into serve and re-point on project switch
-- 🟢 [[ITERATION-257|ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build]] Unsigned macOS app bundle via cargo tauri build
 - 🟢 [[ITERATION-258|ITERATION-258-tag-driven-release-automation]] release-plz version bump + crates.io publish
 - 🟢 [[ITERATION-259|ITERATION-259-cross-compile-cli-macos-app-github-release]] Cross-compile CLI + macOS .app + GitHub Release
 - 🟢 [[ITERATION-260|ITERATION-260-unify-ci-release-publish-on-nix-cache-nix-action]] Unify CI/release/publish on Nix + cache-nix-action
@@ -908,7 +887,29 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **⚫ superseded**
 
+- ⚫ [[ITERATION-045|ITERATION-045-agent-execution-actions]] ~~Agent execution actions~~
+- ⚫ [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] ~~Agent dialog and keybinding~~
+- ⚫ [[ITERATION-047|ITERATION-047-agent-management-screen]] ~~Agent management screen~~
+- ⚫ [[ITERATION-181|ITERATION-181-agentrunner-trait-and-claudep-headless-implementation]] ~~AgentRunner trait and ClaudeP headless implementation~~
+- ⚫ [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] ~~Prompt template discovery and minijinja rendering~~
+- ⚫ [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] ~~Per-type agent opt-in config and resolution~~
+- ⚫ [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+- ⚫ [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] ~~Interactive agent run mode with terminal handover~~
 - ⚫ [[ITERATION-223|ITERATION-223-surface-milestone-targeted-by-issues-in-related-frontmatter]] ~~Surface milestone targeted-by issues in related frontmatter~~
+- ⚫ [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] ~~Web view stylesheet foundation: tokens, theming, embedded fonts~~
+- ⚫ [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] ~~Web view document page: grid, metadata, status encoding~~
+- ⚫ [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] ~~Web view list, search, filter, and graph tree styling~~
+- ⚫ [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] ~~Web view app shell: sidebar + header, back-link, clickable tag filter~~
+- ⚫ [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] ~~Web graph view pivot picker (parity with TUI)~~
+- ⚫ [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] ~~Web view CSS fixes: search width, full-height surface~~
+- ⚫ [[ITERATION-248|ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways]] ~~Web doc view renders anchored context graph both ways~~
+- ⚫ [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] ~~List rows: tags and status color with deterministic tag hue~~
+- ⚫ [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] ~~Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail~~
+- ⚫ [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] ~~Full-height collapsing icon rail and responsive double-sidebar reflow~~
+- ⚫ [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] ~~App bridge walking skeleton: render GET / in a Tauri window via the web router~~
+- ⚫ [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] ~~Native app project picker and launch-load~~
+- ⚫ [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] ~~Native app recents, File menu, and project switching~~
+- ⚫ [[ITERATION-257|ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build]] ~~Unsigned macOS app bundle via cargo tauri build~~
 
 ## [[ADRs]]
 
@@ -916,11 +917,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 - 🟡 [[ADR-008|ADR-008-context-model-is-a-multi-parent-dag-not-a-linear-chain]] Context model is a multi-parent DAG, not a linear chain
 - 🟡 [[ADR-009|ADR-009-depth-bounded-related-traversal-with-distance-tagging]] Depth-bounded related traversal with distance tagging
-- 🟡 [[ADR-014|ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl]] AgentRunner trait as subprocess seam with claude -p as sole v1 impl
-- 🟡 [[ADR-015|ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults]] Agent prompts are user-authored templates with zero engine defaults
-- 🟡 [[ADR-016|ADR-016-per-type-opt-in-for-agent-mode-off-by-default]] Per-type opt-in for agent mode, off by default
-- 🟡 [[ADR-017|ADR-017-two-run-modes-on-the-agent-runtime-seam-interactive-via-tui-terminal-handover]] Interactive run mode via a configurable shell command and TUI terminal handover
-- 🟡 [[ADR-018|ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out]] Multi-document agent dispatch is single-launch over a documents render scope, not fan-out
 - 🟡 [[ADR-025|ADR-025-partial-graphql-responses-are-the-error-model]] Partial GraphQL responses are the error model
 - 🟡 [[ADR-026|ADR-026-owner-account-kind-is-a-selected-field-not-a-failed-request]] Owner account kind is a selected field, not a failed request
 
@@ -954,10 +950,16 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[ADR-033|ADR-033-status-conditioned-create-gating-is-abandoned-not-relocated]] Status-conditioned create gating is abandoned, not relocated
 - 🟢 [[ADR-034|ADR-034-an-edge-is-asked-with-the-declaring-document-s-type-as-from]] An edge is asked with the declaring document's type as from
 - 🟢 [[ADR-035|ADR-035-a-traversal-row-suppresses-the-relationship-s-global-marker-for-both-roles]] A traversal row suppresses the relationship's global marker for both roles
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 **⚫ superseded**
 
 - ⚫ [[ADR-002|ADR-002-frontmatter-only-indexing]] ~~Frontmatter-Only Indexing~~
+- ⚫ [[ADR-014|ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl]] ~~AgentRunner trait as subprocess seam with claude -p as sole v1 impl~~
+- ⚫ [[ADR-015|ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults]] ~~Agent prompts are user-authored templates with zero engine defaults~~
+- ⚫ [[ADR-016|ADR-016-per-type-opt-in-for-agent-mode-off-by-default]] ~~Per-type opt-in for agent mode, off by default~~
+- ⚫ [[ADR-017|ADR-017-two-run-modes-on-the-agent-runtime-seam-interactive-via-tui-terminal-handover]] ~~Interactive run mode via a configurable shell command and TUI terminal handover~~
+- ⚫ [[ADR-018|ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out]] ~~Multi-document agent dispatch is single-launch over a documents render scope, not fan-out~~
 - ⚫ [[ADR-022|ADR-022-status-conditioned-gates-instead-of-a-phase-axis]] ~~Status-conditioned gates instead of a phase axis~~
 
 ## [[Audits]]

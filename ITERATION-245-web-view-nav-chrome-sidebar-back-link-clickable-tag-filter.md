@@ -1,8 +1,8 @@
 # ITERATION-245 — Web view app shell: sidebar + header, back-link, clickable tag filter
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · agent · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view 🟢
+> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~ ⚫
 
 ## Objective
 
@@ -79,18 +79,24 @@ Net-new chrome beyond [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to
 
 **Implements**
 
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_245["ITERATION-245 Web view app shell: sidebar + header, back-link, clickable tag filter"]
   STORY_182["STORY-182 Apply the Neo-Swiss design system to the web view"]
   ITERATION_245 -->|implements| STORY_182
+  ADR_037 -->|supersedes| ITERATION_245
   style ITERATION_245 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter.md) · mirror, do not edit here</sub>

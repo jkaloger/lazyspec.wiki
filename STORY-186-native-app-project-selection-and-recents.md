@@ -1,8 +1,8 @@
 # STORY-186 — Native app project selection and recents
 
-🔵 `in-progress` · [[story|Stories]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[story|Stories]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view 🟢
+> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~ ⚫
 
 ## Value
 
@@ -62,22 +62,28 @@ Layering: `app -> web -> engine` only. Project selection, validation, recents, a
 
 **Implemented by** — 2/2 complete
 
-- 🟢 [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] Native app project picker and launch-load
-- 🟢 [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] Native app recents, File menu, and project switching
+- ⚫ [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] ~~Native app project picker and launch-load~~
+- ⚫ [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] ~~Native app recents, File menu, and project switching~~
 
 **Implements**
 
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_253["ITERATION-253 Native app project picker and launch-load"]
   ITERATION_254["ITERATION-254 Native app recents, File menu, and project switching"]
   RFC_054["RFC-054 Native macOS desktop app bundling the read-only web view"]
   STORY_186["STORY-186 Native app project selection and recents"]
   STORY_186 -->|implements| RFC_054
+  ADR_037 -->|supersedes| STORY_186
   ITERATION_253 -->|implements| STORY_186
   ITERATION_254 -->|implements| STORY_186
   style STORY_186 stroke-width:3px
@@ -85,4 +91,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-186-native-app-project-selection-and-recents.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-186-native-app-project-selection-and-recents.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-186-native-app-project-selection-and-recents.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-186-native-app-project-selection-and-recents.md) · mirror, do not edit here</sub>

@@ -139,4 +139,4 @@ graph LR
 
 - Plugin mechanics verified against Claude Code docs: code.claude.com/docs/en/plugins-reference, plugin-marketplaces, hooks (2026-06-29)
 
-<sub>Source: [docs/rfcs/RFC-051-package-skills-and-convention-hook-as-a-claude-code-plugin.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-051-package-skills-and-convention-hook-as-a-claude-code-plugin.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-051-package-skills-and-convention-hook-as-a-claude-code-plugin.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-051-package-skills-and-convention-hook-as-a-claude-code-plugin.md) · mirror, do not edit here</sub>

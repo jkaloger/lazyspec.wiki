@@ -1,8 +1,8 @@
 # ITERATION-184 — Template-driven TUI agent action dialog
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-06-19
+⚫ `superseded` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog 🟢
+> **Implements** [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~ ⚫
 
 ## Context
 
@@ -347,18 +347,24 @@ Decisions:
 
 **Implements**
 
-- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
+- ⚫ [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_184["ITERATION-184 Template-driven TUI agent action dialog"]
   STORY_135["STORY-135 Template-driven TUI agent action dialog"]
   ITERATION_184 -->|implements| STORY_135
+  ADR_037 -->|supersedes| ITERATION_184
   style ITERATION_184 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-184-template-driven-tui-agent-action-dialog.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-184-template-driven-tui-agent-action-dialog.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-184-template-driven-tui-agent-action-dialog.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-184-template-driven-tui-agent-action-dialog.md) · mirror, do not edit here</sub>

@@ -1,8 +1,8 @@
 # ITERATION-254 — Native app recents, File menu, and project switching
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Implements** [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents 🔵
+> **Implements** [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~ ⚫
 
 ## Objective
 
@@ -56,18 +56,24 @@ Persist a recents list in the platform config dir, add a native File menu (Open 
 
 **Implements**
 
-- 🔵 [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents
+- ⚫ [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_254["ITERATION-254 Native app recents, File menu, and project switching"]
   STORY_186["STORY-186 Native app project selection and recents"]
   ITERATION_254 -->|implements| STORY_186
+  ADR_037 -->|supersedes| ITERATION_254
   style ITERATION_254 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-254-native-app-recents-file-menu-and-project-switching.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-254-native-app-recents-file-menu-and-project-switching.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-254-native-app-recents-file-menu-and-project-switching.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-254-native-app-recents-file-menu-and-project-switching.md) · mirror, do not edit here</sub>

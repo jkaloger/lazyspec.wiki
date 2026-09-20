@@ -11,7 +11,7 @@ Symbol extraction resolves `@ref` directives to concrete source code. Given a fi
 
 ## The SymbolExtractor Trait
 
-**src/engine/symbols.rs** @ `021d597` (SymbolExtractor)
+**src/engine/symbols.rs** @ `2c56ed0` (SymbolExtractor)
 ```rust
 pub trait SymbolExtractor {
     fn extract(&self, source: &str, symbol: &str) -> Option<String>;
@@ -22,7 +22,7 @@ The `SymbolExtractor` trait defines a single method, `extract(&self, source: &st
 
 ## CST Walk
 
-**src/engine/symbols.rs** @ `021d597` (find_symbol_node)
+**src/engine/symbols.rs** @ `2c56ed0` (find_symbol_node)
 ```rust
 fn find_symbol_node(
     cursor: &mut TreeCursor,
@@ -67,7 +67,7 @@ Both extractors delegate to `find_symbol_node`, a recursive function that walks 
 
 ## TypeScript Extractor
 
-**src/engine/symbols.rs** @ `021d597` (TypeScriptSymbolExtractor)
+**src/engine/symbols.rs** @ `2c56ed0` (TypeScriptSymbolExtractor)
 ```rust
 pub struct TypeScriptSymbolExtractor;
 ```
@@ -82,7 +82,7 @@ pub struct TypeScriptSymbolExtractor;
 
 ## Rust Extractor
 
-**src/engine/symbols.rs** @ `021d597` (RustSymbolExtractor)
+**src/engine/symbols.rs** @ `2c56ed0` (RustSymbolExtractor)
 ```rust
 pub struct RustSymbolExtractor;
 ```
@@ -131,4 +131,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-006-symbol-extraction.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/specs/SPEC-006-symbol-extraction.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-006-symbol-extraction.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-006-symbol-extraction.md) · mirror, do not edit here</sub>

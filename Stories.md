@@ -1,6 +1,6 @@
 # Stories
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -32,17 +32,12 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
 - 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
 
-**🟣 review**
-
-- 🟣 [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph
-
 **🟢 accepted**
 
 - 🟢 [[STORY-001|STORY-001-document-model-and-store]] Document Model and Store
 - 🟢 [[STORY-002|STORY-002-cli-commands]] CLI Commands
 - 🟢 [[STORY-003|STORY-003-tui-dashboard]] TUI Dashboard
 - 🟢 [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types
-- 🟢 [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills
 - 🟢 [[STORY-006|STORY-006-create-form-ui-and-input-handling]] Create Form UI and Input Handling
 - 🟢 [[STORY-007|STORY-007-document-creation-on-submit]] Document Creation on Submit
 - 🟢 [[STORY-008|STORY-008-delete-confirmation-dialog]] Delete Confirmation Dialog
@@ -76,7 +71,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-047|STORY-047-table-widget-for-document-list]] Table widget for document list
 - 🟢 [[STORY-048|STORY-048-scroll-padding-and-half-page-navigation]] Scroll padding and half-page navigation
 - 🟢 [[STORY-049|STORY-049-scrollbar-for-focused-views]] Scrollbar for focused views
-- 🟢 [[STORY-052|STORY-052-agent-management-screen]] Agent management screen
 - 🟢 [[STORY-054|STORY-054-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
 - 🟢 [[STORY-055|STORY-055-ref-parsing-and-expansion-pipeline]] Ref parsing and expansion pipeline
 - 🟢 [[STORY-056|STORY-056-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
@@ -145,10 +139,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-126|STORY-126-relationship-vocabulary-as-config]] Relationship vocabulary as config
 - 🟢 [[STORY-127|STORY-127-init-writes-relationships-and-rules]] init writes relationships and rules
 - 🟢 [[STORY-128|STORY-128-fix-config-migration]] fix --config migration
-- 🟢 [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation
-- 🟢 [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions
-- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
-- 🟢 [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] Interactive agent run mode with configurable command
 - 🟢 [[STORY-137|STORY-137-settings-view-mode-and-read-only-config-display]] Settings view mode and read-only config display
 - 🟢 [[STORY-138|STORY-138-reloadable-session-config-and-config-file-watching]] Reloadable session config and config-file watching
 - 🟢 [[STORY-139|STORY-139-inline-scalar-config-editing-with-atomic-save]] Inline scalar config editing with atomic save
@@ -180,15 +170,11 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🔵 [[STORY-129|STORY-129-engine-fuzzy-matcher-and-ranked-search]] Engine fuzzy matcher and ranked search
 - 🔵 [[STORY-130|STORY-130-tui-fuzzy-filter-with-match-highlight]] TUI fuzzy filter with match highlight
 - 🔵 [[STORY-131|STORY-131-cli-search-ranking-and-score-output]] CLI search ranking and score output
-- 🔵 [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] App in-process protocol bridge: Tauri custom scheme over the web router
-- 🔵 [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents
 - 🔵 [[STORY-187|STORY-187-app-live-reload-via-a-web-reachable-file-watcher]] App live reload via a web-reachable file watcher
-- 🔵 [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle
 - 🔵 [[STORY-244|STORY-244-github-native-blocks-blocked-by-via-issue-dependencies]] GitHub-native blocks/blocked-by via issue dependencies
 
 **🟢 complete**
 
-- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
 - 🟢 [[STORY-155|STORY-155-graphql-layer-and-cached-schema-snapshot]] GraphQL layer and cached schema snapshot
 - 🟢 [[STORY-156|STORY-156-attribute-write-path-and-github-attribute-round-trip]] Attribute write path and github attribute round-trip
 - 🟢 [[STORY-157|STORY-157-native-issue-type-as-document-attribute]] Native issue-type as document attribute
@@ -211,8 +197,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-178|STORY-178-search-route-over-engine-search]] Search route over engine search
 - 🟢 [[STORY-179|STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render]] Lift flatten_forest/compare_siblings into engine; GET /graph tree render
 - 🟢 [[STORY-180|STORY-180-github-deep-links-repo-coordinates-engine-github-url-per-backend]] GitHub deep-links: repo coordinates + engine::github_url per backend
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
-- 🟢 [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome
 - 🟢 [[STORY-189|STORY-189-release-workflow]] Release workflow
 - 🟢 [[STORY-190|STORY-190-custom-github-label-per-document-type]] Custom GitHub label per document type
 - 🟢 [[STORY-191|STORY-191-github-issue-type-tag-classification-config-schema]] GitHub issue-type/tag classification config schema
@@ -286,6 +270,7 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[STORY-282|STORY-282-write-documents-back-to-the-shared-git-repo]] Write documents back to the shared git repo
 - 🟢 [[STORY-283|STORY-283-resolve-every-type-s-doc-root-to-one-path-shape]] Resolve every type's doc root to one path shape
 - 🟢 [[STORY-284|STORY-284-adopt-a-shared-doc-set-with-a-one-line-config]] Adopt a shared doc set with a one-line config
+- 🟢 [[STORY-290|STORY-290-remove-web-app-agent-source-and-cargo-features]] Remove web/app/agent source and cargo features
 
 **⚫ rejected**
 
@@ -305,7 +290,20 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **⚫ superseded**
 
+- ⚫ [[STORY-005|STORY-005-agent-workflow-skills]] ~~Agent Workflow Skills~~
 - ⚫ [[STORY-022|STORY-022-expanded-validation]] ~~Expanded Validation~~
 - ⚫ [[STORY-024|STORY-024-upward-consistency-validation]] ~~Upward Consistency Validation~~
 - ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~
+- ⚫ [[STORY-052|STORY-052-agent-management-screen]] ~~Agent management screen~~
 - ⚫ [[STORY-053|STORY-053-custom-agent-prompts]] ~~Custom agent prompts~~
+- ⚫ [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] ~~Agent runner trait and headless Claude implementation~~
+- ⚫ [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~
+- ⚫ [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] ~~Per-type opt-in config for agent actions~~
+- ⚫ [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+- ⚫ [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] ~~Interactive agent run mode with configurable command~~
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+- ⚫ [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] ~~Web doc page renders anchored context graph~~
+- ⚫ [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] ~~Web view: information architecture, categorical tag color, responsive app chrome~~
+- ⚫ [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] ~~App in-process protocol bridge: Tauri custom scheme over the web router~~
+- ⚫ [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~
+- ⚫ [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~

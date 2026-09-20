@@ -103,4 +103,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-031-git-status-gutter-in-tui.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-031-git-status-gutter-in-tui.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-031-git-status-gutter-in-tui.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-031-git-status-gutter-in-tui.md) · mirror, do not edit here</sub>

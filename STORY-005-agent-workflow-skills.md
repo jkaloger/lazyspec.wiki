@@ -1,6 +1,6 @@
 # STORY-005 — Agent Workflow Skills
 
-🟢 `accepted` · [[story|Stories]] · 2026-03-05 · jkaloger · edited 2026-03-27
+⚫ `superseded` · [[story|Stories]] · 2026-03-05 · jkaloger · edited 2026-09-20
 [[#skills|Tag-skills]] [[#agents|Tag-agents]] [[#superpowers|Tag-superpowers]]
 
 > **Implements** [[RFC-002|RFC-002-ai-driven-workflow]] AI-Driven Development Workflow 🟢
@@ -74,19 +74,25 @@ AI agents need structured guidance on how to use lazyspec within the development
 
 - 🟢 [[RFC-002|RFC-002-ai-driven-workflow]] AI-Driven Development Workflow
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
   03["03 AI-Driven Workflow Implementation"]
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_002["RFC-002 AI-Driven Development Workflow"]
   STORY_005["STORY-005 Agent Workflow Skills"]
   STORY_005 -->|implements| RFC_002
   03 -->|implements| STORY_005
   03 -->|implements| STORY_005
+  ADR_037 -->|supersedes| STORY_005
   style STORY_005 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-005-agent-workflow-skills.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-005-agent-workflow-skills.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-005-agent-workflow-skills.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-005-agent-workflow-skills.md) · mirror, do not edit here</sub>

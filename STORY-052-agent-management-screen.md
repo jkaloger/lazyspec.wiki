@@ -1,6 +1,6 @@
 # STORY-052 — Agent management screen
 
-🟢 `accepted` · [[story|Stories]] · 2026-03-08 · jkaloger · edited 2026-03-27
+⚫ `superseded` · [[story|Stories]] · 2026-03-08 · jkaloger · edited 2026-09-20
 
 > **Implements** [[RFC-016|RFC-016-init-agents-from-tui]] ~~Init agents from tui~~ ⚫
 
@@ -53,24 +53,30 @@ visibility layer; invocation and prompt management are handled separately.
 
 ## Relations
 
-**Implemented by** — 0/2 complete
+**Implemented by** — 2/2 complete
 
-- 🟢 [[ITERATION-047|ITERATION-047-agent-management-screen]] Agent management screen
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
+- ⚫ [[ITERATION-047|ITERATION-047-agent-management-screen]] ~~Agent management screen~~
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~
 
 **Implements**
 
 - ⚫ [[RFC-016|RFC-016-init-agents-from-tui]] ~~Init agents from tui~~
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_047["ITERATION-047 Agent management screen"]
   RFC_016["RFC-016 Init agents from tui"]
   SPEC_019["SPEC-019 Agent Integration"]
   STORY_052["STORY-052 Agent management screen"]
   STORY_052 -->|implements| RFC_016
+  ADR_037 -->|supersedes| STORY_052
   ITERATION_047 -->|implements| STORY_052
   SPEC_019 -->|implements| STORY_052
   style STORY_052 stroke-width:3px
@@ -78,4 +84,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-052-agent-management-screen.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-052-agent-management-screen.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-052-agent-management-screen.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-052-agent-management-screen.md) · mirror, do not edit here</sub>

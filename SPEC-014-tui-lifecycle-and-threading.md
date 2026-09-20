@@ -13,7 +13,7 @@ The TUI application follows a multi-threaded architecture where a single main th
 
 ## Initialization
 
-**src/tui/infra/event_loop.rs** @ `021d597` (run)
+**src/tui/infra/event_loop.rs** @ `2c56ed0` (run)
 ```rust
 pub fn run(store: Store, config: &Config) -> Result<()> {
     // Owned, reassignable session config: `reload_session` re-parses
@@ -281,9 +281,6 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
         }
         perf_log::log_duration("between_frames", t);
 
-        #[cfg(feature = "agent")]
-        app.agent_spawner.poll_finished();
-
         let t = Instant::now();
         match rx.recv_timeout(Duration::from_millis(16)) {
             Ok(event) => {
@@ -482,53 +479,6 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
             }
         }
 
-        #[cfg(feature = "agent")]
-        if let Some(session_id) = app.resume_request.take() {
-            let _stdin_guard = stdin_lock.lock().unwrap_or_else(PoisonError::into_inner);
-            while rx.try_recv().is_ok() {}
-
-            execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
-            disable_raw_mode()?;
-            let _ = Command::new("claude")
-                .args(["--resume", &session_id])
-                .status();
-            enable_raw_mode()?;
-            execute!(terminal.backend_mut(), EnterAlternateScreen)?;
-            terminal.clear()?;
-
-            drain_stdin();
-            while rx.try_recv().is_ok() {}
-            drop(_stdin_guard);
-            let root = app.store.root().to_path_buf();
-            app.store = Store::load(&root, &config)?;
-            app.refresh_validation(&config);
-        }
-
-        #[cfg(feature = "agent")]
-        if let Some(req) = app.interactive_request.take() {
-            let _stdin_guard = stdin_lock.lock().unwrap_or_else(PoisonError::into_inner);
-            while rx.try_recv().is_ok() {}
-
-            execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
-            disable_raw_mode()?;
-            let mut command = crate::engine::agent_interactive::build_interactive_command(
-                &req.cmd,
-                &req.prompt,
-                &req.doc_path,
-            );
-            let _ = command.status();
-            enable_raw_mode()?;
-            execute!(terminal.backend_mut(), EnterAlternateScreen)?;
-            terminal.clear()?;
-
-            drain_stdin();
-            while rx.try_recv().is_ok() {}
-            drop(_stdin_guard);
-            let root = app.store.root().to_path_buf();
-            app.store = Store::load(&root, &config)?;
-            app.refresh_validation(&config);
-        }
-
         if app.fix_request {
             app.fix_request = false;
             let root = app.store.root().to_path_buf();
@@ -596,7 +546,7 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
 
 The `run` function is the TUI entrypoint. It enables raw mode, enters the alternate screen, and constructs a ratatui `Terminal` backed by crossterm. An `App` is created with an initial halfblocks `Picker` (a cheap fallback that does not require terminal queries), then validation is run against the loaded store.
 
-**src/tui/state/app.rs** @ `021d597` (App)
+**src/tui/state/app.rs** @ `2c56ed0` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -679,14 +629,6 @@ pub struct App {
     pub status_picker: StatusPicker,
     pub link_editor: LinkEditor,
     pub provenance_editor: ProvenanceEditor,
-    #[cfg(feature = "agent")]
-    pub agent_dialog: AgentDialog,
-    #[cfg(feature = "agent")]
-    pub agent_spawner: AgentSpawner,
-    /// User-authored prompt templates discovered under `.lazyspec/agents/`,
-    /// loaded once at construction (ADR-015 zero-defaults: empty when absent).
-    #[cfg(feature = "agent")]
-    pub agent_prompts: Vec<crate::engine::prompt::AgentPrompt>,
     pub view_mode: ViewMode,
     pub graph_nodes: Vec<GraphNode>,
     pub graph_selected: usize,
@@ -723,15 +665,6 @@ pub struct App {
     pub doc_list_offset: usize,
     pub doc_list_height: usize,
     pub fullscreen_height: usize,
-    #[cfg(feature = "agent")]
-    pub agent_selected_index: usize,
-    #[cfg(feature = "agent")]
-    pub resume_request: Option<String>,
-    /// A pending interactive-agent terminal handover (RFC-046 slice 5). Set when a
-    /// `mode: interactive` template is selected; drained by the event loop, which
-    /// suspends/runs/restores the terminal. No AgentRecord is written (AC7).
-    #[cfg(feature = "agent")]
-    pub interactive_request: Option<super::forms::InteractiveRequest>,
     pub expanded_body_cache: HashMap<PathBuf, String>,
     /// Documents whose cached body is out of date but still on screen (BUG-031).
     /// The preview falls back to an empty body on a cache miss, so invalidation
@@ -832,7 +765,7 @@ Three persistent threads exist for the lifetime of the application, plus a one-s
 
 The main thread owns the `App` struct, the ratatui `Terminal`, and the crossbeam receiver. Each iteration of the main loop performs: draw, request background expansion and diagram renders, then `recv_timeout` on the channel for 16ms. When events arrive, it drains them all via `try_recv` before proceeding to post-loop checks (editor launch, fix request, quit).
 
-**src/tui/infra/event_loop.rs** @ `021d597` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `2c56ed0` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -995,8 +928,6 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                 }
             }
         }
-        #[cfg(feature = "agent")]
-        AppEvent::AgentFinished => {}
     }
     needs_validation
 }
@@ -1014,7 +945,7 @@ The `notify` crate spawns its own OS thread internally. `run` creates a `recomme
 
 A one-shot thread launched at startup that detects terminal image protocol support and diagram tool availability. It calls `create_picker`, which queries the terminal via `Picker::from_query_stdio` and falls back to halfblocks on failure. The result arrives as `AppEvent::ProbeResult`, which replaces the initial halfblocks picker and populates `terminal_image_protocol` and `tool_availability` on the app.
 
-**src/tui/infra/terminal_caps.rs** @ `021d597` (create_picker)
+**src/tui/infra/terminal_caps.rs** @ `2c56ed0` (create_picker)
 ```rust
 pub fn create_picker() -> Picker {
     Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks())
@@ -1023,7 +954,7 @@ pub fn create_picker() -> Picker {
 
 ## Channel Architecture
 
-**src/tui/state/app.rs** @ `021d597` (AppEvent)
+**src/tui/state/app.rs** @ `2c56ed0` (AppEvent)
 ```rust
 pub enum AppEvent {
     Terminal(crossterm::event::KeyEvent),
@@ -1061,8 +992,6 @@ pub enum AppEvent {
         warnings: Vec<String>,
     },
     GhPushResult(Result<(), String>),
-    #[cfg(feature = "agent")]
-    AgentFinished,
 }
 ```
 
@@ -1082,7 +1011,7 @@ The main loop calls `recv_timeout(Duration::from_millis(16))` to wait for the fi
 
 When the main thread needs to hand terminal control to an external process (editor or Claude agent), it follows a specific pause protocol:
 
-**src/tui/infra/event_loop.rs** @ `021d597` (run_editor)
+**src/tui/infra/event_loop.rs** @ `2c56ed0` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -1125,7 +1054,7 @@ Watch registration is non-recursive: only the top-level directory for each docum
 
 ## Terminal Capability Detection
 
-**src/tui/infra/terminal_caps.rs** @ `021d597` (TerminalImageProtocol)
+**src/tui/infra/terminal_caps.rs** @ `2c56ed0` (TerminalImageProtocol)
 ```rust
 pub enum TerminalImageProtocol {
     Sixel,
@@ -1167,4 +1096,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>

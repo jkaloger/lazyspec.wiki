@@ -76,9 +76,9 @@
 
 ## Relations
 
-**Implemented by** — 0/1 complete
+**Implemented by** — 1/1 complete
 
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~
 
 **Implements**
 
@@ -86,7 +86,7 @@
 
 **Superseded by**
 
-- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
+- ⚫ [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~
 
 <details><summary>Graph</summary>
 
@@ -104,4 +104,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-053-custom-agent-prompts.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-053-custom-agent-prompts.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-053-custom-agent-prompts.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-053-custom-agent-prompts.md) · mirror, do not edit here</sub>

@@ -25,16 +25,22 @@ Deleting the app/web source code or cargo features — separate decision.
 
 - 🟢 [[ITERATION-307|ITERATION-307-remove-release-asset-uploads-and-tauri-build-from-publish-workflow]] Remove release asset uploads and tauri build from publish workflow
 
+**Related to**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_307["ITERATION-307 Remove release asset uploads and tauri build from publish workflow"]
   STORY_214["STORY-214 Deprecate web/native app builds in CI"]
+  ADR_037 -->|related-to| STORY_214
   ITERATION_307 -->|implements| STORY_214
   style STORY_214 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-214-deprecate-web-native-app-builds-in-ci.md) · mirror, do not edit here</sub>

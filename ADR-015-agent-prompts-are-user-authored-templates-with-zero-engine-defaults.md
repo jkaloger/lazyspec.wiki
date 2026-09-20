@@ -1,6 +1,6 @@
 # ADR-015 — Agent prompts are user-authored templates with zero engine defaults
 
-🟡 `draft` · [[adr|ADRs]] · 2026-06-18 · jkaloger · edited 2026-06-18
+⚫ `superseded` · [[adr|ADRs]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Related to** [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates 🟢
 
@@ -28,16 +28,22 @@ Rejected: `init` writes starter templates (still an opinion the engine owns abou
 
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
   ADR_015["ADR-015 Agent prompts are user-authored templates with zero engine defaults"]
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_046["RFC-046 Pluggable agent runtime and user-authored prompt templates"]
   ADR_015 -->|related-to| RFC_046
+  ADR_037 -->|supersedes| ADR_015
   style ADR_015 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/adrs/ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/adrs/ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/adrs/ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults.md) · mirror, do not edit here</sub>

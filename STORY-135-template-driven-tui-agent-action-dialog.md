@@ -1,6 +1,6 @@
 # STORY-135 — Template-driven TUI agent action dialog
 
-🟢 `accepted` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-06-19
+⚫ `superseded` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Implements** [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates 🟢
 >
@@ -87,11 +87,15 @@ The TUI agent dialog (`a` on a selected document) currently offers a fixed set o
 
 **Implemented by** — 1/1 complete
 
-- 🟢 [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
+- ⚫ [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
 
 **Implements**
 
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 **Supersedes**
 
@@ -101,16 +105,18 @@ The TUI agent dialog (`a` on a selected document) currently offers a fixed set o
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_184["ITERATION-184 Template-driven TUI agent action dialog"]
   RFC_046["RFC-046 Pluggable agent runtime and user-authored prompt templates"]
   STORY_051["STORY-051 Agent invocation from TUI"]
   STORY_135["STORY-135 Template-driven TUI agent action dialog"]
   STORY_135 -->|implements| RFC_046
   STORY_135 -->|supersedes| STORY_051
+  ADR_037 -->|supersedes| STORY_135
   ITERATION_184 -->|implements| STORY_135
   style STORY_135 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-135-template-driven-tui-agent-action-dialog.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-135-template-driven-tui-agent-action-dialog.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-135-template-driven-tui-agent-action-dialog.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-135-template-driven-tui-agent-action-dialog.md) · mirror, do not edit here</sub>

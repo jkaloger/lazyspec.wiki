@@ -2,7 +2,7 @@
 
 🟢 `complete` · [[story|Stories]] · 2026-06-30 · jkaloger · edited 2026-07-01
 
-> **Implements** [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs 🟢
+> **Implements** [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~ ⚫
 
 ## Context
 
@@ -73,7 +73,7 @@ The move must be behavior-preserving: the TUI re-points at the moved code with n
 
 **Implements**
 
-- 🟢 [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs
+- ⚫ [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~
 
 <details><summary>Graph</summary>
 
@@ -91,4 +91,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render.md) · mirror, do not edit here</sub>

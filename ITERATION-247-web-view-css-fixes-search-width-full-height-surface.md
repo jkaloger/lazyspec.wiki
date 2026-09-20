@@ -1,8 +1,8 @@
 # ITERATION-247 — Web view CSS fixes: search width, full-height surface
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · agent · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view 🟢
+> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~ ⚫
 
 <!-- intent: plan the concrete changes that satisfy a story's acceptance criteria -->
 
@@ -53,18 +53,24 @@ Place `color-scheme` inside existing `:root` block (`:17`). Add `html` rule near
 
 **Implements**
 
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_247["ITERATION-247 Web view CSS fixes: search width, full-height surface"]
   STORY_182["STORY-182 Apply the Neo-Swiss design system to the web view"]
   ITERATION_247 -->|implements| STORY_182
+  ADR_037 -->|supersedes| ITERATION_247
   style ITERATION_247 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-247-web-view-css-fixes-search-width-full-height-surface.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-247-web-view-css-fixes-search-width-full-height-surface.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-247-web-view-css-fixes-search-width-full-height-surface.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-247-web-view-css-fixes-search-width-full-height-surface.md) · mirror, do not edit here</sub>

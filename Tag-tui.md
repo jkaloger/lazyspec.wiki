@@ -8,7 +8,6 @@
 - 🟡 [[SPEC-016|SPEC-016-tui-document-operations]] TUI Document Operations
 - 🟡 [[SPEC-017|SPEC-017-tui-content-rendering]] TUI Content Rendering
 - 🟡 [[SPEC-018|SPEC-018-git-status-integration]] Git Status Integration
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
 - 🟡 [[SPEC-020|SPEC-020-tui-graph-view]] TUI Graph View
 - 🟡 [[SPEC-021|SPEC-021-tui-filters-view]] TUI Filters View
 - 🟡 [[SPEC-022|SPEC-022-tui-search-overlay]] TUI Search Overlay
@@ -76,4 +75,5 @@
 
 - ⚫ [[RFC-016|RFC-016-init-agents-from-tui]] ~~Init agents from tui~~
 - ⚫ [[RFC-036|RFC-036-agent-orchestration-daemon]] ~~Agent Orchestration Daemon~~
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~
 - ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~

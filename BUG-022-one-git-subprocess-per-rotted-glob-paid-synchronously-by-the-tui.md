@@ -32,4 +32,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/bugs/BUG-022-one-git-subprocess-per-rotted-glob-paid-synchronously-by-the-tui.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/bugs/BUG-022-one-git-subprocess-per-rotted-glob-paid-synchronously-by-the-tui.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-022-one-git-subprocess-per-rotted-glob-paid-synchronously-by-the-tui.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/bugs/BUG-022-one-git-subprocess-per-rotted-glob-paid-synchronously-by-the-tui.md) · mirror, do not edit here</sub>

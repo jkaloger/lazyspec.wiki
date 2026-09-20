@@ -1,6 +1,6 @@
 # Iterations
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -63,9 +63,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[ITERATION-042|ITERATION-042-scroll-padding-and-half-page-navigation]] Scroll padding and half-page navigation
 - 🟢 [[ITERATION-043|ITERATION-043-scrollbar-widget-for-focused-views]] Scrollbar widget for focused views
 - 🟢 [[ITERATION-044|ITERATION-044-status-picker-overlay]] Status picker overlay
-- 🟢 [[ITERATION-045|ITERATION-045-agent-execution-actions]] Agent execution actions
-- 🟢 [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] Agent dialog and keybinding
-- 🟢 [[ITERATION-047|ITERATION-047-agent-management-screen]] Agent management screen
 - 🟢 [[ITERATION-048|ITERATION-048-agent-feature-flag]] Agent feature flag
 - 🟢 [[ITERATION-049|ITERATION-049-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
 - 🟢 [[ITERATION-050|ITERATION-050-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
@@ -210,11 +207,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **🟢 complete**
 
-- 🟢 [[ITERATION-181|ITERATION-181-agentrunner-trait-and-claudep-headless-implementation]] AgentRunner trait and ClaudeP headless implementation
-- 🟢 [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] Prompt template discovery and minijinja rendering
-- 🟢 [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] Per-type agent opt-in config and resolution
-- 🟢 [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
-- 🟢 [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] Interactive agent run mode with terminal handover
 - 🟢 [[ITERATION-196|ITERATION-196-config-axes-and-status-newtype-data-model]] Config axes and status newtype data model
 - 🟢 [[ITERATION-197|ITERATION-197-transition-enforcement-parent-status-gates-and-config-migration]] Transition enforcement, parent-status gates, and config migration
 - 🟢 [[ITERATION-198|ITERATION-198-config-introspection-and-mutation-cli]] Config introspection and mutation CLI
@@ -252,22 +244,8 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[ITERATION-239|ITERATION-239-web-serve-skeleton-feature-gate-axum-server-arc-store-get-document-list]] web serve skeleton: feature gate, axum server, Arc<Store>, GET / document list
 - 🟢 [[ITERATION-240|ITERATION-240-search-route-over-engine-search]] Search route over engine search
 - 🟢 [[ITERATION-241|ITERATION-241-github-deep-links-engine-github-url-per-backend-repo-coordinates]] GitHub deep-links: engine::github_url per backend + repo coordinates
-- 🟢 [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] Web view stylesheet foundation: tokens, theming, embedded fonts
-- 🟢 [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] Web view document page: grid, metadata, status encoding
-- 🟢 [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] Web view list, search, filter, and graph tree styling
-- 🟢 [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] Web view app shell: sidebar + header, back-link, clickable tag filter
-- 🟢 [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] Web graph view pivot picker (parity with TUI)
-- 🟢 [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] Web view CSS fixes: search width, full-height surface
-- 🟢 [[ITERATION-248|ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways]] Web doc view renders anchored context graph both ways
-- 🟢 [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] List rows: tags and status color with deterministic tag hue
-- 🟢 [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail
-- 🟢 [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] Full-height collapsing icon rail and responsive double-sidebar reflow
-- 🟢 [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] App bridge walking skeleton: render GET / in a Tauri window via the web router
-- 🟢 [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] Native app project picker and launch-load
-- 🟢 [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] Native app recents, File menu, and project switching
 - 🟢 [[ITERATION-255|ITERATION-255-web-reachable-file-watcher-engine-watch-set-lift-and-arc-store-swap]] Web-reachable file watcher: engine watch-set lift and Arc Store swap
 - 🟢 [[ITERATION-256|ITERATION-256-wire-live-reload-watcher-into-serve-and-re-point-on-project-switch]] Wire live-reload watcher into serve and re-point on project switch
-- 🟢 [[ITERATION-257|ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build]] Unsigned macOS app bundle via cargo tauri build
 - 🟢 [[ITERATION-258|ITERATION-258-tag-driven-release-automation]] release-plz version bump + crates.io publish
 - 🟢 [[ITERATION-259|ITERATION-259-cross-compile-cli-macos-app-github-release]] Cross-compile CLI + macOS .app + GitHub Release
 - 🟢 [[ITERATION-260|ITERATION-260-unify-ci-release-publish-on-nix-cache-nix-action]] Unify CI/release/publish on Nix + cache-nix-action
@@ -458,4 +436,26 @@ Generated mirror of the documents in this repository at [021d597](https://github
 
 **⚫ superseded**
 
+- ⚫ [[ITERATION-045|ITERATION-045-agent-execution-actions]] ~~Agent execution actions~~
+- ⚫ [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] ~~Agent dialog and keybinding~~
+- ⚫ [[ITERATION-047|ITERATION-047-agent-management-screen]] ~~Agent management screen~~
+- ⚫ [[ITERATION-181|ITERATION-181-agentrunner-trait-and-claudep-headless-implementation]] ~~AgentRunner trait and ClaudeP headless implementation~~
+- ⚫ [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] ~~Prompt template discovery and minijinja rendering~~
+- ⚫ [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] ~~Per-type agent opt-in config and resolution~~
+- ⚫ [[ITERATION-184|ITERATION-184-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+- ⚫ [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] ~~Interactive agent run mode with terminal handover~~
 - ⚫ [[ITERATION-223|ITERATION-223-surface-milestone-targeted-by-issues-in-related-frontmatter]] ~~Surface milestone targeted-by issues in related frontmatter~~
+- ⚫ [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] ~~Web view stylesheet foundation: tokens, theming, embedded fonts~~
+- ⚫ [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] ~~Web view document page: grid, metadata, status encoding~~
+- ⚫ [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] ~~Web view list, search, filter, and graph tree styling~~
+- ⚫ [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] ~~Web view app shell: sidebar + header, back-link, clickable tag filter~~
+- ⚫ [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] ~~Web graph view pivot picker (parity with TUI)~~
+- ⚫ [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] ~~Web view CSS fixes: search width, full-height surface~~
+- ⚫ [[ITERATION-248|ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways]] ~~Web doc view renders anchored context graph both ways~~
+- ⚫ [[ITERATION-249|ITERATION-249-list-rows-tags-and-status-color-with-deterministic-tag-hue]] ~~List rows: tags and status color with deterministic tag hue~~
+- ⚫ [[ITERATION-250|ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail]] ~~Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail~~
+- ⚫ [[ITERATION-251|ITERATION-251-full-height-collapsing-icon-rail-and-responsive-double-sidebar-reflow]] ~~Full-height collapsing icon rail and responsive double-sidebar reflow~~
+- ⚫ [[ITERATION-252|ITERATION-252-app-bridge-walking-skeleton-render-get-in-a-tauri-window-via-the-web-router]] ~~App bridge walking skeleton: render GET / in a Tauri window via the web router~~
+- ⚫ [[ITERATION-253|ITERATION-253-native-app-project-picker-and-launch-load]] ~~Native app project picker and launch-load~~
+- ⚫ [[ITERATION-254|ITERATION-254-native-app-recents-file-menu-and-project-switching]] ~~Native app recents, File menu, and project switching~~
+- ⚫ [[ITERATION-257|ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build]] ~~Unsigned macOS app bundle via cargo tauri build~~

@@ -27,7 +27,7 @@ The primitive is deliberately larger than its consumer. Marking documents is use
 
 ### Selection primitive
 
-**src/tui/state/app.rs** @ `021d597` (App)
+**src/tui/state/app.rs** @ `2c56ed0` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -110,14 +110,6 @@ pub struct App {
     pub status_picker: StatusPicker,
     pub link_editor: LinkEditor,
     pub provenance_editor: ProvenanceEditor,
-    #[cfg(feature = "agent")]
-    pub agent_dialog: AgentDialog,
-    #[cfg(feature = "agent")]
-    pub agent_spawner: AgentSpawner,
-    /// User-authored prompt templates discovered under `.lazyspec/agents/`,
-    /// loaded once at construction (ADR-015 zero-defaults: empty when absent).
-    #[cfg(feature = "agent")]
-    pub agent_prompts: Vec<crate::engine::prompt::AgentPrompt>,
     pub view_mode: ViewMode,
     pub graph_nodes: Vec<GraphNode>,
     pub graph_selected: usize,
@@ -154,15 +146,6 @@ pub struct App {
     pub doc_list_offset: usize,
     pub doc_list_height: usize,
     pub fullscreen_height: usize,
-    #[cfg(feature = "agent")]
-    pub agent_selected_index: usize,
-    #[cfg(feature = "agent")]
-    pub resume_request: Option<String>,
-    /// A pending interactive-agent terminal handover (RFC-046 slice 5). Set when a
-    /// `mode: interactive` template is selected; drained by the event loop, which
-    /// suspends/runs/restores the terminal. No AgentRecord is written (AC7).
-    #[cfg(feature = "agent")]
-    pub interactive_request: Option<super::forms::InteractiveRequest>,
     pub expanded_body_cache: HashMap<PathBuf, String>,
     /// Documents whose cached body is out of date but still on screen (BUG-031).
     /// The preview falls back to an empty body on a cache miss, so invalidation
@@ -315,7 +298,7 @@ The interactive multi run is one terminal handover -- a single handover cannot f
 ## Interfaces
 
 - @draft MarkedSet -- the TUI marked set, keyed by document id; toggled by `space`, cleared on dispatch/`Esc`.
-- **src/tui/state/app.rs** @ `021d597` (App)
+- **src/tui/state/app.rs** @ `2c56ed0` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -398,14 +381,6 @@ pub struct App {
     pub status_picker: StatusPicker,
     pub link_editor: LinkEditor,
     pub provenance_editor: ProvenanceEditor,
-    #[cfg(feature = "agent")]
-    pub agent_dialog: AgentDialog,
-    #[cfg(feature = "agent")]
-    pub agent_spawner: AgentSpawner,
-    /// User-authored prompt templates discovered under `.lazyspec/agents/`,
-    /// loaded once at construction (ADR-015 zero-defaults: empty when absent).
-    #[cfg(feature = "agent")]
-    pub agent_prompts: Vec<crate::engine::prompt::AgentPrompt>,
     pub view_mode: ViewMode,
     pub graph_nodes: Vec<GraphNode>,
     pub graph_selected: usize,
@@ -442,15 +417,6 @@ pub struct App {
     pub doc_list_offset: usize,
     pub doc_list_height: usize,
     pub fullscreen_height: usize,
-    #[cfg(feature = "agent")]
-    pub agent_selected_index: usize,
-    #[cfg(feature = "agent")]
-    pub resume_request: Option<String>,
-    /// A pending interactive-agent terminal handover (RFC-046 slice 5). Set when a
-    /// `mode: interactive` template is selected; drained by the event loop, which
-    /// suspends/runs/restores the terminal. No AgentRecord is written (AC7).
-    #[cfg(feature = "agent")]
-    pub interactive_request: Option<super::forms::InteractiveRequest>,
     pub expanded_body_cache: HashMap<PathBuf, String>,
     /// Documents whose cached body is out of date but still on screen (BUG-031).
     /// The preview falls back to an empty body on a cache miss, so invalidation
@@ -542,15 +508,7 @@ pub struct App {
 ``` -- gains the marked set alongside `selected_doc`.
 - @draft AgentPrompt -- [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]]'s template model gains `multi: bool` (default `false`).
 - @draft AgentContext -- [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]]'s spawn input generalises `doc_path: PathBuf` to `doc_paths: Vec<PathBuf>`.
-- **src/tui/agent.rs** @ `021d597` (AgentSpawner)
-```rust
-pub struct AgentSpawner {
-    running: Vec<(String, Child)>,
-    pub records: Vec<AgentRecord>,
-    runner: Arc<dyn AgentRunner>,
-    history_dir: PathBuf,
-}
-``` -- dispatches a single spawn over the marked set; renders the `documents` scope.
+- > [unresolved: src/tui/agent.rs#AgentSpawner] -- dispatches a single spawn over the marked set; renders the `documents` scope.
 
 ## Stories
 
@@ -576,7 +534,7 @@ pub struct AgentSpawner {
 
 **Related to**
 
-- 🟡 [[ADR-018|ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out]] Multi-document agent dispatch is single-launch over a documents render scope, not fan-out
+- ⚫ [[ADR-018|ADR-018-multi-document-agent-dispatch-is-single-launch-over-a-documents-render-scope-not-fan-out]] ~~Multi-document agent dispatch is single-launch over a documents render scope, not fan-out~~
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
 - 🟣 [[RFC-073|RFC-073-tui-rethink-one-list-many-scopes-a-command-palette]] TUI rethink: one list, many scopes, a command palette
 
@@ -596,4 +554,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>

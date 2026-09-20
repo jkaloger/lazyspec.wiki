@@ -1,8 +1,8 @@
 # STORY-182 — Apply the Neo-Swiss design system to the web view
 
-🟢 `complete` · [[story|Stories]] · 2026-06-30 · unknown · edited 2026-07-01
+⚫ `superseded` · [[story|Stories]] · 2026-06-30 · unknown · edited 2026-09-20
 
-> **Implements** [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design 🟢
+> **Implements** [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~ ⚫
 
 <\!-- intent: one thin slice of user-observable value, testable -->
 
@@ -77,21 +77,26 @@ The shared `<head>` partial is the one place this touches markup ([[RFC-053|RFC-
 
 **Implemented by** — 6/6 complete
 
-- 🟢 [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] Web view stylesheet foundation: tokens, theming, embedded fonts
-- 🟢 [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] Web view document page: grid, metadata, status encoding
-- 🟢 [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] Web view list, search, filter, and graph tree styling
-- 🟢 [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] Web view app shell: sidebar + header, back-link, clickable tag filter
-- 🟢 [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] Web graph view pivot picker (parity with TUI)
-- 🟢 [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] Web view CSS fixes: search width, full-height surface
+- ⚫ [[ITERATION-242|ITERATION-242-web-view-stylesheet-foundation-tokens-theming-embedded-fonts]] ~~Web view stylesheet foundation: tokens, theming, embedded fonts~~
+- ⚫ [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] ~~Web view document page: grid, metadata, status encoding~~
+- ⚫ [[ITERATION-244|ITERATION-244-web-view-list-search-filter-and-graph-tree-styling]] ~~Web view list, search, filter, and graph tree styling~~
+- ⚫ [[ITERATION-245|ITERATION-245-web-view-nav-chrome-sidebar-back-link-clickable-tag-filter]] ~~Web view app shell: sidebar + header, back-link, clickable tag filter~~
+- ⚫ [[ITERATION-246|ITERATION-246-web-graph-view-pivot-picker-parity-with-tui]] ~~Web graph view pivot picker (parity with TUI)~~
+- ⚫ [[ITERATION-247|ITERATION-247-web-view-css-fixes-search-width-full-height-surface]] ~~Web view CSS fixes: search width, full-height surface~~
 
 **Implements**
 
-- 🟢 [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design
+- ⚫ [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_242["ITERATION-242 Web view stylesheet foundation: tokens, theming, embedded fonts"]
   ITERATION_243["ITERATION-243 Web view document page: grid, metadata, status encoding"]
   ITERATION_244["ITERATION-244 Web view list, search, filter, and graph tree styling"]
@@ -101,6 +106,7 @@ graph LR
   RFC_053["RFC-053 Web view design system: Neo Swiss industrial information design"]
   STORY_182["STORY-182 Apply the Neo-Swiss design system to the web view"]
   STORY_182 -->|implements| RFC_053
+  ADR_037 -->|supersedes| STORY_182
   ITERATION_242 -->|implements| STORY_182
   ITERATION_243 -->|implements| STORY_182
   ITERATION_244 -->|implements| STORY_182
@@ -112,4 +118,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-182-apply-the-neo-swiss-design-system-to-the-web-view.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-182-apply-the-neo-swiss-design-system-to-the-web-view.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-182-apply-the-neo-swiss-design-system-to-the-web-view.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-182-apply-the-neo-swiss-design-system-to-the-web-view.md) · mirror, do not edit here</sub>

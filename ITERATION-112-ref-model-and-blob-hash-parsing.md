@@ -77,7 +77,7 @@ Run `cargo test` — all existing expand tests must pass unchanged. Run `cargo t
 
 ### Tests for AC: parse-symbol-blob-ref
 
-1. **test_parse_symbol_blob_ref_basic** — Parse `**src/engine/refs.rs** @ `021d597` (RefExpander)
+1. **test_parse_symbol_blob_ref_basic** — Parse `**src/engine/refs.rs** @ `2c56ed0` (RefExpander)
 ```rust
 pub struct RefExpander {
     pub(crate) root: PathBuf,
@@ -93,7 +93,7 @@ pub struct RefExpander {
 
 4. **test_parse_file_blob_ref** — Parse `> [unresolved: config/schema.json]`. Assert `path == "config/schema.json"`, `symbol == None`, `blob_hash == Some("cafebabe")`.
 
-5. **test_parse_file_blob_ref_no_symbol** — Parse `**Cargo.toml** @ `021d597`
+5. **test_parse_file_blob_ref_no_symbol** — Parse `**Cargo.toml** @ `2c56ed0`
 ```toml
 [package]
 name = "lazyspec"
@@ -105,11 +105,6 @@ repository = "https://github.com/jkaloger/lazyspec"
 homepage = "https://github.com/jkaloger/lazyspec"
 readme = "README.md"
 default-run = "lazyspec"
-
-[[bin]]
-name = "lazyspec-app"
-path = "src/bin/lazyspec-app.rs"
-required-features = ["app"]
 
 [dependencies]
 ratatui = "0.30"
@@ -142,29 +137,15 @@ pulldown-cmark = "0.13"
 indicatif = "0.17"
 textwrap = "0.16"
 tempfile = "3"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"], optional = true }
-axum = { version = "0.8", optional = true }
-askama = { version = "0.14", optional = true }
-tauri = { version = "2.11.4", optional = true }
-tauri-plugin-dialog = { version = "2", optional = true }
-tower = { version = "0.5", features = ["util"], optional = true }
-http = { version = "1", optional = true }
-dirs = { version = "6", optional = true }
 reqwest = { version = "0.13.4", default-features = false, features = ["blocking", "json", "rustls"] }
 keyring = { version = "4.1.4", features = ["apple-native-keyring-store"] }
 dialoguer = "0.11"
 nucleo = "0.5.0"
 globset = "0.4"
 
-[build-dependencies]
-tauri-build = { version = "2", optional = true }
-
 [features]
 default = []
-agent = []
 metrics = []
-web = ["dep:tokio", "dep:axum", "dep:askama"]
-app = ["web", "dep:tauri", "dep:tauri-plugin-dialog", "dep:tower", "dep:http", "dep:tauri-build", "dep:dirs"]
 test-support = []
 
 [profile.dev]
@@ -181,8 +162,6 @@ debug = "line-tables-only"
 
 [dev-dependencies]
 lazyspec = { path = ".", features = ["test-support"] }
-tower = { version = "0.5", features = ["util"] }
-http = { version = "1" }
 jsonschema = { version = "0.47", default-features = false }
 strum = { version = "0.28", features = ["derive"] }
 
@@ -204,7 +183,7 @@ strum = { version = "0.28", features = ["derive"] }
 
 11. **test_blob_ref_inside_code_fence_is_skipped** — Wrap `> [unresolved: src/foo.rs]` inside a fenced code block. Assert `parse_refs()` returns an empty list (or the ref is excluded).
 
-12. **test_expand_with_blob_ref_falls_through_to_head** — Call `expand()` on content containing `**Cargo.toml** @ `021d597`
+12. **test_expand_with_blob_ref_falls_through_to_head** — Call `expand()` on content containing `**Cargo.toml** @ `2c56ed0`
 ```toml
 [package]
 name = "lazyspec"
@@ -216,11 +195,6 @@ repository = "https://github.com/jkaloger/lazyspec"
 homepage = "https://github.com/jkaloger/lazyspec"
 readme = "README.md"
 default-run = "lazyspec"
-
-[[bin]]
-name = "lazyspec-app"
-path = "src/bin/lazyspec-app.rs"
-required-features = ["app"]
 
 [dependencies]
 ratatui = "0.30"
@@ -253,29 +227,15 @@ pulldown-cmark = "0.13"
 indicatif = "0.17"
 textwrap = "0.16"
 tempfile = "3"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"], optional = true }
-axum = { version = "0.8", optional = true }
-askama = { version = "0.14", optional = true }
-tauri = { version = "2.11.4", optional = true }
-tauri-plugin-dialog = { version = "2", optional = true }
-tower = { version = "0.5", features = ["util"], optional = true }
-http = { version = "1", optional = true }
-dirs = { version = "6", optional = true }
 reqwest = { version = "0.13.4", default-features = false, features = ["blocking", "json", "rustls"] }
 keyring = { version = "4.1.4", features = ["apple-native-keyring-store"] }
 dialoguer = "0.11"
 nucleo = "0.5.0"
 globset = "0.4"
 
-[build-dependencies]
-tauri-build = { version = "2", optional = true }
-
 [features]
 default = []
-agent = []
 metrics = []
-web = ["dep:tokio", "dep:axum", "dep:askama"]
-app = ["web", "dep:tauri", "dep:tauri-plugin-dialog", "dep:tower", "dep:http", "dep:tauri-build", "dep:dirs"]
 test-support = []
 
 [profile.dev]
@@ -292,8 +252,6 @@ debug = "line-tables-only"
 
 [dev-dependencies]
 lazyspec = { path = ".", features = ["test-support"] }
-tower = { version = "0.5", features = ["util"] }
-http = { version = "1" }
 jsonschema = { version = "0.47", default-features = false }
 strum = { version = "0.28", features = ["derive"] }
 
@@ -325,4 +283,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md) · mirror, do not edit here</sub>

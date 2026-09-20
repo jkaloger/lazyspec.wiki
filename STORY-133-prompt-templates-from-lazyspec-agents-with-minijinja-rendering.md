@@ -1,6 +1,6 @@
 # STORY-133 — Prompt templates from .lazyspec/agents with minijinja rendering
 
-🟢 `complete` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-06-19
+⚫ `superseded` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Implements** [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates 🟢
 >
@@ -98,11 +98,15 @@ Agent prompts are baked into the Rust binary as `build_expand_prompt` and `build
 
 **Implemented by** — 1/1 complete
 
-- 🟢 [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] Prompt template discovery and minijinja rendering
+- ⚫ [[ITERATION-182|ITERATION-182-prompt-template-discovery-and-minijinja-rendering]] ~~Prompt template discovery and minijinja rendering~~
 
 **Implements**
 
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 **Supersedes**
 
@@ -112,16 +116,18 @@ Agent prompts are baked into the Rust binary as `build_expand_prompt` and `build
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_182["ITERATION-182 Prompt template discovery and minijinja rendering"]
   RFC_046["RFC-046 Pluggable agent runtime and user-authored prompt templates"]
   STORY_053["STORY-053 Custom agent prompts"]
   STORY_133["STORY-133 Prompt templates from .lazyspec/agents with minijinja rendering"]
   STORY_133 -->|implements| RFC_046
   STORY_133 -->|supersedes| STORY_053
+  ADR_037 -->|supersedes| STORY_133
   ITERATION_182 -->|implements| STORY_133
   style STORY_133 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering.md) · mirror, do not edit here</sub>

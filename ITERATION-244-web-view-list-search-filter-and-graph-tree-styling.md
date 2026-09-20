@@ -1,8 +1,8 @@
 # ITERATION-244 — Web view list, search, filter, and graph tree styling
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-06-30 · unknown · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-06-30 · unknown · edited 2026-09-20
 
-> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view 🟢
+> **Implements** [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~ ⚫
 
 <\!-- intent: one session-sized slice handed to a coding agent -->
 
@@ -59,24 +59,30 @@ Style list + search + filter surfaces (tabular hairline rows, HTMX fragment row-
 
 **Blocked by**
 
-- 🟢 [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] Web view document page: grid, metadata, status encoding
+- ⚫ [[ITERATION-243|ITERATION-243-web-view-document-page-grid-metadata-status-encoding]] ~~Web view document page: grid, metadata, status encoding~~
 
 **Implements**
 
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_243["ITERATION-243 Web view document page: grid, metadata, status encoding"]
   ITERATION_244["ITERATION-244 Web view list, search, filter, and graph tree styling"]
   STORY_182["STORY-182 Apply the Neo-Swiss design system to the web view"]
   ITERATION_244 -->|implements| STORY_182
+  ADR_037 -->|supersedes| ITERATION_244
   ITERATION_243 -->|blocks| ITERATION_244
   style ITERATION_244 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-244-web-view-list-search-filter-and-graph-tree-styling.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-244-web-view-list-search-filter-and-graph-tree-styling.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-244-web-view-list-search-filter-and-graph-tree-styling.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-244-web-view-list-search-filter-and-graph-tree-styling.md) · mirror, do not edit here</sub>

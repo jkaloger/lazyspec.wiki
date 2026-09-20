@@ -51,17 +51,9 @@ session_id: String,
 child: Child,
 }
 
-`ClaudeP` runs `claude -p <prompt> --session-id <id>` with stdio discarded, passing `--allowedTools` when `allowed_tools` is `Some`. The current spawn logic in **src/tui/agent.rs** @ `021d597` (AgentSpawner)
-```rust
-pub struct AgentSpawner {
-    running: Vec<(String, Child)>,
-    pub records: Vec<AgentRecord>,
-    runner: Arc<dyn AgentRunner>,
-    history_dir: PathBuf,
-}
-``` refactors onto this trait: `AgentSpawner` becomes the lifecycle/record owner (history, poll, status) and delegates process creation to an injected `AgentRunner`. The hardcoded `Command::new("claude")` call moves into `ClaudeP`.
+`ClaudeP` runs `claude -p <prompt> --session-id <id>` with stdio discarded, passing `--allowedTools` when `allowed_tools` is `Some`. The current spawn logic in > [unresolved: src/tui/agent.rs#AgentSpawner] refactors onto this trait: `AgentSpawner` becomes the lifecycle/record owner (history, poll, status) and delegates process creation to an injected `AgentRunner`. The hardcoded `Command::new("claude")` call moves into `ClaudeP`.
 
-**Interactive.** Interactive hands over the terminal: the agent runs in the foreground attached to the inherited stdio, blocking until it exits, exactly as the `e` editor command does today (**src/tui/infra/event_loop.rs** @ `021d597` (run_editor)
+**Interactive.** Interactive hands over the terminal: the agent runs in the foreground attached to the inherited stdio, blocking until it exits, exactly as the `e` editor command does today (**src/tui/infra/event_loop.rs** @ `2c56ed0` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -133,7 +125,7 @@ Render context:
 
 - `document`: the selected document, exposing `id`, `title`, `type`, `body`, `status`, `path`.
 - `child_types`: the list of child type names for `document.type`, derived from the parent-child rules already in config. This is what lets a user author a "create children" prompt without the engine hardcoding one: the template decides how to use `child_types`.
-- `context`: the selected document's resolved lineage, so a template can carry parent RFCs, Stories, and ADRs into the prompt as constraints (e.g. "refine this iteration against the RFC it implements"). It exposes `context.ancestors` (the `implements` chain, nearest parent first) and `context.related` (adjacent `related-to` documents). Each entry exposes the same `document.*` fields, so a template iterates `{% for node in context.ancestors %}{{ node.type }} {{ node.id }}: {{ node.body }}{% endfor %}`. Sourced from the existing **src/engine/context.rs** @ `021d597` (resolve_chain)
+- `context`: the selected document's resolved lineage, so a template can carry parent RFCs, Stories, and ADRs into the prompt as constraints (e.g. "refine this iteration against the RFC it implements"). It exposes `context.ancestors` (the `implements` chain, nearest parent first) and `context.related` (adjacent `related-to` documents). Each entry exposes the same `document.*` fields, so a template iterates `{% for node in context.ancestors %}{{ node.type }} {{ node.id }}: {{ node.body }}{% endfor %}`. Sourced from the existing **src/engine/context.rs** @ `2c56ed0` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -254,7 +246,7 @@ The engine owns loading, frontmatter parsing, and rendering. The result is a ful
 
 ### Per-type opt-in
 
-**src/engine/config.rs** @ `021d597` (TypeDef)
+**src/engine/config.rs** @ `2c56ed0` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -415,7 +407,7 @@ If the document's type has no resolved templates, the dialog offers only Custom 
 - @draft AgentContext / @draft AgentHandle -- inputs and headless handle for a spawned agent.
 - @draft AgentPrompt / @draft RunMode -- parsed template (frontmatter + minijinja body), `mode` selecting headless vs interactive.
 - @draft AgentsConfig -- the `[agents]` block; `interactive` is the optional shell command for terminal handover.
-- **src/engine/config.rs** @ `021d597` (TypeDef)
+- **src/engine/config.rs** @ `2c56ed0` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -543,7 +535,7 @@ pub struct TypeDef {
     pub clickup_custom_field_map: Option<HashMap<String, String>>,
 }
 ``` -- gains `agents: Vec<String>`.
-- **src/engine/context.rs** @ `021d597` (resolve_chain)
+- **src/engine/context.rs** @ `2c56ed0` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -657,29 +649,13 @@ pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<Res
     })
 }
 ``` -- existing DAG resolver; reused to populate the `context` render variable (ancestors + related).
-- **src/tui/agent.rs** @ `021d597` (AgentSpawner)
-```rust
-pub struct AgentSpawner {
-    running: Vec<(String, Child)>,
-    pub records: Vec<AgentRecord>,
-    runner: Arc<dyn AgentRunner>,
-    history_dir: PathBuf,
-}
-``` -- refactored to delegate process creation to an `AgentRunner`; history dir relocated.
+- > [unresolved: src/tui/agent.rs#AgentSpawner] -- refactored to delegate process creation to an `AgentRunner`; history dir relocated.
 
 ## Stories
 
-1. **AgentRunner trait + ClaudeP impl.** Introduce the `AgentRunner` trait (`spawn` headless) and `AgentContext` / `AgentHandle` in the engine. Implement `ClaudeP` running `claude -p`. Refactor **src/tui/agent.rs** @ `021d597` (AgentSpawner)
-```rust
-pub struct AgentSpawner {
-    running: Vec<(String, Child)>,
-    pub records: Vec<AgentRecord>,
-    runner: Arc<dyn AgentRunner>,
-    history_dir: PathBuf,
-}
-``` so it owns records/polling and delegates spawning to an injected `AgentRunner`. No behaviour change to the existing actions yet; this is the seam.
+1. **AgentRunner trait + ClaudeP impl.** Introduce the `AgentRunner` trait (`spawn` headless) and `AgentContext` / `AgentHandle` in the engine. Implement `ClaudeP` running `claude -p`. Refactor > [unresolved: src/tui/agent.rs#AgentSpawner] so it owns records/polling and delegates spawning to an injected `AgentRunner`. No behaviour change to the existing actions yet; this is the seam.
 
-2. **Prompt template load + render.** `.lazyspec/agents/*.md` discovery, frontmatter parse (`name`, `description`, optional `mode`, optional `allowed_tools`), minijinja strict-undefined render with `document.*`, `child_types`, and `context` (resolved lineage from **src/engine/context.rs** @ `021d597` (resolve_chain)
+2. **Prompt template load + render.** `.lazyspec/agents/*.md` discovery, frontmatter parse (`name`, `description`, optional `mode`, optional `allowed_tools`), minijinja strict-undefined render with `document.*`, `child_types`, and `context` (resolved lineage from **src/engine/context.rs** @ `2c56ed0` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -811,20 +787,20 @@ pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<Res
 
 ## Relations
 
-**Implemented by** — 1/5 complete
+**Implemented by** — 5/5 complete
 
-- 🟢 [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation
-- 🟢 [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] Prompt templates from .lazyspec/agents with minijinja rendering
-- 🟢 [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions
-- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
-- 🟢 [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] Interactive agent run mode with configurable command
+- ⚫ [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] ~~Agent runner trait and headless Claude implementation~~
+- ⚫ [[STORY-133|STORY-133-prompt-templates-from-lazyspec-agents-with-minijinja-rendering]] ~~Prompt templates from .lazyspec/agents with minijinja rendering~~
+- ⚫ [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] ~~Per-type opt-in config for agent actions~~
+- ⚫ [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
+- ⚫ [[STORY-136|STORY-136-interactive-agent-run-mode-with-configurable-command]] ~~Interactive agent run mode with configurable command~~
 
 **Related to**
 
-- 🟡 [[ADR-014|ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl]] AgentRunner trait as subprocess seam with claude -p as sole v1 impl
-- 🟡 [[ADR-015|ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults]] Agent prompts are user-authored templates with zero engine defaults
-- 🟡 [[ADR-016|ADR-016-per-type-opt-in-for-agent-mode-off-by-default]] Per-type opt-in for agent mode, off by default
-- 🟡 [[ADR-017|ADR-017-two-run-modes-on-the-agent-runtime-seam-interactive-via-tui-terminal-handover]] Interactive run mode via a configurable shell command and TUI terminal handover
+- ⚫ [[ADR-014|ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl]] ~~AgentRunner trait as subprocess seam with claude -p as sole v1 impl~~
+- ⚫ [[ADR-015|ADR-015-agent-prompts-are-user-authored-templates-with-zero-engine-defaults]] ~~Agent prompts are user-authored templates with zero engine defaults~~
+- ⚫ [[ADR-016|ADR-016-per-type-opt-in-for-agent-mode-off-by-default]] ~~Per-type opt-in for agent mode, off by default~~
+- ⚫ [[ADR-017|ADR-017-two-run-modes-on-the-agent-runtime-seam-interactive-via-tui-terminal-handover]] ~~Interactive run mode via a configurable shell command and TUI terminal handover~~
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
 - 🟢 [[RFC-048|RFC-048-config-driven-agent-skills-and-workflow]] Config-driven agent skills and workflow
 
@@ -866,4 +842,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md) · mirror, do not edit here</sub>

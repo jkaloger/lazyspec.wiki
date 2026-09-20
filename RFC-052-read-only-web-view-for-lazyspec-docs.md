@@ -1,6 +1,6 @@
 # RFC-052 — Read-only web view for lazyspec docs
 
-🟢 `accepted` · [[rfc|RFCs]] · 2026-06-29 · unknown · edited 2026-07-01
+⚫ `superseded` · [[rfc|RFCs]] · 2026-06-29 · unknown · edited 2026-09-20
 
 ## Summary
 
@@ -122,7 +122,7 @@ Sequence: 1 precedes all; 2, 3, 4, 5 are independent given 1; 6 gates hosted dep
 
 ## Relations
 
-**Implemented by** — 5/7 complete
+**Implemented by** — 6/7 complete
 
 - 🟢 [[STORY-176|STORY-176-serve-skeleton-feature-flag-axum-server-arc-store-document-list]] serve skeleton: feature flag, axum server, Arc<Store>, document list
 - 🟢 [[STORY-177|STORY-177-document-page-frontmatter-header-markdown-to-html-ref-expansion]] Document page: frontmatter header, markdown-to-HTML, @ref expansion
@@ -130,16 +130,21 @@ Sequence: 1 precedes all; 2, 3, 4, 5 are independent given 1; 6 gates hosted dep
 - 🟢 [[STORY-179|STORY-179-lift-flatten-forest-compare-siblings-into-engine-get-graph-tree-render]] Lift flatten_forest/compare_siblings into engine; GET /graph tree render
 - 🟢 [[STORY-180|STORY-180-github-deep-links-repo-coordinates-engine-github-url-per-backend]] GitHub deep-links: repo coordinates + engine::github_url per backend
 - 🟢 [[STORY-181|STORY-181-github-oauth-read-gate-membership-check-session-cookies-flip-bind-to-hosted]] GitHub OAuth read gate, membership check, session cookies; flip bind to hosted
-- 🟣 [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph
+- ⚫ [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] ~~Web doc page renders anchored context graph~~
 
 **Related to**
 
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_052["RFC-052 Read-only web view for lazyspec docs"]
   RFC_054["RFC-054 Native macOS desktop app bundling the read-only web view"]
   STORY_176["STORY-176 serve skeleton: feature flag, axum server, Arc<Store>, document list"]
@@ -149,6 +154,7 @@ graph LR
   STORY_180["STORY-180 GitHub deep-links: repo coordinates + engine::github_url per backend"]
   STORY_181["STORY-181 GitHub OAuth read gate, membership check, session cookies; flip bind to hosted"]
   STORY_183["STORY-183 Web doc page renders anchored context graph"]
+  ADR_037 -->|supersedes| RFC_052
   RFC_054 -->|related-to| RFC_052
   STORY_176 -->|implements| RFC_052
   STORY_177 -->|implements| RFC_052
@@ -162,4 +168,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-052-read-only-web-view-for-lazyspec-docs.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-052-read-only-web-view-for-lazyspec-docs.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-052-read-only-web-view-for-lazyspec-docs.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-052-read-only-web-view-for-lazyspec-docs.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # STORY-134 — Per-type opt-in config for agent actions
 
-🟢 `accepted` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-06-19
+⚫ `superseded` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Implements** [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates 🟢
 
@@ -69,24 +69,30 @@ Agent mode is always on: every document type offers the same fixed action set wh
 
 **Implemented by** — 1/1 complete
 
-- 🟢 [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] Per-type agent opt-in config and resolution
+- ⚫ [[ITERATION-183|ITERATION-183-per-type-agent-opt-in-config-and-resolution]] ~~Per-type agent opt-in config and resolution~~
 
 **Implements**
 
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_183["ITERATION-183 Per-type agent opt-in config and resolution"]
   RFC_046["RFC-046 Pluggable agent runtime and user-authored prompt templates"]
   STORY_134["STORY-134 Per-type opt-in config for agent actions"]
   STORY_134 -->|implements| RFC_046
+  ADR_037 -->|supersedes| STORY_134
   ITERATION_183 -->|implements| STORY_134
   style STORY_134 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-134-per-type-opt-in-config-for-agent-actions.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-134-per-type-opt-in-config-for-agent-actions.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-134-per-type-opt-in-config-for-agent-actions.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-134-per-type-opt-in-config-for-agent-actions.md) · mirror, do not edit here</sub>

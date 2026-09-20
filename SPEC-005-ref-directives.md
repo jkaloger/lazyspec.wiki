@@ -17,7 +17,7 @@ Spec documents and other markdown bodies can reference source code inline using 
 
 Ref directives are parsed by a single regex defined as a module-level constant:
 
-**src/engine/refs.rs** @ `021d597` (REF_PATTERN)
+**src/engine/refs.rs** @ `2c56ed0` (REF_PATTERN)
 ```rust
 pub const REF_PATTERN: &str =
     r"@ref\s+([^#@\s]+)(?:#([^@\s]+))?(?:@\{blob:([a-fA-F0-9]+)\}|@([a-fA-F0-9]+))?";
@@ -34,7 +34,7 @@ Path segments may not contain `#`, `@`, or whitespace. SHA fragments must be hex
 
 ## The RefExpander
 
-**src/engine/refs.rs** @ `021d597` (RefExpander)
+**src/engine/refs.rs** @ `2c56ed0` (RefExpander)
 ```rust
 pub struct RefExpander {
     pub(crate) root: PathBuf,
@@ -48,7 +48,7 @@ pub struct RefExpander {
 
 The `expand` method drives a straightforward pipeline. It compiles the regex, identifies all matches in the input, skips any that fall inside existing fenced code blocks, resolves each match through git, and applies replacements in reverse offset order so that earlier substitutions do not invalidate later byte positions.
 
-**src/engine/refs/resolve.rs** @ `021d597` (resolve_ref)
+**src/engine/refs/resolve.rs** @ `2c56ed0` (resolve_ref)
 ```rust
 pub(super) fn resolve_ref(
         &self,
@@ -134,7 +134,7 @@ The caption includes the file path, the short SHA (resolved once per expansion p
 
 ### Language Detection
 
-**src/engine/refs/resolve.rs** @ `021d597` (language_from_extension)
+**src/engine/refs/resolve.rs** @ `2c56ed0` (language_from_extension)
 ```rust
 pub fn language_from_extension(path: &str) -> &'static str {
     let ext = Path::new(path)
@@ -165,7 +165,7 @@ The `language_from_extension` function maps file extensions to code fence langua
 
 When the resolved content exceeds `max_lines`, only the first `max_lines` lines are kept and a language-appropriate truncation comment is appended. Python, YAML, and TOML use `#` comments; Markdown uses HTML comments; everything else uses `//`.
 
-**src/engine/refs/resolve.rs** @ `021d597` (truncation_comment)
+**src/engine/refs/resolve.rs** @ `2c56ed0` (truncation_comment)
 ```rust
 fn truncation_comment(lang: &str, remaining: usize) -> String {
     match lang {
@@ -178,7 +178,7 @@ fn truncation_comment(lang: &str, remaining: usize) -> String {
 
 ## Code Fence Detection
 
-**src/engine/refs/code_fence.rs** @ `021d597` (find_fenced_code_ranges)
+**src/engine/refs/code_fence.rs** @ `2c56ed0` (find_fenced_code_ranges)
 ```rust
 pub fn find_fenced_code_ranges(content: &str) -> Vec<(usize, usize)> {
     let mut ranges = Vec::new();
@@ -226,7 +226,7 @@ pub fn find_fenced_code_ranges(content: &str) -> Vec<(usize, usize)> {
 
 Refs that appear inside existing fenced code blocks must not be expanded (this prevents recursive expansion of previously-expanded output). The `find_fenced_code_ranges` function scans content byte-by-byte for triple-backtick fence pairs and returns their byte ranges. An unclosed fence extends to EOF.
 
-**src/engine/refs/code_fence.rs** @ `021d597` (is_inside_fence)
+**src/engine/refs/code_fence.rs** @ `2c56ed0` (is_inside_fence)
 ```rust
 pub fn is_inside_fence(ranges: &[(usize, usize)], offset: usize) -> bool {
     ranges
@@ -241,7 +241,7 @@ pub fn is_inside_fence(ranges: &[(usize, usize)], offset: usize) -> bool {
 
 The TUI needs to expand refs in a background thread and discard results when the user navigates away. `expand_cancellable` mirrors `expand` but accepts an `AtomicBool` flag. Before resolving each match, it checks the flag and returns `Ok(None)` if cancellation has been signalled. This avoids wasted git calls when the user switches documents quickly.
 
-**src/engine/refs.rs** @ `021d597` (expand_cancellable)
+**src/engine/refs.rs** @ `2c56ed0` (expand_cancellable)
 ```rust
 pub fn expand_cancellable(&self, content: &str, cancel: &AtomicBool) -> Result<Option<String>> {
         let parsed = parse_refs(content);
@@ -274,7 +274,7 @@ The TUI integration in `App::request_expansion` spawns a thread, passes a cancel
 
 ## DiskCache
 
-**src/engine/cache.rs** @ `021d597` (DiskCache)
+**src/engine/cache.rs** @ `2c56ed0` (DiskCache)
 ```rust
 pub struct DiskCache {
     dir: PathBuf,
@@ -319,4 +319,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-005-ref-directives.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/specs/SPEC-005-ref-directives.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-005-ref-directives.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-005-ref-directives.md) · mirror, do not edit here</sub>

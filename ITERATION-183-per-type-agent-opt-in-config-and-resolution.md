@@ -1,8 +1,8 @@
 # ITERATION-183 — Per-type agent opt-in config and resolution
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-06-19
+⚫ `superseded` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions 🟢
+> **Implements** [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] ~~Per-type opt-in config for agent actions~~ ⚫
 
 ## Context
 
@@ -171,18 +171,24 @@ Per CLAUDE.md: if `README.md` documents the `[[types]]` config schema, add the o
 
 **Implements**
 
-- 🟢 [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] Per-type opt-in config for agent actions
+- ⚫ [[STORY-134|STORY-134-per-type-opt-in-config-for-agent-actions]] ~~Per-type opt-in config for agent actions~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_183["ITERATION-183 Per-type agent opt-in config and resolution"]
   STORY_134["STORY-134 Per-type opt-in config for agent actions"]
   ITERATION_183 -->|implements| STORY_134
+  ADR_037 -->|supersedes| ITERATION_183
   style ITERATION_183 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-183-per-type-agent-opt-in-config-and-resolution.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-183-per-type-agent-opt-in-config-and-resolution.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-183-per-type-agent-opt-in-config-and-resolution.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-183-per-type-agent-opt-in-config-and-resolution.md) · mirror, do not edit here</sub>

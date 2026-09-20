@@ -1,8 +1,8 @@
 # RFC-054 — Native macOS desktop app bundling the read-only web view
 
-🟢 `accepted` · [[rfc|RFCs]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[rfc|RFCs]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Related to** [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs 🟢
+> **Related to** [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~ ⚫
 
 ## Summary
 
@@ -117,21 +117,26 @@ Sequence: 1 precedes 2, 3, 4; 2 and 3 are independent given 1; 4 packages whatev
 
 ## Relations
 
-**Implemented by** — 0/4 complete
+**Implemented by** — 3/4 complete
 
-- 🔵 [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] App in-process protocol bridge: Tauri custom scheme over the web router
-- 🔵 [[STORY-186|STORY-186-native-app-project-selection-and-recents]] Native app project selection and recents
+- ⚫ [[STORY-185|STORY-185-app-in-process-protocol-bridge-tauri-custom-scheme-over-the-web-router]] ~~App in-process protocol bridge: Tauri custom scheme over the web router~~
+- ⚫ [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~
 - 🔵 [[STORY-187|STORY-187-app-live-reload-via-a-web-reachable-file-watcher]] App live reload via a web-reachable file watcher
-- 🔵 [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle
+- ⚫ [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~
 
 **Related to**
 
-- 🟢 [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs
+- ⚫ [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_052["RFC-052 Read-only web view for lazyspec docs"]
   RFC_054["RFC-054 Native macOS desktop app bundling the read-only web view"]
   STORY_185["STORY-185 App in-process protocol bridge: Tauri custom scheme over the web router"]
@@ -139,6 +144,7 @@ graph LR
   STORY_187["STORY-187 App live reload via a web-reachable file watcher"]
   STORY_188["STORY-188 Unsigned macOS app bundle"]
   RFC_054 -->|related-to| RFC_052
+  ADR_037 -->|supersedes| RFC_054
   STORY_185 -->|implements| RFC_054
   STORY_186 -->|implements| RFC_054
   STORY_187 -->|implements| RFC_054
@@ -148,4 +154,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view.md) · mirror, do not edit here</sub>

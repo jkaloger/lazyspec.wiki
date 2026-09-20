@@ -1,8 +1,8 @@
 # ITERATION-257 — Unsigned macOS app bundle via cargo tauri build
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Implements** [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle 🔵
+> **Implements** [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~ ⚫
 
 ## Objective
 
@@ -53,18 +53,24 @@
 
 **Implements**
 
-- 🔵 [[STORY-188|STORY-188-unsigned-macos-app-bundle]] Unsigned macOS app bundle
+- ⚫ [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_257["ITERATION-257 Unsigned macOS app bundle via cargo tauri build"]
   STORY_188["STORY-188 Unsigned macOS app bundle"]
   ITERATION_257 -->|implements| STORY_188
+  ADR_037 -->|supersedes| ITERATION_257
   style ITERATION_257 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-257-unsigned-macos-app-bundle-via-cargo-tauri-build.md) · mirror, do not edit here</sub>

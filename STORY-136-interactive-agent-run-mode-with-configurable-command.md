@@ -1,6 +1,6 @@
 # STORY-136 — Interactive agent run mode with configurable command
 
-🟢 `accepted` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-06-19
+⚫ `superseded` · [[story|Stories]] · 2026-06-18 · jkaloger · edited 2026-09-20
 
 > **Implements** [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates 🟢
 
@@ -78,24 +78,30 @@ Headless agents run `claude -p` in the background, but there is no way to open a
 
 **Implemented by** — 1/1 complete
 
-- 🟢 [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] Interactive agent run mode with terminal handover
+- ⚫ [[ITERATION-185|ITERATION-185-interactive-agent-run-mode-with-terminal-handover]] ~~Interactive agent run mode with terminal handover~~
 
 **Implements**
 
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_185["ITERATION-185 Interactive agent run mode with terminal handover"]
   RFC_046["RFC-046 Pluggable agent runtime and user-authored prompt templates"]
   STORY_136["STORY-136 Interactive agent run mode with configurable command"]
   STORY_136 -->|implements| RFC_046
+  ADR_037 -->|supersedes| STORY_136
   ITERATION_185 -->|implements| STORY_136
   style STORY_136 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-136-interactive-agent-run-mode-with-configurable-command.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-136-interactive-agent-run-mode-with-configurable-command.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-136-interactive-agent-run-mode-with-configurable-command.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-136-interactive-agent-run-mode-with-configurable-command.md) · mirror, do not edit here</sub>

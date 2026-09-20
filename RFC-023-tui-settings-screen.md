@@ -25,7 +25,7 @@ The goal is discoverability first, editing second. Even a read-only settings vie
 
 Settings becomes a new `ViewMode` variant, accessible via a number key (likely `5` or `0`). It follows the same flat navigation pattern as other modes.
 
-**src/tui/state/app.rs** @ `021d597` (ViewMode)
+**src/tui/state/app.rs** @ `2c56ed0` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -34,8 +34,6 @@ pub enum ViewMode {
     Metrics,
     Graph,
     Settings,
-    #[cfg(feature = "agent")]
-    Agents,
 }
 ```
 
@@ -95,7 +93,7 @@ Categories map directly to `.lazyspec.toml` sections. The full config surface li
 | Agents | `[agents]` | `interactive` |
 | Interface | `[tui]` | `ascii_diagrams`, `statusbar` (`enabled`, `left`, `center`, `right`), `multiline` (`max_expanded_height`) |
 
-**src/engine/config.rs** @ `021d597` (Config)
+**src/engine/config.rs** @ `2c56ed0` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -170,7 +168,7 @@ Enum variant sets are taken from the config enums: `numbering` is `incremental`/
 
 Field-level editors reject malformed input as it is typed (numeric out of range, unparseable duration). The interaction mirrors the field-cycle and text-entry already in `CreateForm`.
 
-**src/tui/state/forms.rs** @ `021d597` (CreateForm)
+**src/tui/state/forms.rs** @ `2c56ed0` (CreateForm)
 ```rust
 pub struct CreateForm {
     pub active: bool,
@@ -223,7 +221,7 @@ A valid buffer is written with `toml_edit` (preserving the file's existing forma
 
 Some type-field changes have consequences for documents already on disk. When a save changes a type's `dir`, `prefix`, or `store` and that type has existing documents, the save pauses and lists the affected documents (e.g. "12 docs in `docs/rfcs` will no longer be found; files are not moved"), requiring explicit confirmation. The settings screen edits config only; it does not move, rename, or renumber documents. After a confirmed write, validation runs and any new document warnings/errors show inline.
 
-**src/engine/config.rs** @ `021d597` (Config)
+**src/engine/config.rs** @ `2c56ed0` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -349,4 +347,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-023-tui-settings-screen.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-023-tui-settings-screen.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-023-tui-settings-screen.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-023-tui-settings-screen.md) · mirror, do not edit here</sub>

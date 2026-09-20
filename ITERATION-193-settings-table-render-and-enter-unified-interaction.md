@@ -117,4 +117,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-193-settings-table-render-and-enter-unified-interaction.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-193-settings-table-render-and-enter-unified-interaction.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-193-settings-table-render-and-enter-unified-interaction.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-193-settings-table-render-and-enter-unified-interaction.md) · mirror, do not edit here</sub>

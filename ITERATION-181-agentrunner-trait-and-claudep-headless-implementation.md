@@ -1,8 +1,8 @@
 # ITERATION-181 — AgentRunner trait and ClaudeP headless implementation
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-06-19
+⚫ `superseded` · [[iteration|Iterations]] · 2026-06-18 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation 🟢
+> **Implements** [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] ~~Agent runner trait and headless Claude implementation~~ ⚫
 
 ## Context
 
@@ -196,18 +196,24 @@ Per CLAUDE.md: no CLI interface changes in this slice (seam only, TUI-internal).
 
 **Implements**
 
-- 🟢 [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] Agent runner trait and headless Claude implementation
+- ⚫ [[STORY-132|STORY-132-agent-runner-trait-and-headless-claude-implementation]] ~~Agent runner trait and headless Claude implementation~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_181["ITERATION-181 AgentRunner trait and ClaudeP headless implementation"]
   STORY_132["STORY-132 Agent runner trait and headless Claude implementation"]
   ITERATION_181 -->|implements| STORY_132
+  ADR_037 -->|supersedes| ITERATION_181
   style ITERATION_181 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-181-agentrunner-trait-and-claudep-headless-implementation.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-181-agentrunner-trait-and-claudep-headless-implementation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-181-agentrunner-trait-and-claudep-headless-implementation.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-181-agentrunner-trait-and-claudep-headless-implementation.md) · mirror, do not edit here</sub>

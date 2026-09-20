@@ -2,7 +2,7 @@
 
 🔵 `in-progress` · [[story|Stories]] · 2026-07-01 · unknown · edited 2026-07-01
 
-> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view 🟢
+> **Implements** [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~ ⚫
 
 <!-- intent: define a vertical slice of value with testable acceptance criteria -->
 
@@ -83,7 +83,7 @@ The existing `watch_paths(root, config)` helper in the TUI is a pure function (n
 
 **Implements**
 
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
 
 <details><summary>Graph</summary>
 
@@ -101,4 +101,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-187-app-live-reload-via-a-web-reachable-file-watcher.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-187-app-live-reload-via-a-web-reachable-file-watcher.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-187-app-live-reload-via-a-web-reachable-file-watcher.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-187-app-live-reload-via-a-web-reachable-file-watcher.md) · mirror, do not edit here</sub>

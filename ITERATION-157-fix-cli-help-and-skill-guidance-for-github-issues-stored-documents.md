@@ -50,4 +50,4 @@ The skill guidance is a separate `<GITHUB-ISSUES-DOCUMENTS>` block rather than f
 
 ---
 
-<sub>Source: [docs/iterations/ITERATION-157-fix-cli-help-and-skill-guidance-for-github-issues-stored-documents.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-157-fix-cli-help-and-skill-guidance-for-github-issues-stored-documents.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-157-fix-cli-help-and-skill-guidance-for-github-issues-stored-documents.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-157-fix-cli-help-and-skill-guidance-for-github-issues-stored-documents.md) · mirror, do not edit here</sub>

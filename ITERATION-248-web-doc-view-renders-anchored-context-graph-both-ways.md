@@ -1,8 +1,8 @@
 # ITERATION-248 — Web doc view renders anchored context graph both ways
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · unknown · edited 2026-09-20
 
-> **Implements** [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph 🟣
+> **Implements** [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] ~~Web doc page renders anchored context graph~~ ⚫
 
 ## Objective
 Render the doc's context (chain ancestors, chain descendants, related peers) as a
@@ -56,18 +56,24 @@ related -- matching `lazyspec context <id>` for the same doc.
 
 **Implements**
 
-- 🟣 [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] Web doc page renders anchored context graph
+- ⚫ [[STORY-183|STORY-183-web-doc-page-renders-anchored-context-graph]] ~~Web doc page renders anchored context graph~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_248["ITERATION-248 Web doc view renders anchored context graph both ways"]
   STORY_183["STORY-183 Web doc page renders anchored context graph"]
   ITERATION_248 -->|implements| STORY_183
+  ADR_037 -->|supersedes| ITERATION_248
   style ITERATION_248 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-248-web-doc-view-renders-anchored-context-graph-both-ways.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # BUGs
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 **⚪ reported**
 

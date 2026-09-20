@@ -151,4 +151,4 @@ Foundational first; 1 and 2 unblock the rest.
 
 - 🟢 [[RFC-055|RFC-055-github-issue-type-as-a-classification-signal-for-the-github-issues-store]] GitHub issue-type as a classification signal for the github-issues store
 
-<sub>Source: [docs/rfcs/RFC-050-deeper-github-native-integration.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-050-deeper-github-native-integration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-050-deeper-github-native-integration.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-050-deeper-github-native-integration.md) · mirror, do not edit here</sub>

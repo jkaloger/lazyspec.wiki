@@ -2023,4 +2023,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/2026-03-04-lazyspec-implementation.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/2026-03-04-lazyspec-implementation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/2026-03-04-lazyspec-implementation.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/2026-03-04-lazyspec-implementation.md) · mirror, do not edit here</sub>

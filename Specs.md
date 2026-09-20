@@ -1,6 +1,6 @@
 # Specs
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -22,7 +22,10 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟡 [[SPEC-016|SPEC-016-tui-document-operations]] TUI Document Operations
 - 🟡 [[SPEC-017|SPEC-017-tui-content-rendering]] TUI Content Rendering
 - 🟡 [[SPEC-018|SPEC-018-git-status-integration]] Git Status Integration
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
 - 🟡 [[SPEC-020|SPEC-020-tui-graph-view]] TUI Graph View
 - 🟡 [[SPEC-021|SPEC-021-tui-filters-view]] TUI Filters View
 - 🟡 [[SPEC-022|SPEC-022-tui-search-overlay]] TUI Search Overlay
+
+**⚫ superseded**
+
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~

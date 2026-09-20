@@ -1,8 +1,8 @@
 # ITERATION-250 — Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail
 
-🟢 `complete` · [[iteration|Iterations]] · 2026-07-01 · jkaloger · edited 2026-07-01
+⚫ `superseded` · [[iteration|Iterations]] · 2026-07-01 · jkaloger · edited 2026-09-20
 
-> **Implements** [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome 🟢
+> **Implements** [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] ~~Web view: information architecture, categorical tag color, responsive app chrome~~ ⚫
 
 ## Changes
 
@@ -62,18 +62,24 @@ In List view a filter entry → `/?type=` or `/?tag=`. In Graph view → `/graph
 
 **Implements**
 
-- 🟢 [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome
+- ⚫ [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] ~~Web view: information architecture, categorical tag color, responsive app chrome~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_250["ITERATION-250 Single-sidebar IA: view plus shared filter/pivot, sticky header, remove graph rail"]
   STORY_184["STORY-184 Web view: information architecture, categorical tag color, responsive app chrome"]
   ITERATION_250 -->|implements| STORY_184
+  ADR_037 -->|supersedes| ITERATION_250
   style ITERATION_250 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-250-single-sidebar-ia-view-plus-shared-filter-pivot-sticky-header-remove-graph-rail.md) · mirror, do not edit here</sub>

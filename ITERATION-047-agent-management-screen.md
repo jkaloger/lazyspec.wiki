@@ -1,8 +1,8 @@
 # ITERATION-047 — Agent management screen
 
-🟢 `accepted` · [[iteration|Iterations]] · 2026-03-09 · agent · edited 2026-03-27
+⚫ `superseded` · [[iteration|Iterations]] · 2026-03-09 · agent · edited 2026-09-20
 
-> **Implements** [[STORY-052|STORY-052-agent-management-screen]] Agent management screen 🟢
+> **Implements** [[STORY-052|STORY-052-agent-management-screen]] ~~Agent management screen~~ ⚫
 
 ## Changes
 
@@ -170,18 +170,24 @@ AC5 (live status updates) is covered implicitly -- `poll_finished()` already run
 
 **Implements**
 
-- 🟢 [[STORY-052|STORY-052-agent-management-screen]] Agent management screen
+- ⚫ [[STORY-052|STORY-052-agent-management-screen]] ~~Agent management screen~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_047["ITERATION-047 Agent management screen"]
   STORY_052["STORY-052 Agent management screen"]
   ITERATION_047 -->|implements| STORY_052
+  ADR_037 -->|supersedes| ITERATION_047
   style ITERATION_047 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-047-agent-management-screen.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-047-agent-management-screen.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-047-agent-management-screen.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-047-agent-management-screen.md) · mirror, do not edit here</sub>

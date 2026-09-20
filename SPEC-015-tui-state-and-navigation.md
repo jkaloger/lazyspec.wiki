@@ -19,7 +19,7 @@ The TUI holds all runtime state in a single `App` struct. Navigation flows throu
 
 ## App: The God-Struct
 
-**src/tui/state/app.rs** @ `021d597` (App)
+**src/tui/state/app.rs** @ `2c56ed0` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -102,14 +102,6 @@ pub struct App {
     pub status_picker: StatusPicker,
     pub link_editor: LinkEditor,
     pub provenance_editor: ProvenanceEditor,
-    #[cfg(feature = "agent")]
-    pub agent_dialog: AgentDialog,
-    #[cfg(feature = "agent")]
-    pub agent_spawner: AgentSpawner,
-    /// User-authored prompt templates discovered under `.lazyspec/agents/`,
-    /// loaded once at construction (ADR-015 zero-defaults: empty when absent).
-    #[cfg(feature = "agent")]
-    pub agent_prompts: Vec<crate::engine::prompt::AgentPrompt>,
     pub view_mode: ViewMode,
     pub graph_nodes: Vec<GraphNode>,
     pub graph_selected: usize,
@@ -146,15 +138,6 @@ pub struct App {
     pub doc_list_offset: usize,
     pub doc_list_height: usize,
     pub fullscreen_height: usize,
-    #[cfg(feature = "agent")]
-    pub agent_selected_index: usize,
-    #[cfg(feature = "agent")]
-    pub resume_request: Option<String>,
-    /// A pending interactive-agent terminal handover (RFC-046 slice 5). Set when a
-    /// `mode: interactive` template is selected; drained by the event loop, which
-    /// suspends/runs/restores the terminal. No AgentRecord is written (AC7).
-    #[cfg(feature = "agent")]
-    pub interactive_request: Option<super::forms::InteractiveRequest>,
     pub expanded_body_cache: HashMap<PathBuf, String>,
     /// Documents whose cached body is out of date but still on screen (BUG-031).
     /// The preview falls back to an empty body on a cache miss, so invalidation
@@ -254,7 +237,7 @@ Key navigation fields:
 - `scroll_offset` controls the vertical scroll position in both the preview pane and fullscreen view.
 - `expanded_parents: HashSet<PathBuf>` tracks which parent documents have been expanded in the tree.
 
-**src/tui/state/app.rs** @ `021d597` (SCROLL_PADDING)
+**src/tui/state/app.rs** @ `2c56ed0` (SCROLL_PADDING)
 ```rust
 pub const SCROLL_PADDING: usize = 2;
 ```
@@ -263,7 +246,7 @@ Viewport adjustment uses a constant `SCROLL_PADDING` of 2 lines. When the select
 
 ## ViewMode and Mode Cycling
 
-**src/tui/state/app.rs** @ `021d597` (ViewMode)
+**src/tui/state/app.rs** @ `2c56ed0` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -272,8 +255,6 @@ pub enum ViewMode {
     Metrics,
     Graph,
     Settings,
-    #[cfg(feature = "agent")]
-    Agents,
 }
 ```
 
@@ -283,7 +264,7 @@ Mode transitions carry side effects. When entering `Graph` mode, `rebuild_graph`
 
 ## Key Dispatch Priority Chain
 
-**src/tui/views/keys.rs** @ `021d597` (handle_key)
+**src/tui/views/keys.rs** @ `2c56ed0` (handle_key)
 ```rust
 pub fn handle_key(
         &mut self,
@@ -345,10 +326,6 @@ pub fn handle_key(
         if self.provenance_editor.active {
             return self.handle_provenance_editor_key(code, root, config);
         }
-        #[cfg(feature = "agent")]
-        if self.agent_dialog.active {
-            return self.handle_agent_dialog_key(code, config);
-        }
         if self.search_mode {
             return self.handle_search_key(code, modifiers);
         }
@@ -376,7 +353,7 @@ Within normal mode, `handle_normal_key` dispatches to mode-specific handlers for
 
 ## Document Tree Construction
 
-**src/tui/state/app.rs** @ `021d597` (DocListNode)
+**src/tui/state/app.rs** @ `2c56ed0` (DocListNode)
 ```rust
 pub struct DocListNode {
     pub path: PathBuf,
@@ -391,7 +368,7 @@ pub struct DocListNode {
 }
 ```
 
-**src/tui/state/app.rs** @ `021d597` (build_doc_tree)
+**src/tui/state/app.rs** @ `2c56ed0` (build_doc_tree)
 ```rust
 pub fn build_doc_tree(&mut self) {
         let docs = self.store.list(&Filter {
@@ -472,7 +449,7 @@ In Types mode, navigation follows a flat two-axis model. `h`/`l` (or arrow keys)
 
 ## Scroll Management
 
-**src/tui/state/app.rs** @ `021d597` (adjust_viewport)
+**src/tui/state/app.rs** @ `2c56ed0` (adjust_viewport)
 ```rust
 pub fn adjust_viewport(&mut self, doc_count: usize) {
         self.doc_list_offset = clamp_viewport_offset(
@@ -520,4 +497,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>

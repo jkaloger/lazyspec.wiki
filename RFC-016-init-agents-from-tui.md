@@ -35,10 +35,10 @@ Custom prompts need to be picked up from .lazyspec/agents/
 
 ## Relations
 
-**Implemented by** — 2/3 complete
+**Implemented by** — 3/3 complete
 
 - ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~
-- 🟢 [[STORY-052|STORY-052-agent-management-screen]] Agent management screen
+- ⚫ [[STORY-052|STORY-052-agent-management-screen]] ~~Agent management screen~~
 - ⚫ [[STORY-053|STORY-053-custom-agent-prompts]] ~~Custom agent prompts~~
 
 **Related to**
@@ -72,4 +72,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-016-init-agents-from-tui.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-016-init-agents-from-tui.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-016-init-agents-from-tui.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-016-init-agents-from-tui.md) · mirror, do not edit here</sub>

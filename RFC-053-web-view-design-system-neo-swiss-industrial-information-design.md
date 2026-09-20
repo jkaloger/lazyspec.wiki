@@ -1,6 +1,6 @@
 # RFC-053 — Web view design system: Neo Swiss industrial information design
 
-🟢 `accepted` · [[rfc|RFCs]] · 2026-06-30 · jkaloger · edited 2026-07-01
+⚫ `superseded` · [[rfc|RFCs]] · 2026-06-30 · jkaloger · edited 2026-09-20
 
 <!-- intent: propose a design and the decisions it forces, before code -->
 
@@ -212,16 +212,22 @@ No engine, CLI, or public API surface changes. This is presentation-layer only, 
 
 **Implemented by** — 2/2 complete
 
-- 🟢 [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] Apply the Neo-Swiss design system to the web view
-- 🟢 [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] Web view: information architecture, categorical tag color, responsive app chrome
+- ⚫ [[STORY-182|STORY-182-apply-the-neo-swiss-design-system-to-the-web-view]] ~~Apply the Neo-Swiss design system to the web view~~
+- ⚫ [[STORY-184|STORY-184-web-view-information-architecture-categorical-tag-color-responsive-app-chrome]] ~~Web view: information architecture, categorical tag color, responsive app chrome~~
+
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   RFC_053["RFC-053 Web view design system: Neo Swiss industrial information design"]
   STORY_182["STORY-182 Apply the Neo-Swiss design system to the web view"]
   STORY_184["STORY-184 Web view: information architecture, categorical tag color, responsive app chrome"]
+  ADR_037 -->|supersedes| RFC_053
   STORY_182 -->|implements| RFC_053
   STORY_184 -->|implements| RFC_053
   style RFC_053 stroke-width:3px
@@ -229,4 +235,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-053-web-view-design-system-neo-swiss-industrial-information-design.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-053-web-view-design-system-neo-swiss-industrial-information-design.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-053-web-view-design-system-neo-swiss-industrial-information-design.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-053-web-view-design-system-neo-swiss-industrial-information-design.md) · mirror, do not edit here</sub>

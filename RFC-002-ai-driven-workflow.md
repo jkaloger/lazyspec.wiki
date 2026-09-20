@@ -67,10 +67,10 @@ Five Superpowers skill files in `skills/`:
 
 ## Relations
 
-**Implemented by** — 0/2 complete
+**Implemented by** — 1/2 complete
 
 - 🟢 [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types
-- 🟢 [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills
+- ⚫ [[STORY-005|STORY-005-agent-workflow-skills]] ~~Agent Workflow Skills~~
 
 **Related to**
 
@@ -110,4 +110,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-002-ai-driven-workflow.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-002-ai-driven-workflow.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-002-ai-driven-workflow.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-002-ai-driven-workflow.md) · mirror, do not edit here</sub>

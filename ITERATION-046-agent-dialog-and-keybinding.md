@@ -1,6 +1,6 @@
 # ITERATION-046 — Agent dialog and keybinding
 
-🟢 `accepted` · [[iteration|Iterations]] · 2026-03-08 · agent · edited 2026-03-27
+⚫ `superseded` · [[iteration|Iterations]] · 2026-03-08 · agent · edited 2026-09-20
 
 > **Implements** [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~ ⚫
 
@@ -91,16 +91,22 @@ Group B (AC2, AC3, AC5, AC6, AC10) covers actual agent execution and is a separa
 
 - ⚫ [[STORY-051|STORY-051-agent-invocation-from-tui]] ~~Agent invocation from TUI~~
 
+**Superseded by**
+
+- 🟢 [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsystem]] Remove web view, Tauri app, and agent subsystem
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  ADR_037["ADR-037 Remove web view, Tauri app, and agent subsystem"]
   ITERATION_046["ITERATION-046 Agent dialog and keybinding"]
   STORY_051["STORY-051 Agent invocation from TUI"]
   ITERATION_046 -->|implements| STORY_051
+  ADR_037 -->|supersedes| ITERATION_046
   style ITERATION_046 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-046-agent-dialog-and-keybinding.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/ITERATION-046-agent-dialog-and-keybinding.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-046-agent-dialog-and-keybinding.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-046-agent-dialog-and-keybinding.md) · mirror, do not edit here</sub>

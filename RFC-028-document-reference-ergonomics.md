@@ -27,7 +27,7 @@ Make document references effortless across the CLI and TUI. A user should be abl
 
 `Store::resolve_shorthand` already handles prefix-based ID matching:
 
-**src/engine/store.rs** @ `021d597` (resolve_shorthand)
+**src/engine/store.rs** @ `2c56ed0` (resolve_shorthand)
 ```rust
 pub fn resolve_shorthand(&self, id: &str) -> Result<&DocMeta, ResolveError> {
         let Some((parent_id, child_stem)) = id.split_once('/') else {
@@ -169,4 +169,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-028-document-reference-ergonomics.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/rfcs/RFC-028-document-reference-ergonomics.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-028-document-reference-ergonomics.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-028-document-reference-ergonomics.md) · mirror, do not edit here</sub>

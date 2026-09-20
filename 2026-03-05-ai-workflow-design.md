@@ -5,7 +5,7 @@
 
 > **Implements** [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types 🟢
 >
-> **Implements** [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills 🟢
+> **Implements** [[STORY-005|STORY-005-agent-workflow-skills]] ~~Agent Workflow Skills~~ ⚫
 
 # AI-Driven Development Workflow Design
 
@@ -200,7 +200,7 @@ Five skill files in `skills/` at the project root:
 **Implements**
 
 - 🟢 [[STORY-004|STORY-004-story-iteration-types]] Story and Iteration Document Types
-- 🟢 [[STORY-005|STORY-005-agent-workflow-skills]] Agent Workflow Skills
+- ⚫ [[STORY-005|STORY-005-agent-workflow-skills]] ~~Agent Workflow Skills~~
 
 <details><summary>Graph</summary>
 
@@ -216,4 +216,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/2026-03-05-ai-workflow-design.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/iterations/2026-03-05-ai-workflow-design.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/2026-03-05-ai-workflow-design.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/2026-03-05-ai-workflow-design.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # RFCs
 
-Generated mirror of the documents in this repository at [021d597](https://github.com/jkaloger/lazyspec/commit/021d5970ba85a507c51decb414a929610fe7b411). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -56,9 +56,6 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - 🟢 [[RFC-048|RFC-048-config-driven-agent-skills-and-workflow]] Config-driven agent skills and workflow
 - 🟢 [[RFC-049|RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping]] Extensible frontmatter attributes, TUI sort heuristics, and decomposition grouping
 - 🟢 [[RFC-050|RFC-050-deeper-github-native-integration]] Deeper GitHub-native integration
-- 🟢 [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] Read-only web view for lazyspec docs
-- 🟢 [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] Web view design system: Neo Swiss industrial information design
-- 🟢 [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] Native macOS desktop app bundling the read-only web view
 - 🟢 [[RFC-055|RFC-055-github-issue-type-as-a-classification-signal-for-the-github-issues-store]] GitHub issue-type as a classification signal for the github-issues store
 - 🟢 [[RFC-056|RFC-056-clickup-store]] ClickUp store
 - 🟢 [[RFC-057|RFC-057-store-agnostic-unified-fetch-behind-a-typesync-trait]] Store-agnostic unified fetch behind a TypeSync trait
@@ -91,4 +88,7 @@ Generated mirror of the documents in this repository at [021d597](https://github
 - ⚫ [[RFC-036|RFC-036-agent-orchestration-daemon]] ~~Agent Orchestration Daemon~~
 - ⚫ [[RFC-044|RFC-044-fast-linked-document-creation]] ~~Fast linked-document creation~~
 - ⚫ [[RFC-045|RFC-045-external-markdown-viewer]] ~~External markdown viewer~~
+- ⚫ [[RFC-052|RFC-052-read-only-web-view-for-lazyspec-docs]] ~~Read-only web view for lazyspec docs~~
+- ⚫ [[RFC-053|RFC-053-web-view-design-system-neo-swiss-industrial-information-design]] ~~Web view design system: Neo Swiss industrial information design~~
+- ⚫ [[RFC-054|RFC-054-native-macos-desktop-app-bundling-the-read-only-web-view]] ~~Native macOS desktop app bundling the read-only web view~~
 - ⚫ [[RFC-064|RFC-064-context-engine-packed-assembly-citation-comments-and-trust-signals]] ~~Context engine: packed assembly, citation comments, and trust signals~~

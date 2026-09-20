@@ -94,11 +94,11 @@ Users currently have no way to invoke AI agents from within the TUI. To iterate 
 
 ## Relations
 
-**Implemented by** — 0/3 complete
+**Implemented by** — 3/3 complete
 
-- 🟢 [[ITERATION-045|ITERATION-045-agent-execution-actions]] Agent execution actions
-- 🟢 [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] Agent dialog and keybinding
-- 🟡 [[SPEC-019|SPEC-019-agent-integration]] Agent Integration
+- ⚫ [[ITERATION-045|ITERATION-045-agent-execution-actions]] ~~Agent execution actions~~
+- ⚫ [[ITERATION-046|ITERATION-046-agent-dialog-and-keybinding]] ~~Agent dialog and keybinding~~
+- ⚫ [[SPEC-019|SPEC-019-agent-integration]] ~~Agent Integration~~
 
 **Implements**
 
@@ -106,7 +106,7 @@ Users currently have no way to invoke AI agents from within the TUI. To iterate 
 
 **Superseded by**
 
-- 🟢 [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] Template-driven TUI agent action dialog
+- ⚫ [[STORY-135|STORY-135-template-driven-tui-agent-action-dialog]] ~~Template-driven TUI agent action dialog~~
 
 <details><summary>Graph</summary>
 
@@ -128,4 +128,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-051-agent-invocation-from-tui.md](https://github.com/jkaloger/lazyspec/blob/021d5970ba85a507c51decb414a929610fe7b411/docs/stories/STORY-051-agent-invocation-from-tui.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-051-agent-invocation-from-tui.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-051-agent-invocation-from-tui.md) · mirror, do not edit here</sub>
