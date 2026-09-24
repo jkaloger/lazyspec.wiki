@@ -56,4 +56,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/adrs/ADR-007-inverse-relationship-keywords-are-write-time-aliases.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/adrs/ADR-007-inverse-relationship-keywords-are-write-time-aliases.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-007-inverse-relationship-keywords-are-write-time-aliases.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/adrs/ADR-007-inverse-relationship-keywords-are-write-time-aliases.md) · mirror, do not edit here</sub>

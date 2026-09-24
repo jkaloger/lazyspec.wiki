@@ -13,7 +13,7 @@ The TUI displays a single-character gutter column at the left edge of every docu
 
 ## Status Classification
 
-**src/engine/git_status.rs** @ `a3fd605` (GitFileStatus)
+**src/engine/git_status.rs** @ `f7cf354` (GitFileStatus)
 ```rust
 pub enum GitFileStatus {
     New,
@@ -23,7 +23,7 @@ pub enum GitFileStatus {
 
 The `GitFileStatus` enum has two variants: `New` and `Modified`. There is no `Deleted` variant because deleted files do not appear in the document store and therefore have no row to annotate.
 
-**src/engine/git_status.rs** @ `a3fd605` (parse_porcelain_line)
+**src/engine/git_status.rs** @ `f7cf354` (parse_porcelain_line)
 ```rust
 pub fn parse_porcelain_line(line: &str) -> Option<(PathBuf, GitFileStatus)> {
     if line.len() < 4 {
@@ -60,7 +60,7 @@ Renamed files use `rsplit_once(" -> ")` to extract the destination path. If the 
 
 ## Querying Git Status
 
-**src/engine/git_status.rs** @ `a3fd605` (query_git_status)
+**src/engine/git_status.rs** @ `f7cf354` (query_git_status)
 ```rust
 pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStatus>> {
     let output = Command::new("git")
@@ -90,7 +90,7 @@ pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStat
 
 ## Cache
 
-**src/engine/git_status.rs** @ `a3fd605` (GitStatusCache)
+**src/engine/git_status.rs** @ `f7cf354` (GitStatusCache)
 ```rust
 pub struct GitStatusCache {
     statuses: Option<HashMap<PathBuf, GitFileStatus>>,
@@ -107,7 +107,7 @@ The cache follows an invalidate-then-refresh lifecycle. `invalidate()` sets the 
 
 ## Cache Wiring
 
-**src/tui/state/app.rs** @ `a3fd605` (App)
+**src/tui/state/app.rs** @ `f7cf354` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -332,7 +332,7 @@ pub struct App {
 
 The `App` struct owns a `git_status_cache: GitStatusCache` field, constructed with `GitStatusCache::new(store.root())` during `App::new`.
 
-**src/tui/infra/event_loop.rs** @ `a3fd605` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `f7cf354` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -534,7 +534,7 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
 
 Cache invalidation happens in the event loop. When a `FileChange` event completes processing (after store reload and validation refresh), `git_status_cache.invalidate()` is called. The same invalidation occurs after a successful `CreateComplete` event. This means the cache becomes stale after any document is created or modified on disk.
 
-**src/tui/views.rs** @ `a3fd605` (draw)
+**src/tui/views.rs** @ `f7cf354` (draw)
 ```rust
 pub fn draw(f: &mut Frame, app: &mut App, config: &Config) {
     app.git_status_cache.refresh();
@@ -776,7 +776,7 @@ The `draw` function calls `git_status_cache.refresh()` at the top of every rende
 
 ## Gutter Rendering -- Document Tree
 
-**src/tui/views/panels.rs** @ `a3fd605` (doc_table_widths)
+**src/tui/views/panels.rs** @ `f7cf354` (doc_table_widths)
 ```rust
 fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
     let inner = area_width.saturating_sub(2);
@@ -811,7 +811,7 @@ fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
 
 The document table layout includes a 1-character gutter column as the first element (`Constraint::Length(1)`), followed by the tree-indent, ID, title, status, and tags columns.
 
-**src/tui/views/panels.rs** @ `a3fd605` (doc_row_for_node)
+**src/tui/views/panels.rs** @ `f7cf354` (doc_row_for_node)
 ```rust
 fn doc_row_for_node(
     app: &App,
@@ -930,7 +930,7 @@ Each row looks up `node.path` in `git_status_cache.get()`. `GitFileStatus::New` 
 
 ## Gutter Rendering -- Search Overlay
 
-**src/tui/views/overlays.rs** @ `a3fd605` (draw_search_overlay)
+**src/tui/views/overlays.rs** @ `f7cf354` (draw_search_overlay)
 ```rust
 pub fn draw_search_overlay(f: &mut Frame, app: &App, colors: &StatusPalette) {
     let area = f.area();
@@ -1079,4 +1079,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # Home
 
-Generated mirror of the documents in this repository at [a3fd605](https://github.com/jkaloger/lazyspec/commit/a3fd60553ae44b2ee57387e0cb922c9a43246b86). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [f7cf354](https://github.com/jkaloger/lazyspec/commit/f7cf3546d1360fbc512ae89a9b636d09f4ad2493). Manual edits are overwritten on the next sync.
 
 ## Convention
 
@@ -1039,6 +1039,7 @@ Generated mirror of the documents in this repository at [a3fd605](https://github
 - ⚪ [[BUG-030|BUG-030-tui-freezes-after-startup-poll-cache-rewrite-storm-runs-full-validation-per-watcher-event]] TUI freezes after startup poll: cache rewrite storm runs full validation per watcher event
 - ⚪ [[BUG-031|BUG-031-tui-preview-blanks-mid-view-watcher-evictions-delete-the-body-cache-instead-of-marking-it-stale]] TUI preview blanks mid-view: watcher evictions delete the body cache instead of marking it stale
 - ⚪ [[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]] git store: per-type clones and push-on-write reject a second create
+- ⚪ [[BUG-033|BUG-033-clippy-pre-push-hook-compiles-deps-with-the-caller-s-rustc-not-the-flake-s]] clippy pre-push hook compiles deps with the caller's rustc, not the flake's
 
 **🟡 draft**
 

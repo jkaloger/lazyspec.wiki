@@ -98,4 +98,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/adrs/ADR-025-partial-graphql-responses-are-the-error-model.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/adrs/ADR-025-partial-graphql-responses-are-the-error-model.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-025-partial-graphql-responses-are-the-error-model.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/adrs/ADR-025-partial-graphql-responses-are-the-error-model.md) · mirror, do not edit here</sub>

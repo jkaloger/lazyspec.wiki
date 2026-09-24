@@ -16,4 +16,4 @@ abc
 
 ---
 
-<sub>Source: [docs/rfcs/RFC-021-d2-example.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-021-d2-example.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-021-d2-example.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/rfcs/RFC-021-d2-example.md) · mirror, do not edit here</sub>

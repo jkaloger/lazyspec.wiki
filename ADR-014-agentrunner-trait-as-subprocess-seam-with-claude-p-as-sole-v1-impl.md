@@ -48,4 +48,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/adrs/ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/adrs/ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/adrs/ADR-014-agentrunner-trait-as-subprocess-seam-with-claude-p-as-sole-v1-impl.md) · mirror, do not edit here</sub>

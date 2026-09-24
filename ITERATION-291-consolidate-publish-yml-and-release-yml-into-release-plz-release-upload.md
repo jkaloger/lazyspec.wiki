@@ -45,4 +45,4 @@ Standalone fix. No parent story (iteration-only per owner). Root cause: release-
 
 ---
 
-<sub>Source: [docs/iterations/ITERATION-291-consolidate-publish-yml-and-release-yml-into-release-plz-release-upload.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/iterations/ITERATION-291-consolidate-publish-yml-and-release-yml-into-release-plz-release-upload.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-291-consolidate-publish-yml-and-release-yml-into-release-plz-release-upload.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/iterations/ITERATION-291-consolidate-publish-yml-and-release-yml-into-release-plz-release-upload.md) · mirror, do not edit here</sub>

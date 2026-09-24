@@ -41,7 +41,7 @@ read-parse-modify-write logic is also duplicated. A shared
 `rewrite_frontmatter` utility would centralise this and prevent subtle
 formatting drift (e.g. trailing newlines).
 
-**src/cli/ignore.rs** @ `a3fd605` (L15)
+**src/cli/ignore.rs** @ `f7cf354` (L15)
 ```rust
     config: &Config,
 ```
@@ -84,7 +84,7 @@ This is speculative scaffolding with no backing implementation.
 it is a redundant API surface. The `run()` functions could be refactored so
 tests call the same path the CLI does.
 
-**src/cli/list.rs** @ `a3fd605` (run_json)
+**src/cli/list.rs** @ `f7cf354` (run_json)
 ```rust
 pub fn run_json(store: &Store, doc_type: Option<&str>, status: Option<&str>) -> String {
     let mut docs = store.list(&build_filter(doc_type, status));
@@ -92,7 +92,7 @@ pub fn run_json(store: &Store, doc_type: Option<&str>, status: Option<&str>) -> 
     json_output(&docs, store)
 }
 ```
-**src/cli/search.rs** @ `a3fd605` (run_json)
+**src/cli/search.rs** @ `f7cf354` (run_json)
 ```rust
 pub fn run_json(store: &Store, query: &str, doc_type: Option<&str>, fs: &dyn FileSystem) -> String {
     let mut results = store.search(query, fs);
@@ -176,4 +176,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-012-architecture-review-yagni-dry-cleanup.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-012-architecture-review-yagni-dry-cleanup.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-012-architecture-review-yagni-dry-cleanup.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/rfcs/RFC-012-architecture-review-yagni-dry-cleanup.md) · mirror, do not edit here</sub>

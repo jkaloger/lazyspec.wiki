@@ -42,13 +42,13 @@
    - When the file watcher fires for a non-doc file (could be a referenced source file): clear entire cache (conservative approach, since we don't track which refs point where).
    - File: `src/tui/mod.rs`
 
-6. **Update `./skills/build/SKILL.md` with **guidance**** @ `a3fd605`
+6. **Update `./skills/build/SKILL.md` with **guidance**** @ `f7cf354`
 ```
-commit a3fd60553ae44b2ee57387e0cb922c9a43246b86
+commit f7cf3546d1360fbc512ae89a9b636d09f4ad2493
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Thu Sep 24 17:10:13 2026 +1000
+Date:   Thu Sep 24 17:10:25 2026 +1000
 
-    fix(git-store)!: share one clone per remote+branch and commit writes l… (#108)
+    fix: put flake rustc on PATH for clippy pre-push hook (#109)
 
 ```
    - In the implementer prompt section, add a note about `@ref` directives:
@@ -57,13 +57,13 @@ Date:   Thu Sep 24 17:10:13 2026 +1000
      - CLI: `lazyspec show -e <id>` to see expanded output
    - File: `skills/build/SKILL.md`
 
-7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `a3fd605`
+7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `f7cf354`
 ```
-commit a3fd60553ae44b2ee57387e0cb922c9a43246b86
+commit f7cf3546d1360fbc512ae89a9b636d09f4ad2493
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Thu Sep 24 17:10:13 2026 +1000
+Date:   Thu Sep 24 17:10:25 2026 +1000
 
-    fix(git-store)!: share one clone per remote+branch and commit writes l… (#108)
+    fix: put flake rustc on PATH for clippy pre-push hook (#109)
 
 ```
    - Expand the existing `@ref` mention (around line 88-91) to include:
@@ -116,4 +116,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>
