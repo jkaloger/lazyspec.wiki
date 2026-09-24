@@ -19,7 +19,7 @@ The `lazyspec fix` command repairs broken or incomplete frontmatter and resolves
 
 ## Entry Point and Output Shape
 
-**src/cli/fix.rs** @ `2c56ed0` (run)
+**src/cli/fix.rs** @ `a3fd605` (run)
 ```rust
 pub fn run(
     root: &Path,
@@ -32,22 +32,29 @@ pub fn run(
     fs: &dyn FileSystem,
 ) -> i32 {
     let output = plan_field_and_conflict_fixes(root, store, config, paths, dry_run, fs);
-    if let Err(e) = commit_written(root, config, git, output.written_paths(), "fix") {
-        eprintln!("error: {e:#}");
-        return 1;
-    }
+    let outcomes = match commit_written(root, config, git, output.written_paths(), "fix") {
+        Ok(outcomes) => outcomes,
+        Err(e) => {
+            eprintln!("error: {e:#}");
+            return 1;
+        }
+    };
     let has_fixes = !output.field_fixes.iter().all(|r| r.fields_added.is_empty())
         || !output.conflict_fixes.is_empty()
         || !output.relation_fixes.is_empty()
         || !output.status_fixes.is_empty();
 
     if json {
-        let json_str = serde_json::to_string_pretty(&output).unwrap();
-        println!("{}", json_str);
+        let mut value = serde_json::to_value(&output).unwrap();
+        crate::cli::json::merge_push_outcomes(&mut value, &outcomes);
+        println!("{}", serde_json::to_string_pretty(&value).unwrap());
     } else {
         let human = format_human(&output, dry_run);
         if !human.is_empty() {
             print!("{}", human);
+        }
+        for warning in distinct_warnings(&outcomes) {
+            eprintln!("{warning}");
         }
     }
 
@@ -101,7 +108,7 @@ Both flat files and subfolder documents (where the document is `index.md` inside
 
 ## Renumber Subcommand
 
-**src/cli/fix.rs** @ `2c56ed0` (run_renumber)
+**src/cli/fix.rs** @ `a3fd605` (run_renumber)
 ```rust
 pub fn run_renumber(
     root: &Path,
@@ -119,13 +126,17 @@ pub fn run_renumber(
         std::iter::once(c.new_path.as_str())
             .chain(c.references_updated.iter().map(|u| u.file.as_str()))
     });
-    if let Err(e) = commit_written(root, config, git, written, "fix renumber") {
-        eprintln!("error: {e:#}");
-        return 1;
-    }
+    let outcomes = match commit_written(root, config, git, written, "fix renumber") {
+        Ok(outcomes) => outcomes,
+        Err(e) => {
+            eprintln!("error: {e:#}");
+            return 1;
+        }
+    };
 
     if json {
-        let wrapper = serde_json::json!({ "renumber": output });
+        let mut wrapper = serde_json::json!({ "renumber": output });
+        crate::cli::json::merge_push_outcomes(&mut wrapper, &outcomes);
         println!("{}", serde_json::to_string_pretty(&wrapper).unwrap());
     } else {
         for c in &output.changes {
@@ -170,6 +181,9 @@ pub fn run_renumber(
                 println!("  {}:{} references {}", ext.file, ext.line, ext.old_name);
             }
         }
+        for warning in distinct_warnings(&outcomes) {
+            eprintln!("{warning}");
+        }
     }
 
     // A rename that could not reach its document is a failed run, like every
@@ -184,7 +198,7 @@ pub fn run_renumber(
 
 A separate `fix renumber` subcommand converts all documents of a given type between numbering formats. It supports two formats: `incremental` (zero-padded three-digit numbers) and `sqids` (short hash-like IDs derived from the document's original number and a salt). The renumber operation also triggers reference cascade for every renamed document, and scans for external references that could not be auto-updated.
 
-**src/cli/fix/renumber.rs** @ `2c56ed0` (scan_external_references)
+**src/cli/fix/renumber.rs** @ `a3fd605` (scan_external_references)
 ```rust
 pub fn scan_external_references(
     root: &Path,
@@ -253,7 +267,7 @@ Duplicate IDs affect more than just the fix command. When `resolve_shorthand` en
 
 The validation engine also participates: `validate_full` groups documents by extracted ID and emits a `DuplicateId` error for any ID shared by two or more documents. Documents with `validate_ignore: true` are excluded from this grouping. This diagnostic appears in both human-readable and JSON validation output.
 
-**src/engine/validation.rs** @ `2c56ed0` (ValidationIssue)
+**src/engine/validation.rs** @ `a3fd605` (ValidationIssue)
 ```rust
 pub enum ValidationIssue {
     BrokenLink {
@@ -417,4 +431,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>

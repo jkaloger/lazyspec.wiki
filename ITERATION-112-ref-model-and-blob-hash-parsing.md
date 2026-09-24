@@ -77,7 +77,7 @@ Run `cargo test` — all existing expand tests must pass unchanged. Run `cargo t
 
 ### Tests for AC: parse-symbol-blob-ref
 
-1. **test_parse_symbol_blob_ref_basic** — Parse `**src/engine/refs.rs** @ `2c56ed0` (RefExpander)
+1. **test_parse_symbol_blob_ref_basic** — Parse `**src/engine/refs.rs** @ `a3fd605` (RefExpander)
 ```rust
 pub struct RefExpander {
     pub(crate) root: PathBuf,
@@ -93,11 +93,11 @@ pub struct RefExpander {
 
 4. **test_parse_file_blob_ref** — Parse `> [unresolved: config/schema.json]`. Assert `path == "config/schema.json"`, `symbol == None`, `blob_hash == Some("cafebabe")`.
 
-5. **test_parse_file_blob_ref_no_symbol** — Parse `**Cargo.toml** @ `2c56ed0`
+5. **test_parse_file_blob_ref_no_symbol** — Parse `**Cargo.toml** @ `a3fd605`
 ```toml
 [package]
 name = "lazyspec"
-version = "0.12.2"
+version = "0.13.0"
 edition = "2021"
 description = "A little TUI & CLI for project documentation."
 license = "MIT"
@@ -183,11 +183,11 @@ strum = { version = "0.28", features = ["derive"] }
 
 11. **test_blob_ref_inside_code_fence_is_skipped** — Wrap `> [unresolved: src/foo.rs]` inside a fenced code block. Assert `parse_refs()` returns an empty list (or the ref is excluded).
 
-12. **test_expand_with_blob_ref_falls_through_to_head** — Call `expand()` on content containing `**Cargo.toml** @ `2c56ed0`
+12. **test_expand_with_blob_ref_falls_through_to_head** — Call `expand()` on content containing `**Cargo.toml** @ `a3fd605`
 ```toml
 [package]
 name = "lazyspec"
-version = "0.12.2"
+version = "0.13.0"
 edition = "2021"
 description = "A little TUI & CLI for project documentation."
 license = "MIT"
@@ -283,4 +283,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/iterations/ITERATION-112-ref-model-and-blob-hash-parsing.md) · mirror, do not edit here</sub>

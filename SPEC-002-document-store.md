@@ -99,4 +99,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-002-document-store.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-002-document-store.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-002-document-store.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-002-document-store.md) · mirror, do not edit here</sub>

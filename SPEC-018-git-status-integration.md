@@ -13,7 +13,7 @@ The TUI displays a single-character gutter column at the left edge of every docu
 
 ## Status Classification
 
-**src/engine/git_status.rs** @ `2c56ed0` (GitFileStatus)
+**src/engine/git_status.rs** @ `a3fd605` (GitFileStatus)
 ```rust
 pub enum GitFileStatus {
     New,
@@ -23,7 +23,7 @@ pub enum GitFileStatus {
 
 The `GitFileStatus` enum has two variants: `New` and `Modified`. There is no `Deleted` variant because deleted files do not appear in the document store and therefore have no row to annotate.
 
-**src/engine/git_status.rs** @ `2c56ed0` (parse_porcelain_line)
+**src/engine/git_status.rs** @ `a3fd605` (parse_porcelain_line)
 ```rust
 pub fn parse_porcelain_line(line: &str) -> Option<(PathBuf, GitFileStatus)> {
     if line.len() < 4 {
@@ -60,7 +60,7 @@ Renamed files use `rsplit_once(" -> ")` to extract the destination path. If the 
 
 ## Querying Git Status
 
-**src/engine/git_status.rs** @ `2c56ed0` (query_git_status)
+**src/engine/git_status.rs** @ `a3fd605` (query_git_status)
 ```rust
 pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStatus>> {
     let output = Command::new("git")
@@ -90,7 +90,7 @@ pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStat
 
 ## Cache
 
-**src/engine/git_status.rs** @ `2c56ed0` (GitStatusCache)
+**src/engine/git_status.rs** @ `a3fd605` (GitStatusCache)
 ```rust
 pub struct GitStatusCache {
     statuses: Option<HashMap<PathBuf, GitFileStatus>>,
@@ -107,7 +107,7 @@ The cache follows an invalidate-then-refresh lifecycle. `invalidate()` sets the 
 
 ## Cache Wiring
 
-**src/tui/state/app.rs** @ `2c56ed0` (App)
+**src/tui/state/app.rs** @ `a3fd605` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -256,6 +256,20 @@ pub struct App {
     /// Mirror of the event loop's local `refresh_in_flight` atomic, refreshed
     /// each frame so the header sync face can reflect an in-flight poll.
     pub refresh_in_flight: bool,
+    /// Every existing shared git clone's `unpushed` commit count, summed
+    /// (BUG-032 AC7). Read-only from the render path -- `recompute_unpushed_count`
+    /// is the only writer, called after a local git write, a `push`, or a poll
+    /// that rebased a clone, never from `draw`.
+    pub unpushed_count: usize,
+    /// True while the manual `push` keybind's background push is running
+    /// (BUG-032 AC7), so the header can show a loading spinner in its place.
+    /// Distinct from `gh_push_in_flight`, which tracks the editor's
+    /// push-on-save for `github-issues`.
+    pub push_in_flight: Arc<AtomicBool>,
+    /// Set by the `push` keybind; the run loop drains it and spawns the
+    /// background push (BUG-032 AC7), mirroring `fix_request`/
+    /// `config_reload_request`.
+    pub push_request: bool,
     pub last_sync: Option<Instant>,
     pub gh_issue_map_stale: bool,
     pub status_bar_enabled: bool,
@@ -318,7 +332,7 @@ pub struct App {
 
 The `App` struct owns a `git_status_cache: GitStatusCache` field, constructed with `GitStatusCache::new(store.root())` during `App::new`.
 
-**src/tui/infra/event_loop.rs** @ `2c56ed0` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `a3fd605` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -399,9 +413,16 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
             app.gh_fetch_warnings = warnings;
             app.filtered_docs_cache = None;
             app.refresh_validation(config);
+            // The poll rebases every `git`/`git-ref` clone it fetches (BUG-032
+            // AC5), which changes how far ahead of the remote each is.
+            app.recompute_unpushed_count(config);
         }
         AppEvent::GhPushResult(result) => {
-            app.gh_push_in_flight.store(false, Ordering::Relaxed);
+            // Owned and cleared by the `github-issues` spawn itself before it
+            // sends this event -- never cleared here, so a `git`/`git-ref`/
+            // `clickup` thread's error (the other three senders) cannot flip
+            // a still-running `github-issues` push's flag false out from
+            // under it.
             match result {
                 Ok(()) => {
                     let root = app.store.root().to_path_buf();
@@ -415,6 +436,28 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                 Err(msg) => {
                     app.gh_conflict_message = Some(msg);
                 }
+            }
+        }
+        AppEvent::GitCommitted => {
+            // A `git`-store external-edit commit landed (BUG-032 AC2): only
+            // the clone's unpushed count changed.
+            app.recompute_unpushed_count(config);
+        }
+        AppEvent::PushResult(results) => {
+            app.push_in_flight.store(false, Ordering::Relaxed);
+            let root = app.store.root().to_path_buf();
+            if let Ok(refreshed) = Store::load(&root, config) {
+                app.store = refreshed;
+            }
+            app.filtered_docs_cache = None;
+            app.refresh_validation(config);
+            app.recompute_unpushed_count(config);
+            let errors: Vec<String> = results
+                .iter()
+                .filter_map(crate::engine::ops::push::describe_error)
+                .collect();
+            if !errors.is_empty() {
+                app.gh_conflict_message = Some(errors.join("\n\n"));
             }
         }
         AppEvent::SearchResults {
@@ -465,6 +508,9 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                     app.refresh_validation(config);
                     app.git_status_cache.invalidate();
                     app.gh_issue_map_stale = true;
+                    // The reserved-numbering create path commits into a shared
+                    // git clone in the background thread above (BUG-032 AC2).
+                    app.recompute_unpushed_count(config);
                     // Hold the success face over the updated list for a beat so a
                     // create that finishes instantly still renders it before the
                     // overlay is torn down; the run loop dismisses on this deadline.
@@ -488,7 +534,7 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
 
 Cache invalidation happens in the event loop. When a `FileChange` event completes processing (after store reload and validation refresh), `git_status_cache.invalidate()` is called. The same invalidation occurs after a successful `CreateComplete` event. This means the cache becomes stale after any document is created or modified on disk.
 
-**src/tui/views.rs** @ `2c56ed0` (draw)
+**src/tui/views.rs** @ `a3fd605` (draw)
 ```rust
 pub fn draw(f: &mut Frame, app: &mut App, config: &Config) {
     app.git_status_cache.refresh();
@@ -594,6 +640,32 @@ pub fn draw(f: &mut Frame, app: &mut App, config: &Config) {
             let (text, color) = sync_indicator_text(elapsed, cache_ttl);
             right_spans.push(Span::styled(text, Style::default().fg(color)));
             right_spans.push(Span::raw("  "));
+        }
+    }
+    // Independent of `has_pollable_types`: `has_pollable_types` excludes
+    // `git`/`git-ref` (see `tui::has_pollable_types`), so a project with no
+    // *other* pollable type never schedules a poll at all -- `next_poll`
+    // stays `None` for the life of the session, regardless of whether this
+    // badge shows. `unpushed_count` is still read off local clones with no
+    // network, so it -- and the push spinner -- must show here regardless of
+    // whether the poll countdown does.
+    //
+    // Gated on the count/spinner themselves, not on a `git` type existing:
+    // `unpushed_count` also covers a URL-`extends` clone with no `git` type
+    // configured at all, so a project extending a shared remote still sees
+    // its unpushed commits and its push spinner.
+    let push_in_flight = app.push_in_flight.load(Ordering::Relaxed);
+    if push_badge_visible(app.unpushed_count, push_in_flight) {
+        if push_in_flight {
+            let frame = crate::spinners::spinner("face")
+                .compact(crate::spinners::SpinnerState::Loading, app.frame_idx);
+            right_spans.push(Span::styled(
+                frame.lines[0].clone(),
+                colors::frame_style(frame.colour),
+            ));
+            right_spans.push(Span::raw(" "));
+        } else if let Some(text) = unpushed_indicator_text(app.unpushed_count) {
+            right_spans.push(Span::styled(text, Style::default().fg(Color::Yellow)));
         }
     }
     right_spans.push(Span::styled(
@@ -704,7 +776,7 @@ The `draw` function calls `git_status_cache.refresh()` at the top of every rende
 
 ## Gutter Rendering -- Document Tree
 
-**src/tui/views/panels.rs** @ `2c56ed0` (doc_table_widths)
+**src/tui/views/panels.rs** @ `a3fd605` (doc_table_widths)
 ```rust
 fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
     let inner = area_width.saturating_sub(2);
@@ -739,7 +811,7 @@ fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
 
 The document table layout includes a 1-character gutter column as the first element (`Constraint::Length(1)`), followed by the tree-indent, ID, title, status, and tags columns.
 
-**src/tui/views/panels.rs** @ `2c56ed0` (doc_row_for_node)
+**src/tui/views/panels.rs** @ `a3fd605` (doc_row_for_node)
 ```rust
 fn doc_row_for_node(
     app: &App,
@@ -858,7 +930,7 @@ Each row looks up `node.path` in `git_status_cache.get()`. `GitFileStatus::New` 
 
 ## Gutter Rendering -- Search Overlay
 
-**src/tui/views/overlays.rs** @ `2c56ed0` (draw_search_overlay)
+**src/tui/views/overlays.rs** @ `a3fd605` (draw_search_overlay)
 ```rust
 pub fn draw_search_overlay(f: &mut Frame, app: &App, colors: &StatusPalette) {
     let area = f.area();
@@ -1007,4 +1079,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>

@@ -54,13 +54,13 @@ The function iterates every document in `store.all_docs()` and for each:
 
 1. **Related entries** -- read the file, parse frontmatter YAML as `serde_yaml::Value`, walk the `related` sequence. For each mapping value that contains `old_path` as a substring, record a `ReferenceUpdate { field: "related", .. }` and replace the substring with `new_path` in the YAML value. If any replacements occurred and `!dry_run`, rewrite the frontmatter using the pattern from `rewrite_frontmatter`.
 
-2. **Body **directives**** @ `2c56ed0`
+2. **Body **directives**** @ `a3fd605`
 ```
-commit 2c56ed0b69d66e46b6caa0309f9434b4294d8ad0
+commit a3fd60553ae44b2ee57387e0cb922c9a43246b86
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Sun Sep 20 17:55:46 2026 +1000
+Date:   Thu Sep 24 17:10:13 2026 +1000
 
-    chore!: delete web and app views
+    fix(git-store)!: share one clone per remote+branch and commit writes l… (#108)
 
 ``` -- use `regex::Regex` with `refs::REF_PATTERN` to find `@ref` matches in the body. For each match whose path component contains `old_path` as a substring, record a `ReferenceUpdate { field: "body", .. }` and replace the old path substring with `new_path` in the body text. If any replacements occurred and `!dry_run`, write the full file back (frontmatter + updated body).
 
@@ -132,4 +132,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>

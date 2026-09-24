@@ -17,7 +17,7 @@ The TUI content rendering pipeline transforms document bodies into styled termin
 
 Markdown bodies pass through `extract_gfm_segments` before rendering. This function uses `pulldown-cmark` with GFM options enabled (tables, footnotes, strikethrough, task lists) and dispatches events to a set of extractors that implement the `GfmExtractor` trait.
 
-**src/tui/content/gfm/parse.rs** @ `2c56ed0` (GfmExtractor)
+**src/tui/content/gfm/parse.rs** @ `a3fd605` (GfmExtractor)
 ```rust
 pub(super) trait GfmExtractor {
     fn try_start(&mut self, event: &Event, range: &std::ops::Range<usize>) -> bool;
@@ -28,7 +28,7 @@ pub(super) trait GfmExtractor {
 
 Three extractors run in priority order: `FootnoteExtractor`, `AdmonitionExtractor`, `TableExtractor`. Each watches the event stream for its start tag and accumulates content until the matching end tag. The `extract_gfm_segments` function iterates the `pulldown-cmark` offset iterator once, feeding each event to the first active extractor. When no extractor is active, it tries to start one. The result is a `Vec<GfmSegment>` where non-extracted byte ranges become `GfmSegment::Markdown` segments and extracted ranges become their respective typed variants.
 
-**src/tui/content/gfm.rs** @ `2c56ed0` (GfmSegment)
+**src/tui/content/gfm.rs** @ `a3fd605` (GfmSegment)
 ```rust
 pub enum GfmSegment {
     Markdown(String),
@@ -42,7 +42,7 @@ Footnotes receive special handling: they are collected separately via `Extractor
 
 Rendering converts each `GfmSegment` into `Vec<Line>` via `render_gfm_segments`. Plain markdown segments delegate to `tui_markdown::from_str`. Tables render with column alignment (left, center, right), bold headers, and box-drawing separators. Admonitions display an uppercase label colored by kind (Note=blue, Warning=yellow, Tip=green, Important=magenta, Caution=red) followed by body lines prefixed with a colored `▌` gutter. Footnotes are collected across all segments and rendered at the bottom behind a horizontal rule.
 
-**src/tui/content/gfm/render.rs** @ `2c56ed0` (render_gfm_segments)
+**src/tui/content/gfm/render.rs** @ `a3fd605` (render_gfm_segments)
 ```rust
 pub fn render_gfm_segments(segments: &[GfmSegment], max_width: u16) -> Vec<Line<'static>> {
     let mut lines: Vec<Line<'static>> = Vec::new();
@@ -90,7 +90,7 @@ pub fn render_gfm_segments(segments: &[GfmSegment], max_width: u16) -> Vec<Line<
 
 Fenced code blocks tagged `d2` or `mermaid` are identified by `extract_diagram_blocks`, which scans the body line-by-line. Blocks fenced with four or more backticks are skipped to avoid matching nested examples.
 
-**src/tui/content/diagram.rs** @ `2c56ed0` (DiagramBlock)
+**src/tui/content/diagram.rs** @ `a3fd605` (DiagramBlock)
 ```rust
 pub struct DiagramBlock {
     pub language: DiagramLanguage,
@@ -101,7 +101,7 @@ pub struct DiagramBlock {
 
 Each detected block carries its `DiagramLanguage`, source text, and byte range within the document body. The `build_preview_segments` function splits the body into `PreviewSegment` variants: `Markdown` for text between diagrams, and `DiagramImage`, `DiagramText`, `DiagramLoading`, or `DiagramError` for diagram blocks depending on cache state and tool availability.
 
-**src/tui/content/diagram.rs** @ `2c56ed0` (PreviewSegment)
+**src/tui/content/diagram.rs** @ `a3fd605` (PreviewSegment)
 ```rust
 pub enum PreviewSegment {
     Markdown(String),
@@ -114,7 +114,7 @@ pub enum PreviewSegment {
 
 Rendering is asynchronous. `request_diagram_render` checks `DiagramCache` first; if the source hash has no entry, it marks the hash as `Rendering` and spawns a background thread. That thread shells out to the `d2` CLI (at `--scale 2` for PNG mode) or produces ASCII text output when `ascii_diagrams` is true. Results arrive as `AppEvent::DiagramRendered` and are inserted into the in-memory cache.
 
-**src/tui/state/expansion.rs** @ `2c56ed0` (request_diagram_render)
+**src/tui/state/expansion.rs** @ `a3fd605` (request_diagram_render)
 ```rust
 pub fn request_diagram_render(
         &mut self,
@@ -173,7 +173,7 @@ pub fn request_diagram_render(
 
 `DiagramCache` is a `HashMap<u64, DiagramCacheEntry>` keyed by content hash (`DefaultHasher` over the source string). The cache directory lives at `$TMPDIR/lazyspec-diagrams`. Cache invalidation is implicit: changed source text produces a different hash, so the old entry is never looked up again.
 
-**src/tui/content/diagram.rs** @ `2c56ed0` (DiagramCache)
+**src/tui/content/diagram.rs** @ `a3fd605` (DiagramCache)
 ```rust
 pub struct DiagramCache {
     cache_dir: PathBuf,
@@ -187,7 +187,7 @@ When the CLI tool is missing or the terminal lacks image protocol support, `fall
 
 `request_expansion` runs `@ref` directive expansion on a background thread. It reads the document file, extracts the body, and checks whether the body contains any `> [unresolved: `] strings. If none exist, the raw body is sent back immediately with its hash.
 
-**src/tui/state/expansion.rs** @ `2c56ed0` (request_expansion)
+**src/tui/state/expansion.rs** @ `a3fd605` (request_expansion)
 ```rust
 pub fn request_expansion(&mut self, tx: &crossbeam_channel::Sender<AppEvent>) {
         let doc_path = match self.selected_doc_meta() {
@@ -279,7 +279,7 @@ Expanded bodies are stored in `app.expanded_body_cache` keyed by document path. 
 
 The preview panel (`render_document_preview`) and fullscreen reader (`render_fullscreen_document`) both use a two-pass approach. The first pass calls `render_markdown_segment`, which iterates `PreviewSegment` variants and builds a flat `Vec<Line>`. For `DiagramImage` segments, it inserts blank placeholder lines sized to the image dimensions. The function returns a `SegmentLines` struct containing the lines, image segment metadata (hash, path, height), and the total wrapped height.
 
-**src/tui/views/panels.rs** @ `2c56ed0` (render_markdown_segment)
+**src/tui/views/panels.rs** @ `a3fd605` (render_markdown_segment)
 ```rust
 fn render_markdown_segment(
     app: &mut App,
@@ -344,7 +344,7 @@ fn render_markdown_segment(
 
 The first pass output is rendered as a `Paragraph` widget with `Wrap { trim: false }`. The second pass, `render_diagram_overlays`, walks the segments again to compute y-offsets for each image and calls `render_image_overlay` to paint the actual image at the correct position. Images are decoded once via `image::open` and cached in `app.image_states` as `StatefulProtocol` instances for `ratatui-image`.
 
-**src/tui/views/panels.rs** @ `2c56ed0` (render_image_overlay)
+**src/tui/views/panels.rs** @ `a3fd605` (render_image_overlay)
 ```rust
 fn render_image_overlay(
     f: &mut Frame,
@@ -376,7 +376,7 @@ Pressing Enter on a selected document opens the fullscreen reader. It renders a 
 
 Navigation uses vim-style keys: `j`/`k` for single-line scroll, `Ctrl-D`/`Ctrl-U` for half-page jumps (computed as `fullscreen_height / 2`), `g` to jump to top, `G` to jump to bottom. A vertical scrollbar appears when content exceeds the viewport, rendered via `ScrollbarState` with cyan thumb and dark gray track.
 
-**src/tui/views/panels.rs** @ `2c56ed0` (render_fullscreen_document)
+**src/tui/views/panels.rs** @ `a3fd605` (render_fullscreen_document)
 ```rust
 pub fn render_fullscreen_document(f: &mut Frame, app: &mut App, colors: &StatusPalette) {
     let area = f.area();
@@ -512,4 +512,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-017-tui-content-rendering.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-017-tui-content-rendering.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-017-tui-content-rendering.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-017-tui-content-rendering.md) · mirror, do not edit here</sub>

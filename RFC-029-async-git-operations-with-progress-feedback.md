@@ -33,7 +33,7 @@ The reservation functions currently return `Result<T>` with no intermediate feed
 
 A callback is simpler than a channel here -- the caller passes a closure, the reservation function calls it at each stage:
 
-**src/engine/reservation.rs** @ `2c56ed0` (reserve_next)
+**src/engine/reservation.rs** @ `a3fd605` (reserve_next)
 ```rust
 pub fn reserve_next(
     repo_root: &Path,
@@ -232,4 +232,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-029-async-git-operations-with-progress-feedback.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-029-async-git-operations-with-progress-feedback.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-029-async-git-operations-with-progress-feedback.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-029-async-git-operations-with-progress-feedback.md) · mirror, do not edit here</sub>

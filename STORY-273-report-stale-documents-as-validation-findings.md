@@ -54,4 +54,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-273-report-stale-documents-as-validation-findings.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-273-report-stale-documents-as-validation-findings.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-273-report-stale-documents-as-validation-findings.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/stories/STORY-273-report-stale-documents-as-validation-findings.md) · mirror, do not edit here</sub>

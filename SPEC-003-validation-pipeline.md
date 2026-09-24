@@ -5,7 +5,7 @@
 
 ## Overview
 
-The validation pipeline is a read-only pass over the document store that produces a categorized list of diagnostics. **src/engine/validation.rs** @ `2c56ed0` (validate_full)
+The validation pipeline is a read-only pass over the document store that produces a categorized list of diagnostics. **src/engine/validation.rs** @ `a3fd605` (validate_full)
 ```rust
 pub fn validate_full(store: &super::store::Store, config: &Config) -> ValidationResult {
     run_checkers(default_checkers(store.root()), store, config)
@@ -24,7 +24,7 @@ Documents with `validate_ignore: true` in their frontmatter are skipped by every
 
 ### BrokenLinkRule
 
-**src/engine/validation.rs** @ `2c56ed0` (BrokenLinkRule)
+**src/engine/validation.rs** @ `a3fd605` (BrokenLinkRule)
 ```rust
 pub struct BrokenLinkRule;
 ``` iterates every document's `related` entries and checks whether the target path exists in the store. A missing target produces a `BrokenLink` error.
@@ -41,32 +41,32 @@ For targets that do exist and are connected via a hierarchy link (derived from c
 
 ### DuplicateIdRule
 
-**src/engine/validation.rs** @ `2c56ed0` (DuplicateIdRule)
+**src/engine/validation.rs** @ `a3fd605` (DuplicateIdRule)
 ```rust
 pub struct DuplicateIdRule;
 ``` builds a map from extracted document IDs to paths. Any ID shared by two or more documents (excluding those with empty IDs or `validate_ignore`) produces a `DuplicateId` error. The paths in the diagnostic are sorted for deterministic output.
 
 ### AcSlugFormatRule
 
-**src/engine/validation.rs** @ `2c56ed0` (AcSlugFormatRule)
+**src/engine/validation.rs** @ `a3fd605` (AcSlugFormatRule)
 ```rust
 pub struct AcSlugFormatRule;
 ``` applies only to `story.md` files that are children of a spec document. It reads the file body and scans for lines starting with `### AC:`. Each slug after the prefix is validated against a kebab-case regex (`^[a-z0-9]+(-[a-z0-9]+)*$`). Empty slugs, duplicate slugs within the same file, and non-matching slugs each produce an `InvalidAcSlug` warning.
 
 ### RefScopeRule
 
-**src/engine/validation.rs** @ `2c56ed0` (RefScopeRule)
+**src/engine/validation.rs** @ `a3fd605` (RefScopeRule)
 ```rust
 pub struct RefScopeRule;
 ``` applies only to spec index documents (files named `index.md` with doc type `spec`, or spec documents with no parent). It parses `@ref` directives from the body and counts distinct ref paths. If the count exceeds `config.ref_count_ceiling` (default 15), it emits a `RefCountExceeded` warning. If the refs span more than 3 distinct module prefixes (the first two path segments), it emits a `CrossModuleRefs` warning.
 
 ### OrphanRefRule
 
-**src/engine/validation.rs** @ `2c56ed0` (OrphanRefRule)
+**src/engine/validation.rs** @ `a3fd605` (OrphanRefRule)
 ```rust
 pub struct OrphanRefRule;
 ``` also targets spec index documents. For each `@ref` directive in the body, it checks whether the referenced file path exists on disk relative to the project root. A missing target produces an `OrphanRef` warning.
 
 ---
 
-<sub>Source: [docs/specs/SPEC-003-validation-pipeline.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-003-validation-pipeline.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-003-validation-pipeline.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-003-validation-pipeline.md) · mirror, do not edit here</sub>

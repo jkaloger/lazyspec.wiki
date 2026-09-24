@@ -1,6 +1,6 @@
 # Specs
 
-Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [a3fd605](https://github.com/jkaloger/lazyspec/commit/a3fd60553ae44b2ee57387e0cb922c9a43246b86). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 

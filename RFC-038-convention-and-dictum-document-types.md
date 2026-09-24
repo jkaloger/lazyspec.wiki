@@ -65,7 +65,7 @@ A new optional field on `TypeDef`:
 singleton = true   # default: false
 ```
 
-**src/engine/config.rs** @ `2c56ed0` (TypeDef)
+**src/engine/config.rs** @ `a3fd605` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -322,7 +322,7 @@ Two new validation concerns, handled within the existing validation pipeline:
 
 These map naturally to new validation error variants, not new rule shapes. They're structural constraints on the type system, not relationship rules.
 
-**src/engine/validation.rs** @ `2c56ed0`
+**src/engine/validation.rs** @ `a3fd605`
 ```rust
 use crate::engine::config::{
     AttrKind, Config, EdgeDef, RelSelector, Severity, StoreBackend, TypeDef, TypeSelector,
@@ -4412,4 +4412,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-038-convention-and-dictum-document-types.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-038-convention-and-dictum-document-types.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-038-convention-and-dictum-document-types.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-038-convention-and-dictum-document-types.md) · mirror, do not edit here</sub>

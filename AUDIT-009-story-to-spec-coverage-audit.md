@@ -200,4 +200,4 @@ The highest-priority gaps are Finding 11 (story/spec conflict) and Finding 22 (u
 
 ---
 
-<sub>Source: [docs/audits/AUDIT-009-story-to-spec-coverage-audit.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/audits/AUDIT-009-story-to-spec-coverage-audit.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/audits/AUDIT-009-story-to-spec-coverage-audit.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/audits/AUDIT-009-story-to-spec-coverage-audit.md) · mirror, do not edit here</sub>

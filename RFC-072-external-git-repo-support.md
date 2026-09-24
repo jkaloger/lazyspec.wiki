@@ -1,8 +1,10 @@
 # RFC-072 — External git repo support
 
-🟢 `complete` · [[rfc|RFCs]] · 2026-09-08 · Jack Kaloger · edited 2026-09-10
+🟢 `complete` · [[rfc|RFCs]] · 2026-09-08 · Jack Kaloger · edited 2026-09-24
 
 > **Related to** [[RFC-071|RFC-071-mechanical-agent-conformance]] Mechanical agent conformance 🟣
+>
+> **Related to** [[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]] git store: per-type clones and push-on-write reject a second create ⚪
 
 ## Summary
 
@@ -132,6 +134,12 @@ The earlier two-story split folded story 1 into story 2. That was wrong: the res
 - **Two git backends will be confused.** `git` and `git-ref` differ in a way the names only hint at. Mitigated by documenting the split in `--help` and the README rather than by a longer name.
 - **`extends` makes a repo's docs invisible in the repo.** Someone reading the code sees a one-line config and no `docs/`. That is the point, and it is still a surprise; the one-liner is self-describing enough to follow.
 
+## Amendment ([[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]])
+
+Decision 5 and the "push on every write is slow" risk: superseded.
+
+Git-store types sharing one remote + branch now share one clone at `.lazyspec/git/<slug>`, not one clone per type. Writes commit locally; nothing pushes on write. `lazyspec push` fetches, rebases onto the remote, then pushes. A rebase conflict or a duplicate ID (two clones independently numbering the same `incremental` id) blocks that clone's push and leaves it to the human, named by clone path. `fetch` rebases a clone onto the fetched head instead of resetting it, so unpushed local commits survive. The URL-`extends` clone follows the same model: a `filesystem` write there commits locally, `fetch` rebases it, and `push` covers it alongside every `git` type's clone.
+
 ---
 
 ## Relations
@@ -145,12 +153,14 @@ The earlier two-story split folded story 1 into story 2. That was wrong: the res
 
 **Related to**
 
+- ⚪ [[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]] git store: per-type clones and push-on-write reject a second create
 - 🟣 [[RFC-071|RFC-071-mechanical-agent-conformance]] Mechanical agent conformance
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  BUG_032["BUG-032 git store: per-type clones and push-on-write reject a second create"]
   RFC_071["RFC-071 Mechanical agent conformance"]
   RFC_072["RFC-072 External git repo support"]
   STORY_281["STORY-281 Read a type's documents from a shared git repo"]
@@ -158,6 +168,8 @@ graph LR
   STORY_283["STORY-283 Resolve every type's doc root to one path shape"]
   STORY_284["STORY-284 Adopt a shared doc set with a one-line config"]
   RFC_072 -->|related-to| RFC_071
+  RFC_072 -->|related-to| BUG_032
+  BUG_032 -->|related-to| RFC_072
   STORY_281 -->|implements| RFC_072
   STORY_282 -->|implements| RFC_072
   STORY_283 -->|implements| RFC_072
@@ -167,4 +179,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-072-external-git-repo-support.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-072-external-git-repo-support.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-072-external-git-repo-support.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-072-external-git-repo-support.md) · mirror, do not edit here</sub>

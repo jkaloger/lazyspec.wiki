@@ -1,6 +1,6 @@
 # BUGs
 
-Generated mirror of the documents in this repository at [2c56ed0](https://github.com/jkaloger/lazyspec/commit/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [a3fd605](https://github.com/jkaloger/lazyspec/commit/a3fd60553ae44b2ee57387e0cb922c9a43246b86). Manual edits are overwritten on the next sync.
 
 **⚪ reported**
 
@@ -43,6 +43,7 @@ Generated mirror of the documents in this repository at [2c56ed0](https://github
 - ⚪ [[BUG-029|BUG-029-no-cli-subcommand-writes-governs-update-attr-governs-rejects-it-as-unknown]] No CLI subcommand writes governs; update --attr governs rejects it as unknown
 - ⚪ [[BUG-030|BUG-030-tui-freezes-after-startup-poll-cache-rewrite-storm-runs-full-validation-per-watcher-event]] TUI freezes after startup poll: cache rewrite storm runs full validation per watcher event
 - ⚪ [[BUG-031|BUG-031-tui-preview-blanks-mid-view-watcher-evictions-delete-the-body-cache-instead-of-marking-it-stale]] TUI preview blanks mid-view: watcher evictions delete the body cache instead of marking it stale
+- ⚪ [[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]] git store: per-type clones and push-on-write reject a second create
 
 **🟡 draft**
 

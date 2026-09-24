@@ -235,4 +235,4 @@ Proposed: `Authorship`, `Lifecycle` (`@draft` above); `config`/`skills install` 
 - 🟢 [[RFC-042|RFC-042-unopinionated-document-types-and-relationships]] Unopinionated document types and relationships
 - 🟢 [[RFC-046|RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates]] Pluggable agent runtime and user-authored prompt templates
 
-<sub>Source: [docs/rfcs/RFC-048-config-driven-agent-skills-and-workflow.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-048-config-driven-agent-skills-and-workflow.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-048-config-driven-agent-skills-and-workflow.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-048-config-driven-agent-skills-and-workflow.md) · mirror, do not edit here</sub>

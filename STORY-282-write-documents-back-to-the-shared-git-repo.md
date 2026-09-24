@@ -92,10 +92,15 @@ Inherited bug this slice will hit first: `src/engine/ops/create.rs:293` is `let 
 
 - 🟢 [[RFC-072|RFC-072-external-git-repo-support]] External git repo support
 
+**Related to**
+
+- ⚪ [[BUG-032|BUG-032-git-store-per-type-clones-and-push-on-write-reject-a-second-create]] git store: per-type clones and push-on-write reject a second create
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  BUG_032["BUG-032 git store: per-type clones and push-on-write reject a second create"]
   ITERATION_437["ITERATION-437 Commit and push every registry write on a git type"]
   ITERATION_438["ITERATION-438 Route the direct document writers through the git commit"]
   ITERATION_439["ITERATION-439 Reserve a git type's number against its own remote"]
@@ -104,6 +109,7 @@ graph LR
   STORY_281["STORY-281 Read a type's documents from a shared git repo"]
   STORY_282["STORY-282 Write documents back to the shared git repo"]
   STORY_282 -->|implements| RFC_072
+  BUG_032 -->|related-to| STORY_282
   ITERATION_437 -->|implements| STORY_282
   ITERATION_438 -->|implements| STORY_282
   ITERATION_439 -->|implements| STORY_282
@@ -114,4 +120,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-282-write-documents-back-to-the-shared-git-repo.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/stories/STORY-282-write-documents-back-to-the-shared-git-repo.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-282-write-documents-back-to-the-shared-git-repo.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/stories/STORY-282-write-documents-back-to-the-shared-git-repo.md) · mirror, do not edit here</sub>

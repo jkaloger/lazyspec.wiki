@@ -27,7 +27,7 @@ The primitive is deliberately larger than its consumer. Marking documents is use
 
 ### Selection primitive
 
-**src/tui/state/app.rs** @ `2c56ed0` (App)
+**src/tui/state/app.rs** @ `a3fd605` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -176,6 +176,20 @@ pub struct App {
     /// Mirror of the event loop's local `refresh_in_flight` atomic, refreshed
     /// each frame so the header sync face can reflect an in-flight poll.
     pub refresh_in_flight: bool,
+    /// Every existing shared git clone's `unpushed` commit count, summed
+    /// (BUG-032 AC7). Read-only from the render path -- `recompute_unpushed_count`
+    /// is the only writer, called after a local git write, a `push`, or a poll
+    /// that rebased a clone, never from `draw`.
+    pub unpushed_count: usize,
+    /// True while the manual `push` keybind's background push is running
+    /// (BUG-032 AC7), so the header can show a loading spinner in its place.
+    /// Distinct from `gh_push_in_flight`, which tracks the editor's
+    /// push-on-save for `github-issues`.
+    pub push_in_flight: Arc<AtomicBool>,
+    /// Set by the `push` keybind; the run loop drains it and spawns the
+    /// background push (BUG-032 AC7), mirroring `fix_request`/
+    /// `config_reload_request`.
+    pub push_request: bool,
     pub last_sync: Option<Instant>,
     pub gh_issue_map_stale: bool,
     pub status_bar_enabled: bool,
@@ -298,7 +312,7 @@ The interactive multi run is one terminal handover -- a single handover cannot f
 ## Interfaces
 
 - @draft MarkedSet -- the TUI marked set, keyed by document id; toggled by `space`, cleared on dispatch/`Esc`.
-- **src/tui/state/app.rs** @ `2c56ed0` (App)
+- **src/tui/state/app.rs** @ `a3fd605` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -447,6 +461,20 @@ pub struct App {
     /// Mirror of the event loop's local `refresh_in_flight` atomic, refreshed
     /// each frame so the header sync face can reflect an in-flight poll.
     pub refresh_in_flight: bool,
+    /// Every existing shared git clone's `unpushed` commit count, summed
+    /// (BUG-032 AC7). Read-only from the render path -- `recompute_unpushed_count`
+    /// is the only writer, called after a local git write, a `push`, or a poll
+    /// that rebased a clone, never from `draw`.
+    pub unpushed_count: usize,
+    /// True while the manual `push` keybind's background push is running
+    /// (BUG-032 AC7), so the header can show a loading spinner in its place.
+    /// Distinct from `gh_push_in_flight`, which tracks the editor's
+    /// push-on-save for `github-issues`.
+    pub push_in_flight: Arc<AtomicBool>,
+    /// Set by the `push` keybind; the run loop drains it and spawns the
+    /// background push (BUG-032 AC7), mirroring `fix_request`/
+    /// `config_reload_request`.
+    pub push_request: bool,
     pub last_sync: Option<Instant>,
     pub gh_issue_map_stale: bool,
     pub status_bar_enabled: bool,
@@ -554,4 +582,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>

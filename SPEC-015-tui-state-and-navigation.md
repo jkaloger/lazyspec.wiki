@@ -19,7 +19,7 @@ The TUI holds all runtime state in a single `App` struct. Navigation flows throu
 
 ## App: The God-Struct
 
-**src/tui/state/app.rs** @ `2c56ed0` (App)
+**src/tui/state/app.rs** @ `a3fd605` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -168,6 +168,20 @@ pub struct App {
     /// Mirror of the event loop's local `refresh_in_flight` atomic, refreshed
     /// each frame so the header sync face can reflect an in-flight poll.
     pub refresh_in_flight: bool,
+    /// Every existing shared git clone's `unpushed` commit count, summed
+    /// (BUG-032 AC7). Read-only from the render path -- `recompute_unpushed_count`
+    /// is the only writer, called after a local git write, a `push`, or a poll
+    /// that rebased a clone, never from `draw`.
+    pub unpushed_count: usize,
+    /// True while the manual `push` keybind's background push is running
+    /// (BUG-032 AC7), so the header can show a loading spinner in its place.
+    /// Distinct from `gh_push_in_flight`, which tracks the editor's
+    /// push-on-save for `github-issues`.
+    pub push_in_flight: Arc<AtomicBool>,
+    /// Set by the `push` keybind; the run loop drains it and spawns the
+    /// background push (BUG-032 AC7), mirroring `fix_request`/
+    /// `config_reload_request`.
+    pub push_request: bool,
     pub last_sync: Option<Instant>,
     pub gh_issue_map_stale: bool,
     pub status_bar_enabled: bool,
@@ -237,7 +251,7 @@ Key navigation fields:
 - `scroll_offset` controls the vertical scroll position in both the preview pane and fullscreen view.
 - `expanded_parents: HashSet<PathBuf>` tracks which parent documents have been expanded in the tree.
 
-**src/tui/state/app.rs** @ `2c56ed0` (SCROLL_PADDING)
+**src/tui/state/app.rs** @ `a3fd605` (SCROLL_PADDING)
 ```rust
 pub const SCROLL_PADDING: usize = 2;
 ```
@@ -246,7 +260,7 @@ Viewport adjustment uses a constant `SCROLL_PADDING` of 2 lines. When the select
 
 ## ViewMode and Mode Cycling
 
-**src/tui/state/app.rs** @ `2c56ed0` (ViewMode)
+**src/tui/state/app.rs** @ `a3fd605` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -264,7 +278,7 @@ Mode transitions carry side effects. When entering `Graph` mode, `rebuild_graph`
 
 ## Key Dispatch Priority Chain
 
-**src/tui/views/keys.rs** @ `2c56ed0` (handle_key)
+**src/tui/views/keys.rs** @ `a3fd605` (handle_key)
 ```rust
 pub fn handle_key(
         &mut self,
@@ -353,7 +367,7 @@ Within normal mode, `handle_normal_key` dispatches to mode-specific handlers for
 
 ## Document Tree Construction
 
-**src/tui/state/app.rs** @ `2c56ed0` (DocListNode)
+**src/tui/state/app.rs** @ `a3fd605` (DocListNode)
 ```rust
 pub struct DocListNode {
     pub path: PathBuf,
@@ -368,7 +382,7 @@ pub struct DocListNode {
 }
 ```
 
-**src/tui/state/app.rs** @ `2c56ed0` (build_doc_tree)
+**src/tui/state/app.rs** @ `a3fd605` (build_doc_tree)
 ```rust
 pub fn build_doc_tree(&mut self) {
         let docs = self.store.list(&Filter {
@@ -449,7 +463,7 @@ In Types mode, navigation follows a flat two-axis model. `h`/`l` (or arrow keys)
 
 ## Scroll Management
 
-**src/tui/state/app.rs** @ `2c56ed0` (adjust_viewport)
+**src/tui/state/app.rs** @ `a3fd605` (adjust_viewport)
 ```rust
 pub fn adjust_viewport(&mut self, doc_count: usize) {
         self.doc_list_offset = clamp_viewport_offset(
@@ -497,4 +511,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>

@@ -13,7 +13,7 @@ The TUI application follows a multi-threaded architecture where a single main th
 
 ## Initialization
 
-**src/tui/infra/event_loop.rs** @ `2c56ed0` (run)
+**src/tui/infra/event_loop.rs** @ `a3fd605` (run)
 ```rust
 pub fn run(store: Store, config: &Config) -> Result<()> {
     // Owned, reassignable session config: `reload_session` re-parses
@@ -54,6 +54,13 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
     app.terminal_image_protocol = protocol;
     app.tool_availability = tool_availability;
     app.refresh_validation(&config);
+    // Seeds the header's unpushed count from whatever shared clones already
+    // exist on disk (BUG-032 AC7), without a poll: `unpushed` never fetches,
+    // so this is safe before the watcher/poll thread below is even spawned --
+    // and it is the only way a `git`-only project (which `has_pollable_types`
+    // excludes from the header's poll countdown) gets a correct count without
+    // polling.
+    app.recompute_unpushed_count(&config);
 
     let (tx, rx) = crossbeam_channel::unbounded();
     app.event_tx = tx.clone();
@@ -320,7 +327,12 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
         }
 
         if let Some(deadline) = next_poll {
-            if Instant::now() >= deadline && !refresh_in_flight.load(Ordering::Relaxed) {
+            if Instant::now() >= deadline
+                && poll_spawn_ready(
+                    refresh_in_flight.load(Ordering::Relaxed),
+                    app.push_in_flight.load(Ordering::Relaxed),
+                )
+            {
                 // Always advance the deadline, even when there is no work this
                 // poll, so the trigger keeps firing for later refreshes.
                 next_poll = Some(Instant::now() + Duration::from_secs(cache_ttl));
@@ -432,8 +444,8 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
                     let push_tx = tx.clone();
                     std::thread::spawn(move || {
                         let result = try_push_git_edit(&push_root, &push_relative, &push_config);
-                        if let Err(msg) = result {
-                            let _ = push_tx.send(AppEvent::GhPushResult(Err(msg)));
+                        if let Some(event) = git_edit_event(result) {
+                            let _ = push_tx.send(event);
                         }
                     });
                 }
@@ -495,13 +507,14 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
             // A rejected push rolled the clone back, so the plan's `written`
             // entries are no longer true; the error replaces them (DICTUM-006).
             let commit = fixes.written_paths().try_for_each(|path| {
-                crate::engine::git_store::commit_if_git_backed(
+                crate::engine::git_store::commit_if_git_backed_outcome(
                     &root,
                     &config,
                     Path::new(path),
                     &GitCli,
                     "fix",
                 )
+                .map(|_| ())
             });
             let output = match commit {
                 Ok(()) => format_fix_output(&fixes),
@@ -509,12 +522,49 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
             };
             app.store = Store::load(&root, &config)?;
             app.refresh_validation(&config);
+            app.recompute_unpushed_count(&config);
             app.fix_result = if output.is_empty() {
                 None
             } else {
                 Some(output)
             };
             app.warnings_selected = 0;
+        }
+
+        if app.push_request {
+            match push_spawn_decision(
+                refresh_in_flight.load(Ordering::Relaxed),
+                app.push_in_flight.load(Ordering::Relaxed),
+            ) {
+                // A poll's `rebase_onto_remote` (BUG-032) touches the same
+                // clone a push commits/pushes to; leave `push_request` set
+                // rather than racing it -- this same check runs again next
+                // iteration, and fires once the poll clears.
+                PushSpawnDecision::DeferToRefresh => {}
+                // Already running (double-press): the in-flight push will
+                // refresh the count when it lands, so a second run is
+                // redundant, not just wasted work -- two concurrent rebases
+                // in the same clone race.
+                PushSpawnDecision::AlreadyRunning => {
+                    app.push_request = false;
+                }
+                PushSpawnDecision::Spawn => {
+                    app.push_request = false;
+                    app.push_in_flight.store(true, Ordering::Relaxed);
+                    let push_root = root.clone();
+                    let push_config = config.clone();
+                    let push_tx = tx.clone();
+                    let push_flag = app.push_in_flight.clone();
+                    std::thread::spawn(move || {
+                        // Cleared here even on an unwind out of `push::run`,
+                        // so a panicked push cannot wedge `P` forever.
+                        let _clear = ClearOnDrop(push_flag);
+                        let ops = GitCli;
+                        let results = crate::engine::ops::push::run(&push_root, &push_config, &ops);
+                        let _ = push_tx.send(AppEvent::PushResult(results));
+                    });
+                }
+            }
         }
 
         if app.config_reload_request {
@@ -546,7 +596,7 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
 
 The `run` function is the TUI entrypoint. It enables raw mode, enters the alternate screen, and constructs a ratatui `Terminal` backed by crossterm. An `App` is created with an initial halfblocks `Picker` (a cheap fallback that does not require terminal queries), then validation is run against the loaded store.
 
-**src/tui/state/app.rs** @ `2c56ed0` (App)
+**src/tui/state/app.rs** @ `a3fd605` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -695,6 +745,20 @@ pub struct App {
     /// Mirror of the event loop's local `refresh_in_flight` atomic, refreshed
     /// each frame so the header sync face can reflect an in-flight poll.
     pub refresh_in_flight: bool,
+    /// Every existing shared git clone's `unpushed` commit count, summed
+    /// (BUG-032 AC7). Read-only from the render path -- `recompute_unpushed_count`
+    /// is the only writer, called after a local git write, a `push`, or a poll
+    /// that rebased a clone, never from `draw`.
+    pub unpushed_count: usize,
+    /// True while the manual `push` keybind's background push is running
+    /// (BUG-032 AC7), so the header can show a loading spinner in its place.
+    /// Distinct from `gh_push_in_flight`, which tracks the editor's
+    /// push-on-save for `github-issues`.
+    pub push_in_flight: Arc<AtomicBool>,
+    /// Set by the `push` keybind; the run loop drains it and spawns the
+    /// background push (BUG-032 AC7), mirroring `fix_request`/
+    /// `config_reload_request`.
+    pub push_request: bool,
     pub last_sync: Option<Instant>,
     pub gh_issue_map_stale: bool,
     pub status_bar_enabled: bool,
@@ -765,7 +829,7 @@ Three persistent threads exist for the lifetime of the application, plus a one-s
 
 The main thread owns the `App` struct, the ratatui `Terminal`, and the crossbeam receiver. Each iteration of the main loop performs: draw, request background expansion and diagram renders, then `recv_timeout` on the channel for 16ms. When events arrive, it drains them all via `try_recv` before proceeding to post-loop checks (editor launch, fix request, quit).
 
-**src/tui/infra/event_loop.rs** @ `2c56ed0` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `a3fd605` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -846,9 +910,16 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
             app.gh_fetch_warnings = warnings;
             app.filtered_docs_cache = None;
             app.refresh_validation(config);
+            // The poll rebases every `git`/`git-ref` clone it fetches (BUG-032
+            // AC5), which changes how far ahead of the remote each is.
+            app.recompute_unpushed_count(config);
         }
         AppEvent::GhPushResult(result) => {
-            app.gh_push_in_flight.store(false, Ordering::Relaxed);
+            // Owned and cleared by the `github-issues` spawn itself before it
+            // sends this event -- never cleared here, so a `git`/`git-ref`/
+            // `clickup` thread's error (the other three senders) cannot flip
+            // a still-running `github-issues` push's flag false out from
+            // under it.
             match result {
                 Ok(()) => {
                     let root = app.store.root().to_path_buf();
@@ -862,6 +933,28 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                 Err(msg) => {
                     app.gh_conflict_message = Some(msg);
                 }
+            }
+        }
+        AppEvent::GitCommitted => {
+            // A `git`-store external-edit commit landed (BUG-032 AC2): only
+            // the clone's unpushed count changed.
+            app.recompute_unpushed_count(config);
+        }
+        AppEvent::PushResult(results) => {
+            app.push_in_flight.store(false, Ordering::Relaxed);
+            let root = app.store.root().to_path_buf();
+            if let Ok(refreshed) = Store::load(&root, config) {
+                app.store = refreshed;
+            }
+            app.filtered_docs_cache = None;
+            app.refresh_validation(config);
+            app.recompute_unpushed_count(config);
+            let errors: Vec<String> = results
+                .iter()
+                .filter_map(crate::engine::ops::push::describe_error)
+                .collect();
+            if !errors.is_empty() {
+                app.gh_conflict_message = Some(errors.join("\n\n"));
             }
         }
         AppEvent::SearchResults {
@@ -912,6 +1005,9 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                     app.refresh_validation(config);
                     app.git_status_cache.invalidate();
                     app.gh_issue_map_stale = true;
+                    // The reserved-numbering create path commits into a shared
+                    // git clone in the background thread above (BUG-032 AC2).
+                    app.recompute_unpushed_count(config);
                     // Hold the success face over the updated list for a beat so a
                     // create that finishes instantly still renders it before the
                     // overlay is torn down; the run loop dismisses on this deadline.
@@ -945,7 +1041,7 @@ The `notify` crate spawns its own OS thread internally. `run` creates a `recomme
 
 A one-shot thread launched at startup that detects terminal image protocol support and diagram tool availability. It calls `create_picker`, which queries the terminal via `Picker::from_query_stdio` and falls back to halfblocks on failure. The result arrives as `AppEvent::ProbeResult`, which replaces the initial halfblocks picker and populates `terminal_image_protocol` and `tool_availability` on the app.
 
-**src/tui/infra/terminal_caps.rs** @ `2c56ed0` (create_picker)
+**src/tui/infra/terminal_caps.rs** @ `a3fd605` (create_picker)
 ```rust
 pub fn create_picker() -> Picker {
     Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks())
@@ -954,7 +1050,7 @@ pub fn create_picker() -> Picker {
 
 ## Channel Architecture
 
-**src/tui/state/app.rs** @ `2c56ed0` (AppEvent)
+**src/tui/state/app.rs** @ `a3fd605` (AppEvent)
 ```rust
 pub enum AppEvent {
     Terminal(crossterm::event::KeyEvent),
@@ -992,6 +1088,13 @@ pub enum AppEvent {
         warnings: Vec<String>,
     },
     GhPushResult(Result<(), String>),
+    /// A `git`-store external-edit save committed to its clone (BUG-032 AC2):
+    /// lighter than `GhPushResult(Ok(()))` since only the header's unpushed
+    /// count needs a refresh, not a full store reload.
+    GitCommitted,
+    /// The manual `push` keybind's background push finished (BUG-032 AC7):
+    /// one entry per shared git clone `engine::ops::push::run` visited.
+    PushResult(Vec<crate::engine::ops::push::CloneResult>),
 }
 ```
 
@@ -1011,7 +1114,7 @@ The main loop calls `recv_timeout(Duration::from_millis(16))` to wait for the fi
 
 When the main thread needs to hand terminal control to an external process (editor or Claude agent), it follows a specific pause protocol:
 
-**src/tui/infra/event_loop.rs** @ `2c56ed0` (run_editor)
+**src/tui/infra/event_loop.rs** @ `a3fd605` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -1054,7 +1157,7 @@ Watch registration is non-recursive: only the top-level directory for each docum
 
 ## Terminal Capability Detection
 
-**src/tui/infra/terminal_caps.rs** @ `2c56ed0` (TerminalImageProtocol)
+**src/tui/infra/terminal_caps.rs** @ `a3fd605` (TerminalImageProtocol)
 ```rust
 pub enum TerminalImageProtocol {
     Sixel,
@@ -1096,4 +1199,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>

@@ -21,7 +21,7 @@ The CLI is a Clap-derived command router that dispatches to per-command modules 
 
 The top-level `Cli` struct contains an optional `Commands` enum. When no subcommand is provided, the TUI launches. When a subcommand is present, `main()` dispatches to the corresponding module.
 
-**src/cli.rs** @ `2c56ed0` (Cli)
+**src/cli.rs** @ `a3fd605` (Cli)
 ```rust
 pub struct Cli {
     #[command(subcommand)]
@@ -29,7 +29,7 @@ pub struct Cli {
 }
 ```
 
-**src/cli.rs** @ `2c56ed0` (Commands)
+**src/cli.rs** @ `a3fd605` (Commands)
 ```rust
 pub enum Commands {
     /// Initialize lazyspec in the current project. On a TTY with neither flag,
@@ -308,6 +308,13 @@ pub enum Commands {
         #[arg(long = "type")]
         doc_type: Option<String>,
     },
+    /// Publish locally committed `git`-store writes: rebase each shared clone
+    /// onto its remote, then push
+    Push {
+        /// Output as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Set up a store backend. Bare `setup` runs github-issues auth + fetch;
     /// `setup clickup` captures and stores a ClickUp personal API token.
     Setup {
@@ -365,7 +372,7 @@ Two commands skip `Store::load` entirely: `init` (no project exists yet) and `cr
 
 Commands that accept `--json` serialize documents through `doc_to_json`, which produces a consistent schema: path, title, type, status, author, date, tags, related, and validate_ignore. The `doc_to_json_with_family` variant adds parent/children fields by querying the store's hierarchical relationships, and includes a `virtual_doc` flag when applicable.
 
-**src/cli/json.rs** @ `2c56ed0` (doc_to_json)
+**src/cli/json.rs** @ `a3fd605` (doc_to_json)
 ```rust
 pub fn doc_to_json(doc: &DocMeta) -> Value {
     let mut value = serde_json::json!({
@@ -399,7 +406,7 @@ pub fn doc_to_json(doc: &DocMeta) -> Value {
 }
 ```
 
-**src/cli/json.rs** @ `2c56ed0` (doc_to_json_with_family)
+**src/cli/json.rs** @ `a3fd605` (doc_to_json_with_family)
 ```rust
 pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
     let mut json = doc_to_json(doc);
@@ -445,7 +452,7 @@ pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
 
 The `style` module provides primitives used across all human-mode output. The `console` crate handles ANSI detection -- when colors are disabled (piped output, dumb terminal), all styling functions fall back to plain text.
 
-**src/cli/style.rs** @ `2c56ed0` (doc_card)
+**src/cli/style.rs** @ `a3fd605` (doc_card)
 ```rust
 pub fn doc_card(
     colors: &StatusColors,
@@ -471,7 +478,7 @@ pub fn doc_card(
 }
 ```
 
-**src/cli/style.rs** @ `2c56ed0` (styled_status)
+**src/cli/style.rs** @ `a3fd605` (styled_status)
 ```rust
 pub fn styled_status(colors: &StatusColors, type_name: &str, status: &Status) -> String {
     status_style(colors, type_name, status)
@@ -496,7 +503,7 @@ The resolve module also exposes `resolve_to_path`, a convenience wrapper that re
 
 The `completions` subcommand generates shell-specific completion scripts. For shells that support dynamic completions, `CompleteEnv` hooks into clap's runtime completion protocol. For other shells, static scripts are generated via `clap_complete::generate`.
 
-**src/cli/completions.rs** @ `2c56ed0` (complete_doc_id)
+**src/cli/completions.rs** @ `a3fd605` (complete_doc_id)
 ```rust
 pub fn complete_doc_id(current: &OsStr) -> Vec<CompletionCandidate> {
     let cwd = match std::env::current_dir() {
@@ -515,7 +522,7 @@ Dynamic document ID completion loads `Config` and `Store` from the current direc
 
 Creates `.lazyspec.toml` with default configuration, all document-type directories, and the template directory. Fails immediately if `.lazyspec.toml` already exists.
 
-**src/cli/init.rs** @ `2c56ed0` (run)
+**src/cli/init.rs** @ `a3fd605` (run)
 ```rust
 pub fn run(root: &Path) -> Result<()> {
     ensure_no_config(root)?;
@@ -575,4 +582,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/2c56ed0b69d66e46b6caa0309f9434b4294d8ad0/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/a3fd60553ae44b2ee57387e0cb922c9a43246b86/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>
