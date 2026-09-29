@@ -13,9 +13,9 @@ The TUI application follows a multi-threaded architecture where a single main th
 
 ## Initialization
 
-**src/tui/infra/event_loop.rs** @ `a6983d9` (run)
+**src/tui/infra/event_loop.rs** @ `ad44f28` (run)
 ```rust
-pub fn run(store: Store, config: &Config) -> Result<()> {
+pub fn run(store: Store, config: &Config, no_hooks: bool) -> Result<()> {
     // Owned, reassignable session config: `reload_session` re-parses
     // `.lazyspec.toml` and rebinds this so subsequent reads see it.
     let mut config: Config = config.clone();
@@ -53,6 +53,7 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
     );
     app.terminal_image_protocol = protocol;
     app.tool_availability = tool_availability;
+    app.hook_env.disabled = no_hooks;
     app.refresh_validation(&config);
     // Seeds the header's unpushed count from whatever shared clones already
     // exist on disk (BUG-032 AC7), without a poll: `unpushed` never fetches,
@@ -144,33 +145,27 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
         }
     });
 
-    // Background `stale` findings worker (STORY-276): the validation panel's
+    // Background `stale` and hook findings worker (STORY-276): the validation panel's
     // share of the same rule. `refresh_validation` gates it out of the
     // synchronous pass, so this thread is what answers it -- one pass per event
     // that can change what validation says, drained to the newest, results
     // carrying their generation, exactly as the two workers above.
-    let (stale_findings_tx, stale_findings_rx) =
-        crossbeam_channel::unbounded::<crate::tui::state::StaleFindingsRequest>();
-    app.stale_findings_tx = stale_findings_tx;
-    let stale_findings_result_tx = tx.clone();
+    let (background_findings_tx, background_findings_rx) =
+        crossbeam_channel::unbounded::<crate::tui::state::BackgroundFindingsRequest>();
+    app.background_findings_tx = background_findings_tx;
+    let background_findings_result_tx = tx.clone();
     std::thread::spawn(move || {
         let git = crate::engine::git_ref::GitCli;
-        while let Ok(mut req) = stale_findings_rx.recv() {
-            while let Ok(newer) = stale_findings_rx.try_recv() {
+        while let Ok(mut req) = background_findings_rx.recv() {
+            while let Ok(newer) = background_findings_rx.try_recv() {
                 req = newer;
             }
-            let result = crate::engine::validation::stale_findings(
-                &req.governs_root,
-                req.docs.iter(),
-                &req.config,
-                &git,
-                &staleness_cache,
-            );
-            staleness_cache.flush();
-            if stale_findings_result_tx
-                .send(AppEvent::StaleFindingsComputed {
+            let (result, hook_findings) = req.compute(&git, &staleness_cache);
+            if background_findings_result_tx
+                .send(AppEvent::BackgroundFindingsComputed {
                     generation: req.generation,
-                    result: result.into(),
+                    result,
+                    hook_findings,
                 })
                 .is_err()
             {
@@ -408,7 +403,14 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
             let root = app.store.root().to_path_buf();
             if let Ok(relative) = path.strip_prefix(&root) {
                 let _ = app.store.reload_file(&root, relative, &*app.fs);
-                app.invalidate_expansion(relative);
+                let cache_key = app.store.bundle_root(relative);
+                app.invalidate_expansion(&cache_key);
+                // STORY-294 AC3/AC4: `e` on a part row edits the part's own
+                // file, which caches its own preview -- invalidate that too,
+                // not just the parent's concatenated one.
+                if cache_key != relative {
+                    app.invalidate_expansion(relative);
+                }
                 if let Some(ref shared_store) = shared_gh_store {
                     let push_root = root.clone();
                     let push_relative = relative.to_path_buf();
@@ -596,7 +598,7 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
 
 The `run` function is the TUI entrypoint. It enables raw mode, enters the alternate screen, and constructs a ratatui `Terminal` backed by crossterm. An `App` is created with an initial halfblocks `Picker` (a cheap fallback that does not require terminal queries), then validation is run against the loaded store.
 
-**src/tui/state/app.rs** @ `a6983d9` (App)
+**src/tui/state/app.rs** @ `ad44f28` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -661,11 +663,18 @@ pub struct App {
     /// [`App::fold_validation`] the way the gh fetch warnings beside them are.
     /// Unlike `staleness`, this one is a cache: it holds the previous answer
     /// while the next is being computed, so the panel does not flicker.
-    pub stale_findings: crate::engine::validation::ValidationResult,
+    pub background_findings: crate::engine::validation::ValidationResult,
+    /// The `validate` hooks' findings from the last worker pass. The quick
+    /// refresh folds these in and touches no hook, so the render path does no
+    /// hook I/O (STORY-295 AC6).
+    pub hook_findings: crate::engine::validation::ValidationResult,
     /// Monotonic id stamped onto each dispatched findings pass; an older
     /// result is dropped, so a slow pass cannot overwrite a newer one.
-    pub stale_findings_generation: u64,
-    pub stale_findings_tx: crossbeam_channel::Sender<StaleFindingsRequest>,
+    pub background_findings_generation: u64,
+    pub background_findings_tx: crossbeam_channel::Sender<BackgroundFindingsRequest>,
+    /// Cloned into each findings request for the worker, and used directly by
+    /// the status picker's transitions. `--no-hooks` lands here.
+    pub hook_env: crate::engine::hooks::HookEnv,
     pub show_help: bool,
     pub help_scroll: u16,
     /// Maximum legal `help_scroll` for the current help content + viewport,
@@ -700,6 +709,12 @@ pub struct App {
     pub available_statuses: Vec<String>,
     pub type_icons: HashMap<String, String>,
     pub type_plurals: HashMap<String, String>,
+    /// Declared part stems in template order, per type whose template is a
+    /// directory (RFC-074), keyed by type name. Refreshed in `apply_config`
+    /// from the real config -- never from `settings_buffer`, which can hold
+    /// unsaved edits -- so `build_doc_tree`'s bundle rows (STORY-294) always
+    /// reflect what is on disk, not a pending settings edit.
+    pub bundle_part_order: HashMap<String, Vec<String>>,
     pub expanded_parents: HashSet<PathBuf>,
     pub wrap_mode: bool,
     pub doc_tree: Vec<DocListNode>,
@@ -829,7 +844,7 @@ Three persistent threads exist for the lifetime of the application, plus a one-s
 
 The main thread owns the `App` struct, the ratatui `Terminal`, and the crossbeam receiver. Each iteration of the main loop performs: draw, request background expansion and diagram renders, then `recv_timeout` on the channel for 16ms. When events arrive, it drains them all via `try_recv` before proceeding to post-loop checks (editor launch, fix request, quit).
 
-**src/tui/infra/event_loop.rs** @ `a6983d9` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `ad44f28` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -865,7 +880,16 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                         // absolute path as the cache/store key.
                         let key = path.strip_prefix(root).unwrap_or(path);
                         let _ = app.store.reload_file(root, key, &*app.fs);
-                        app.invalidate_expansion(key);
+                        // The concatenated preview lives under the index's own
+                        // path (STORY-291 AC6/AC8); a part's own path also
+                        // caches its standalone preview now that a part row
+                        // can be selected on its own (STORY-294 AC3) -- both
+                        // need invalidating on a change to either file.
+                        let cache_key = app.store.bundle_root(key);
+                        app.invalidate_expansion(&cache_key);
+                        if cache_key != key {
+                            app.invalidate_expansion(key);
+                        }
                     } else {
                         has_non_md = true;
                         // The root `.lazyspec.toml` (or the extended project's,
@@ -969,8 +993,12 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
         } => {
             app.apply_staleness(generation, staleness);
         }
-        AppEvent::StaleFindingsComputed { generation, result } => {
-            app.apply_stale_findings(generation, result, config);
+        AppEvent::BackgroundFindingsComputed {
+            generation,
+            result,
+            hook_findings,
+        } => {
+            app.apply_background_findings(generation, result, hook_findings, config);
         }
         AppEvent::CreateStarted => {}
         AppEvent::CreateProgress { message, state } => {
@@ -1041,7 +1069,7 @@ The `notify` crate spawns its own OS thread internally. `run` creates a `recomme
 
 A one-shot thread launched at startup that detects terminal image protocol support and diagram tool availability. It calls `create_picker`, which queries the terminal via `Picker::from_query_stdio` and falls back to halfblocks on failure. The result arrives as `AppEvent::ProbeResult`, which replaces the initial halfblocks picker and populates `terminal_image_protocol` and `tool_availability` on the app.
 
-**src/tui/infra/terminal_caps.rs** @ `a6983d9` (create_picker)
+**src/tui/infra/terminal_caps.rs** @ `ad44f28` (create_picker)
 ```rust
 pub fn create_picker() -> Picker {
     Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks())
@@ -1050,7 +1078,7 @@ pub fn create_picker() -> Picker {
 
 ## Channel Architecture
 
-**src/tui/state/app.rs** @ `a6983d9` (AppEvent)
+**src/tui/state/app.rs** @ `ad44f28` (AppEvent)
 ```rust
 pub enum AppEvent {
     Terminal(crossterm::event::KeyEvent),
@@ -1080,9 +1108,10 @@ pub enum AppEvent {
         generation: u64,
         staleness: Staleness,
     },
-    StaleFindingsComputed {
+    BackgroundFindingsComputed {
         generation: u64,
         result: crate::engine::validation::ValidationResult,
+        hook_findings: crate::engine::validation::ValidationResult,
     },
     CacheRefresh {
         warnings: Vec<String>,
@@ -1114,7 +1143,7 @@ The main loop calls `recv_timeout(Duration::from_millis(16))` to wait for the fi
 
 When the main thread needs to hand terminal control to an external process (editor or Claude agent), it follows a specific pause protocol:
 
-**src/tui/infra/event_loop.rs** @ `a6983d9` (run_editor)
+**src/tui/infra/event_loop.rs** @ `ad44f28` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -1157,7 +1186,7 @@ Watch registration is non-recursive: only the top-level directory for each docum
 
 ## Terminal Capability Detection
 
-**src/tui/infra/terminal_caps.rs** @ `a6983d9` (TerminalImageProtocol)
+**src/tui/infra/terminal_caps.rs** @ `ad44f28` (TerminalImageProtocol)
 ```rust
 pub enum TerminalImageProtocol {
     Sixel,
@@ -1199,4 +1228,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>

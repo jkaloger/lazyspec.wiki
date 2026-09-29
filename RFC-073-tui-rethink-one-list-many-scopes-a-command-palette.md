@@ -231,6 +231,7 @@ Story 1 blocks 3. Story 2 blocks everything after it. Stories 4, 5, 6 are indepe
 - 🟢 [[RFC-005|RFC-005-tui-flat-navigation-model]] TUI Flat Navigation Model
 - 🟢 [[RFC-022|RFC-022-tui-status-bar]] TUI Status Bar
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
+- 🔵 [[RFC-075|RFC-075-user-defined-hooks-external-commands-on-lazyspec-events]] User-defined hooks: external commands on lazyspec events
 - 🟡 [[STORY-032|STORY-032-mode-aware-help-overlay]] Mode-Aware Help Overlay
 - 🟡 [[STORY-033|STORY-033-direct-mode-switching]] Direct Mode Switching
 - 🟡 [[STORY-035|STORY-035-tui-rendering-consolidation]] TUI Rendering Consolidation
@@ -246,6 +247,7 @@ graph LR
   RFC_022["RFC-022 TUI Status Bar"]
   RFC_047["RFC-047 TUI multi-document selection and agent dispatch"]
   RFC_073["RFC-073 TUI rethink: one list, many scopes, a command palette"]
+  RFC_075["RFC-075 User-defined hooks: external commands on lazyspec events"]
   STORY_032["STORY-032 Mode-Aware Help Overlay"]
   STORY_033["STORY-033 Direct Mode Switching"]
   STORY_035["STORY-035 TUI Rendering Consolidation"]
@@ -259,9 +261,10 @@ graph LR
   RFC_073 -->|related-to| BUG_009
   RFC_073 -->|related-to| STORY_035
   RFC_073 -->|related-to| STORY_130
+  RFC_075 -->|related-to| RFC_073
   style RFC_073 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-073-tui-rethink-one-list-many-scopes-a-command-palette.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-073-tui-rethink-one-list-many-scopes-a-command-palette.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-073-tui-rethink-one-list-many-scopes-a-command-palette.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-073-tui-rethink-one-list-many-scopes-a-command-palette.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # RFC-074 — Nested document bundles and workflow packs
 
-🟡 `draft` · [[rfc|RFCs]] · 2026-09-28 · Jack Kaloger · edited 2026-09-28
+🔵 `in-progress` · [[rfc|RFCs]] · 2026-09-28 · Jack Kaloger · edited 2026-09-29
 
 > **Related to** [[RFC-062|RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring]] Interactive config wizard: project bootstrap and type authoring 🟢
 >
@@ -124,38 +124,47 @@ A pack repo is: `.lazyspec.toml`, `.lazyspec/templates/` (flat templates and dir
 
 ## Relations
 
-**Implemented by** — 0/3 complete
+**Implemented by** — 4/4 complete
 
-- 🟡 [[STORY-291|STORY-291-scaffold-read-and-write-a-bundled-document]] Scaffold, read and write a bundled document
-- 🟡 [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part
-- 🟡 [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command
+- 🟢 [[STORY-291|STORY-291-scaffold-read-and-write-a-bundled-document]] Scaffold, read and write a bundled document
+- 🟢 [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part
+- 🟢 [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command
+- 🟢 [[STORY-294|STORY-294-browse-a-bundle-s-parts-as-nested-rows-in-the-tui]] Browse a bundle's parts as nested rows in the TUI
 
 **Related to**
 
+- 🟡 [[AUDIT-020|AUDIT-020-rfc-074-chunk-review-follow-ups]] RFC-074 chunk review follow-ups
 - ⚪ [[BUG-034|BUG-034-subdirectory-children-have-inconsistent-identity-across-resolvers]] Subdirectory children have inconsistent identity across resolvers
 - 🟢 [[RFC-062|RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring]] Interactive config wizard: project bootstrap and type authoring
 - 🟢 [[RFC-070|RFC-070-packed-task-context]] Packed task context
+- 🔵 [[RFC-075|RFC-075-user-defined-hooks-external-commands-on-lazyspec-events]] User-defined hooks: external commands on lazyspec events
 
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  AUDIT_020["AUDIT-020 RFC-074 chunk review follow-ups"]
   BUG_034["BUG-034 Subdirectory children have inconsistent identity across resolvers"]
   RFC_062["RFC-062 Interactive config wizard: project bootstrap and type authoring"]
   RFC_070["RFC-070 Packed task context"]
   RFC_074["RFC-074 Nested document bundles and workflow packs"]
+  RFC_075["RFC-075 User-defined hooks: external commands on lazyspec events"]
   STORY_291["STORY-291 Scaffold, read and write a bundled document"]
   STORY_292["STORY-292 Warn when a bundle is missing a declared part"]
   STORY_293["STORY-293 Adopt a workflow pack with one command"]
+  STORY_294["STORY-294 Browse a bundle's parts as nested rows in the TUI"]
   RFC_074 -->|related-to| RFC_062
   RFC_074 -->|related-to| RFC_070
   RFC_074 -->|related-to| BUG_034
+  AUDIT_020 -->|related-to| RFC_074
+  RFC_075 -->|related-to| RFC_074
   STORY_291 -->|implements| RFC_074
   STORY_292 -->|implements| RFC_074
   STORY_293 -->|implements| RFC_074
+  STORY_294 -->|implements| RFC_074
   style RFC_074 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # ADRs
 
-Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 

@@ -21,21 +21,27 @@ The CLI is a Clap-derived command router that dispatches to per-command modules 
 
 The top-level `Cli` struct contains an optional `Commands` enum. When no subcommand is provided, the TUI launches. When a subcommand is present, `main()` dispatches to the corresponding module.
 
-**src/cli.rs** @ `a6983d9` (Cli)
+**src/cli.rs** @ `ad44f28` (Cli)
 ```rust
 pub struct Cli {
+    /// Skip every `[[hooks]]` entry for this run
+    #[arg(long, global = true)]
+    pub no_hooks: bool,
+
     #[command(subcommand)]
     pub command: Option<Commands>,
 }
 ```
 
-**src/cli.rs** @ `a6983d9` (Commands)
+**src/cli.rs** @ `ad44f28` (Commands)
 ```rust
 pub enum Commands {
     /// Initialize lazyspec in the current project. On a TTY with neither flag,
     /// walks an interactive wizard: it designs a blank DAG -- types, lifecycles,
     /// and [[edges]] rows once two types are declared -- unless --template
-    /// starter picks the starter config to tweak instead.
+    /// starter picks the starter config to tweak instead. --template <dir|url>
+    /// adopts a workflow pack instead of running any wizard: it copies that
+    /// pack's .lazyspec.toml and .lazyspec/templates/ into the project.
     Init {
         /// Skip the wizard and write the starter config unchanged
         #[arg(long)]
@@ -43,10 +49,15 @@ pub enum Commands {
         /// Suppress the wizard (implies --non-interactive) and write the starter config unchanged
         #[arg(long)]
         json: bool,
-        /// Pre-select a starter template for the interactive wizard (only `starter`
-        /// is supported; the default is a blank DAG). Ignored on non-interactive runs.
-        #[arg(long, value_parser = ["starter"])]
+        /// `starter` pre-selects the starter designer for the interactive wizard.
+        /// Any other value is a workflow pack to adopt: a local directory or a
+        /// clone URL, each carrying its own `.lazyspec.toml` and
+        /// `.lazyspec/templates/`. A pack skips the wizard entirely.
+        #[arg(long)]
         template: Option<String>,
+        /// With --template, overwrite an existing .lazyspec.toml instead of refusing
+        #[arg(long)]
+        force: bool,
     },
     /// Create a new document from template
     Create {
@@ -103,6 +114,11 @@ pub enum Commands {
         /// target and spawn nothing.
         #[arg(long)]
         open: bool,
+        /// Render the concatenated form (RFC-074): the index body, then each
+        /// part's body under a `## <name>` heading, in part order. With
+        /// --json, each `parts[]` entry gains a `body` field instead.
+        #[arg(long)]
+        parts: bool,
     },
     /// Update document frontmatter
     Update {
@@ -124,6 +140,10 @@ pub enum Commands {
         /// Read body from file (use `-` for stdin)
         #[arg(long)]
         body_file: Option<String>,
+        /// Write a part's body instead of the document's own (RFC-074):
+        /// requires --body or --body-file, creates the part if absent
+        #[arg(long)]
+        part: Option<String>,
         /// Set a custom attribute (repeatable): --attr key=value
         #[arg(long = "attr", value_name = "KEY=VALUE")]
         attr: Vec<String>,
@@ -282,6 +302,9 @@ pub enum Commands {
     },
     /// Validate all documents
     Validate {
+        /// Scope findings to a single document (path or shorthand ID, e.g. STORY-292)
+        #[arg(long, add = ArgValueCompleter::new(completions::complete_doc_id))]
+        id: Option<String>,
         /// Output as JSON
         #[arg(long)]
         json: bool,
@@ -338,6 +361,11 @@ pub enum Commands {
         #[command(subcommand)]
         command: ReservationsCommand,
     },
+    /// Inspect and trust the hooks declared in .lazyspec.toml
+    Hook {
+        #[command(subcommand)]
+        command: HookCommand,
+    },
     /// Manage the source globs a document governs
     Govern {
         #[command(subcommand)]
@@ -372,41 +400,9 @@ Two commands skip `Store::load` entirely: `init` (no project exists yet) and `cr
 
 Commands that accept `--json` serialize documents through `doc_to_json`, which produces a consistent schema: path, title, type, status, author, date, tags, related, and validate_ignore. The `doc_to_json_with_family` variant adds parent/children fields by querying the store's hierarchical relationships, and includes a `virtual_doc` flag when applicable.
 
-**src/cli/json.rs** @ `a6983d9` (doc_to_json)
-```rust
-pub fn doc_to_json(doc: &DocMeta) -> Value {
-    let mut value = serde_json::json!({
-        "id": doc.id,
-        "path": doc.path.to_string_lossy(),
-        "title": doc.title,
-        "type": format!("{}", doc.doc_type).to_lowercase(),
-        "status": format!("{}", doc.status),
-        "author": doc.author,
-        "date": doc.date.to_string(),
-        "tags": doc.tags,
-        "assignee": doc.assignee,
-        "provenance": doc.provenance,
-        "governs": doc.governs,
-        "reviewed": doc.reviewed,
-        "related": doc.related.iter().map(|r| {
-            serde_json::json!({
-                "type": format!("{}", r.rel_type),
-                "target": r.target,
-            })
-        }).collect::<Vec<_>>(),
-        "validate_ignore": doc.validate_ignore,
-        "attributes": doc.attributes,
-    });
-    if let Some(pct) = computed_percent_complete(doc) {
-        if let Some(obj) = value.as_object_mut() {
-            obj.insert("percent_complete".to_string(), Value::from(pct));
-        }
-    }
-    value
-}
-```
+> [unresolved: src/cli/json.rs#doc_to_json]
 
-**src/cli/json.rs** @ `a6983d9` (doc_to_json_with_family)
+**src/cli/json.rs** @ `ad44f28` (doc_to_json_with_family)
 ```rust
 pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
     let mut json = doc_to_json(doc);
@@ -452,7 +448,7 @@ pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
 
 The `style` module provides primitives used across all human-mode output. The `console` crate handles ANSI detection -- when colors are disabled (piped output, dumb terminal), all styling functions fall back to plain text.
 
-**src/cli/style.rs** @ `a6983d9` (doc_card)
+**src/cli/style.rs** @ `ad44f28` (doc_card)
 ```rust
 pub fn doc_card(
     colors: &StatusColors,
@@ -478,7 +474,7 @@ pub fn doc_card(
 }
 ```
 
-**src/cli/style.rs** @ `a6983d9` (styled_status)
+**src/cli/style.rs** @ `ad44f28` (styled_status)
 ```rust
 pub fn styled_status(colors: &StatusColors, type_name: &str, status: &Status) -> String {
     status_style(colors, type_name, status)
@@ -503,7 +499,7 @@ The resolve module also exposes `resolve_to_path`, a convenience wrapper that re
 
 The `completions` subcommand generates shell-specific completion scripts. For shells that support dynamic completions, `CompleteEnv` hooks into clap's runtime completion protocol. For other shells, static scripts are generated via `clap_complete::generate`.
 
-**src/cli/completions.rs** @ `a6983d9` (complete_doc_id)
+**src/cli/completions.rs** @ `ad44f28` (complete_doc_id)
 ```rust
 pub fn complete_doc_id(current: &OsStr) -> Vec<CompletionCandidate> {
     let cwd = match std::env::current_dir() {
@@ -522,10 +518,10 @@ Dynamic document ID completion loads `Config` and `Store` from the current direc
 
 Creates `.lazyspec.toml` with default configuration, all document-type directories, and the template directory. Fails immediately if `.lazyspec.toml` already exists.
 
-**src/cli/init.rs** @ `a6983d9` (run)
+**src/cli/init.rs** @ `ad44f28` (run)
 ```rust
-pub fn run(root: &Path) -> Result<()> {
-    ensure_no_config(root)?;
+pub fn run(root: &Path, force: bool) -> Result<()> {
+    ensure_no_config(root, force)?;
     write_project(root, &starter_config())
 }
 ```
@@ -582,4 +578,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>

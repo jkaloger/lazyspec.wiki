@@ -5,7 +5,7 @@
 
 ## Overview
 
-Every document in lazyspec is a markdown file with YAML frontmatter. The frontmatter is parsed into a **src/engine/document.rs** @ `a6983d9` (DocMeta)
+Every document in lazyspec is a markdown file with YAML frontmatter. The frontmatter is parsed into a **src/engine/document.rs** @ `ad44f28` (DocMeta)
 ```rust
 pub struct DocMeta {
     pub path: PathBuf,
@@ -34,12 +34,20 @@ pub struct DocMeta {
     /// attributes carry a coerced [`AttrValue`]; undeclared keys are preserved as
     /// [`AttrValue::Raw`].
     pub attributes: BTreeMap<String, AttrValue>,
+    /// Parts of this document (RFC-074): frontmatter-less `.md` files in the
+    /// same folder as an `index.md`, in template-declared order then extra
+    /// parts alphabetically. Empty for a document that is not a bundle.
+    pub parts: Vec<Part>,
+    /// Sidecar files of this document (RFC-074): non-`.md` files in the same
+    /// folder as an `index.md`, copied from the template on create and never
+    /// parsed. Empty for a document that is not a bundle.
+    pub sidecars: Vec<PathBuf>,
 }
 ``` struct that carries all metadata the engine needs: path, title, type, status, author, date, tags, relations, and two internal flags (`validate_ignore` and `virtual_doc`). The `id` field is derived from the filename at load time, never stored in frontmatter.
 
 ## Frontmatter Parsing
 
-The **src/engine/document.rs** @ `a6983d9` (split_frontmatter)
+The **src/engine/document.rs** @ `ad44f28` (split_frontmatter)
 ```rust
 pub fn split_frontmatter(content: &str) -> Result<(String, String)> {
     let trimmed = content.trim_start();
@@ -59,7 +67,7 @@ pub fn split_frontmatter(content: &str) -> Result<(String, String)> {
 }
 ``` function extracts YAML from the leading `---` delimiters. It trims leading whitespace, expects an opening `---`, and searches for a closing `\n---`. If either delimiter is missing, it returns an error. The YAML string and the remaining body are returned as a tuple.
 
-`DocMeta::parse` deserializes the YAML through a **src/engine/document.rs** @ `a6983d9` (RawFrontmatter)
+`DocMeta::parse` deserializes the YAML through a **src/engine/document.rs** @ `ad44f28` (RawFrontmatter)
 ```rust
 struct RawFrontmatter {
     title: String,
@@ -87,7 +95,7 @@ struct RawFrontmatter {
 }
 ``` intermediate struct. `RawFrontmatter` uses serde to map the `type` field (via `#[serde(rename)]`) to `DocType`, the `validate-ignore` field (via `#[serde(rename, default)]`) to a bool, and the `related` field to a `Vec<serde_yaml::Value>` that is parsed in a second pass by `parse_relation`. The path and id are not set during parsing; they are assigned by the loader after the fact.
 
-The **src/engine/document.rs** @ `a6983d9` (rewrite_frontmatter)
+The **src/engine/document.rs** @ `ad44f28` (rewrite_frontmatter)
 ```rust
 pub fn rewrite_frontmatter<F>(path: &Path, fs: &dyn FileSystem, mutate: F) -> Result<()>
 where
@@ -106,24 +114,24 @@ where
 
 ## DocType
 
-**src/engine/document.rs** @ `a6983d9` (DocType)
+**src/engine/document.rs** @ `ad44f28` (DocType)
 ```rust
 pub struct DocType(String);
 ``` is a newtype around `String`, always lowercased on construction and deserialization. It defines string constants for the built-in types (`rfc`, `story`, `iteration`, `adr`, `spec`) but accepts any string. The set of valid types is determined by the project's `.lazyspec.toml` configuration, not by the Rust type system. `FromStr` succeeds for any input; validation against configured types happens elsewhere.
 
 ## Status
 
-**src/engine/document.rs** @ `a6983d9` (Status)
+**src/engine/document.rs** @ `ad44f28` (Status)
 ```rust
 pub struct Status(String);
 ``` is a closed enum with five variants: `Draft`, `Review`, `Accepted`, `Rejected`, and `Superseded`. Deserialization is case-insensitive via a custom `FromStr` implementation that lowercases input before matching. Unrecognized values produce an error. Status controls virtual parent synthesis and appears in listing/filtering output.
 
 ## Relations
 
-**src/engine/document.rs** @ `a6983d9` (RelationType)
+**src/engine/document.rs** @ `ad44f28` (RelationType)
 ```rust
 pub struct RelationType(String);
-``` is an enum with four variants: `Implements`, `Supersedes`, `Blocks`, and `RelatedTo`. The `FromStr` implementation accepts `"related-to"` and `"related to"` as synonyms. Each relation in frontmatter is a single-key YAML mapping (e.g. `- implements: "docs/rfcs/RFC-001.md"`), parsed by `parse_relation` into a **src/engine/document.rs** @ `a6983d9` (Relation)
+``` is an enum with four variants: `Implements`, `Supersedes`, `Blocks`, and `RelatedTo`. The `FromStr` implementation accepts `"related-to"` and `"related to"` as synonyms. Each relation in frontmatter is a single-key YAML mapping (e.g. `- implements: "docs/rfcs/RFC-001.md"`), parsed by `parse_relation` into a **src/engine/document.rs** @ `ad44f28` (Relation)
 ```rust
 pub struct Relation {
     pub rel_type: RelationType,
@@ -141,12 +149,13 @@ IDs are extracted from filenames by > [unresolved: src/engine/store.rs#extract_i
 
 ## Directory Layout
 
-The loader in **src/engine/store/loader.rs** @ `a6983d9` (load_type_directory)
+The loader in **src/engine/store/loader.rs** @ `ad44f28` (load_type_directory)
 ```rust
 pub fn load_type_directory(
     root: &Path,
     full_path: &Path,
     type_def: &TypeDef,
+    declared_parts: &[String],
     docs: &mut HashMap<PathBuf, DocMeta>,
     children: &mut HashMap<PathBuf, Vec<PathBuf>>,
     parent_of: &mut HashMap<PathBuf, PathBuf>,
@@ -159,6 +168,7 @@ pub fn load_type_directory(
                 root,
                 &path,
                 type_def,
+                declared_parts,
                 docs,
                 children,
                 parent_of,
@@ -177,12 +187,13 @@ pub fn load_type_directory(
 }
 ``` iterates each configured type directory. Top-level `.md` files are parsed directly (flat layout). Subdirectories trigger `load_subdirectory`, which checks for `index.md`.
 
-When `index.md` exists, it becomes the parent document. All other `.md` files in that directory (excluding `index.md` itself and subdirectories) are loaded as children. The **src/engine/store/loader.rs** @ `a6983d9` (load_subdirectory)
+When `index.md` exists, it becomes the parent document. All other `.md` files in that directory (excluding `index.md` itself and subdirectories) are loaded as children. The **src/engine/store/loader.rs** @ `ad44f28` (load_subdirectory)
 ```rust
 fn load_subdirectory(
     root: &Path,
     path: &Path,
     type_def: &TypeDef,
+    declared_parts: &[String],
     docs: &mut HashMap<PathBuf, DocMeta>,
     children: &mut HashMap<PathBuf, Vec<PathBuf>>,
     parent_of: &mut HashMap<PathBuf, PathBuf>,
@@ -204,11 +215,15 @@ fn load_subdirectory(
             parse_errors,
             fs,
         )?;
-        let child_paths = load_child_markdown_files(
+        let FolderContents {
+            child_paths,
+            parts,
+            sidecars,
+        } = scan_document_folder(
             root,
             path,
-            true,
             &type_def.attributes,
+            declared_parts,
             docs,
             parse_errors,
             fs,
@@ -217,7 +232,11 @@ fn load_subdirectory(
             parent_of.insert(cp.clone(), parent_relative.clone());
         }
         if !child_paths.is_empty() {
-            children.insert(parent_relative, child_paths);
+            children.insert(parent_relative.clone(), child_paths);
+        }
+        if let Some(index_meta) = docs.get_mut(&parent_relative) {
+            index_meta.parts = parts;
+            index_meta.sidecars = sidecars;
         }
         return Ok(());
     }
@@ -266,6 +285,8 @@ fn load_subdirectory(
         assignee: None,
         attributes: Default::default(),
         id: extract_id(&parent_relative),
+        parts: Vec::new(),
+        sidecars: Vec::new(),
     };
     docs.insert(parent_relative.clone(), virtual_meta);
 
@@ -286,7 +307,7 @@ The virtual parent's status is computed from its children: if every child has `S
 
 ## Sorting
 
-**src/engine/document.rs** @ `a6983d9` (sort_by_date)
+**src/engine/document.rs** @ `ad44f28` (sort_by_date)
 ```rust
 pub fn sort_by_date(a: &DocMeta, b: &DocMeta) -> std::cmp::Ordering {
         a.date.cmp(&b.date).then_with(|| a.path.cmp(&b.path))
@@ -313,4 +334,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-001-document-model-and-organization.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-001-document-model-and-organization.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-001-document-model-and-organization.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-001-document-model-and-organization.md) · mirror, do not edit here</sub>

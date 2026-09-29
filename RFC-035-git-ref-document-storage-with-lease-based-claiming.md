@@ -50,7 +50,7 @@ dir = "docs/iterations"
 store = "git-ref"
 ```
 
-**src/engine/config.rs** @ `a6983d9` (TypeDef)
+**src/engine/config.rs** @ `ad44f28` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -451,7 +451,7 @@ pub trait GitRefOps {
 
 The `create_ref_commit` implementation pipes content through `git hash-object -w --stdin`, builds a tree with `git mktree`, creates a commit with `git commit-tree`, and points the ref with `git update-ref`. This is the same sequence the reservation module uses for ref-based number claims.
 
-**src/engine/reservation.rs** @ `a6983d9` (reserve_next)
+**src/engine/reservation.rs** @ `ad44f28` (reserve_next)
 ```rust
 pub fn reserve_next(
     repo_root: &Path,
@@ -507,7 +507,7 @@ pub fn reserve_next(
     )
 }
 ```
-**src/engine/gh.rs** @ `a6983d9` (GhIssueReader)
+**src/engine/gh.rs** @ `ad44f28` (GhIssueReader)
 ```rust
 pub trait GhIssueReader {
     fn issue_list(
@@ -693,4 +693,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-035-git-ref-document-storage-with-lease-based-claiming.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-035-git-ref-document-storage-with-lease-based-claiming.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-035-git-ref-document-storage-with-lease-based-claiming.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-035-git-ref-document-storage-with-lease-based-claiming.md) · mirror, do not edit here</sub>

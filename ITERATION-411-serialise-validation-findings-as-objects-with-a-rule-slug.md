@@ -87,4 +87,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-411-serialise-validation-findings-as-objects-with-a-rule-slug.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/iterations/ITERATION-411-serialise-validation-findings-as-objects-with-a-rule-slug.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-411-serialise-validation-findings-as-objects-with-a-rule-slug.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-411-serialise-validation-findings-as-objects-with-a-rule-slug.md) · mirror, do not edit here</sub>

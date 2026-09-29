@@ -1,6 +1,6 @@
 # RFCs
 
-Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -10,7 +10,6 @@ Generated mirror of the documents in this repository at [a6983d9](https://github
 - 🟡 [[RFC-034|RFC-034-spec-certification-and-drift-detection]] Spec Certification and Drift Detection
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
 - 🟡 [[RFC-059|RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue]] Backlog queue: ownership, prioritization, and a computed work queue
-- 🟡 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
 **🟣 review**
 
@@ -70,6 +69,11 @@ Generated mirror of the documents in this repository at [a6983d9](https://github
 - 🟢 [[RFC-068|RFC-068-module-pins-and-code-ownership-lookup]] Module pins and code ownership lookup
 - 🟢 [[RFC-069|RFC-069-document-trust-and-staleness-signals]] Document trust and staleness signals
 - 🟢 [[RFC-070|RFC-070-packed-task-context]] Packed task context
+
+**🔵 in-progress**
+
+- 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+- 🔵 [[RFC-075|RFC-075-user-defined-hooks-external-commands-on-lazyspec-events]] User-defined hooks: external commands on lazyspec events
 
 **🟢 complete**
 

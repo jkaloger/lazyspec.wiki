@@ -11,7 +11,7 @@ Every document created by lazyspec needs a unique identifier embedded in its fil
 
 The `NumberingStrategy` enum has three variants: `Incremental` (default), `Sqids`, and `Reserved`. Each type definition in `[[types]]` declares its strategy via the `numbering` field. When no value is set, `Incremental` is used.
 
-**src/engine/config.rs** @ `a6983d9` (NumberingStrategy)
+**src/engine/config.rs** @ `ad44f28` (NumberingStrategy)
 ```rust
 pub enum NumberingStrategy {
     #[default]
@@ -25,7 +25,7 @@ pub enum NumberingStrategy {
 
 `next_number` scans the target directory for files matching the type prefix, extracts the numeric segment from each filename, and returns one greater than the highest number found. If no matching files exist, it returns 1. The number is zero-padded to three digits when the pattern contains `{n:03}`.
 
-**src/engine/template.rs** @ `a6983d9` (next_number)
+**src/engine/template.rs** @ `ad44f28` (next_number)
 ```rust
 pub fn next_number(dir: &Path, prefix: &str) -> u32 {
     let mut max = 0u32;
@@ -52,7 +52,7 @@ pub fn next_number(dir: &Path, prefix: &str) -> u32 {
 
 Sqids-based numbering produces short, non-sequential alphanumeric identifiers. The `next_sqids_id` function seeds the sqids encoder with the current Unix timestamp, encodes it, lowercases the result, and checks whether a file with that prefix already exists in the directory. If a collision is detected, the input is incremented and the loop retries until a unique ID is found.
 
-**src/engine/template.rs** @ `a6983d9` (next_sqids_id)
+**src/engine/template.rs** @ `ad44f28` (next_sqids_id)
 ```rust
 pub fn next_sqids_id(
     dir: &Path,
@@ -82,7 +82,7 @@ pub fn next_sqids_id(
 
 Configuration lives in a global `[numbering.sqids]` section. Two fields are required when any type uses sqids: `salt` (a non-empty string) and `min_length` (an integer between 1 and 10, defaulting to 3).
 
-**src/engine/config.rs** @ `a6983d9` (SqidsConfig)
+**src/engine/config.rs** @ `ad44f28` (SqidsConfig)
 ```rust
 pub struct SqidsConfig {
     pub salt: String,
@@ -95,7 +95,7 @@ pub struct SqidsConfig {
 
 The `shuffle_alphabet` function deterministically reorders the default sqids alphabet using the configured salt. It iterates the alphabet in reverse, computing swap indices from salt byte values. An empty salt returns the alphabet unchanged. This ensures that different projects produce different ID sequences from the same numeric input.
 
-**src/engine/template.rs** @ `a6983d9` (shuffle_alphabet)
+**src/engine/template.rs** @ `ad44f28` (shuffle_alphabet)
 ```rust
 pub fn shuffle_alphabet(salt: &str) -> Vec<char> {
     let mut alphabet: Vec<char> = sqids::DEFAULT_ALPHABET.chars().collect();
@@ -117,7 +117,7 @@ pub fn shuffle_alphabet(salt: &str) -> Vec<char> {
 
 `resolve_filename` is the central function that assembles a document filename from a naming pattern. It slugifies the title (lowercase, non-alphanumeric characters replaced with hyphens, consecutive hyphens collapsed), formats the current date, uppercases the document type, and substitutes the `{type}`, `{title}`, `{date}`, `{n:03}`, and `{n}` placeholders.
 
-**src/engine/template.rs** @ `a6983d9` (resolve_filename)
+**src/engine/template.rs** @ `ad44f28` (resolve_filename)
 ```rust
 pub fn resolve_filename(
     pattern: &str,
@@ -168,7 +168,7 @@ pub fn resolve_filename(
 
 When the pattern contains no number placeholder (`{n:03}` or `{n}`), the function returns immediately without consulting any numbering strategy. If a `pre_computed_id` is provided (as happens with reserved numbering), it is substituted directly. Otherwise, the function dispatches to `next_sqids_id` or `next_number` based on the strategy.
 
-**src/engine/template.rs** @ `a6983d9` (slugify)
+**src/engine/template.rs** @ `ad44f28` (slugify)
 ```rust
 pub fn slugify(title: &str) -> String {
     title
@@ -187,7 +187,7 @@ pub fn slugify(title: &str) -> String {
 
 The `Reserved` strategy coordinates number allocation across distributed contributors using git custom refs under the `refs/reservations/{PREFIX}/{NUM}` namespace. Unlike incremental and sqids, reservation requires network access to the git remote.
 
-**src/engine/reservation.rs** @ `a6983d9` (reserve_next)
+**src/engine/reservation.rs** @ `ad44f28` (reserve_next)
 ```rust
 pub fn reserve_next(
     repo_root: &Path,
@@ -253,7 +253,7 @@ The `reserve_next` function follows this protocol:
 5. If the push is rejected (another contributor claimed the same number), clean up the local ref, increment the candidate, and retry.
 6. If all retries are exhausted, fail with an error listing the range of attempted numbers.
 
-**src/engine/reservation.rs** @ `a6983d9` (ReservationProgress)
+**src/engine/reservation.rs** @ `ad44f28` (ReservationProgress)
 ```rust
 pub enum ReservationProgress {
     QueryingRemote,
@@ -277,7 +277,7 @@ The `ReservationProgress` enum provides structured progress callbacks at each st
 
 Reserved numbering is configured in `[numbering.reserved]` with three fields: `remote` (defaults to `"origin"`), `format` (either `incremental` or `sqids`), and `max_retries` (defaults to 5). The `format` field controls how the raw reserved integer is rendered in the filename -- as a zero-padded number or as a sqids-encoded string.
 
-**src/engine/config.rs** @ `a6983d9` (ReservedConfig)
+**src/engine/config.rs** @ `ad44f28` (ReservedConfig)
 ```rust
 pub struct ReservedConfig {
     #[serde(default = "default_reserved_remote")]
@@ -296,7 +296,7 @@ Two operations support lifecycle management of reservation refs.
 
 `list_reservations` queries the remote for all refs under `refs/reservations/*`, parses each into a `Reservation` struct (prefix, number, ref path), and returns them. Unreachable remotes produce an error that inspects stderr for connection-related keywords.
 
-**src/engine/reservation.rs** @ `a6983d9` (list_reservations)
+**src/engine/reservation.rs** @ `ad44f28` (list_reservations)
 ```rust
 pub fn list_reservations(
     repo_root: &Path,
@@ -344,7 +344,7 @@ pub fn list_reservations(
     Ok(reservations)
 }
 ```
-**src/engine/reservation.rs** @ `a6983d9` (Reservation)
+**src/engine/reservation.rs** @ `ad44f28` (Reservation)
 ```rust
 pub struct Reservation {
     pub prefix: String,
@@ -355,7 +355,7 @@ pub struct Reservation {
 
 `delete_remote_ref` removes a single reservation ref from the remote via `git push --delete`. This is the primitive used by the `reservations prune` subcommand, which deletes refs whose corresponding documents already exist locally and flags orphaned refs (reservations with no matching local file) without deleting them.
 
-**src/engine/reservation.rs** @ `a6983d9` (delete_remote_ref)
+**src/engine/reservation.rs** @ `ad44f28` (delete_remote_ref)
 ```rust
 pub fn delete_remote_ref(repo_root: &Path, remote: &str, ref_path: &str) -> Result<()> {
     let output = Command::new("git")
@@ -374,4 +374,4 @@ pub fn delete_remote_ref(repo_root: &Path, remote: &str, ref_path: &str) -> Resu
 
 ---
 
-<sub>Source: [docs/specs/SPEC-007-document-numbering-and-reservations.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-007-document-numbering-and-reservations.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-007-document-numbering-and-reservations.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-007-document-numbering-and-reservations.md) · mirror, do not edit here</sub>

@@ -19,7 +19,7 @@ The TUI holds all runtime state in a single `App` struct. Navigation flows throu
 
 ## App: The God-Struct
 
-**src/tui/state/app.rs** @ `a6983d9` (App)
+**src/tui/state/app.rs** @ `ad44f28` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -84,11 +84,18 @@ pub struct App {
     /// [`App::fold_validation`] the way the gh fetch warnings beside them are.
     /// Unlike `staleness`, this one is a cache: it holds the previous answer
     /// while the next is being computed, so the panel does not flicker.
-    pub stale_findings: crate::engine::validation::ValidationResult,
+    pub background_findings: crate::engine::validation::ValidationResult,
+    /// The `validate` hooks' findings from the last worker pass. The quick
+    /// refresh folds these in and touches no hook, so the render path does no
+    /// hook I/O (STORY-295 AC6).
+    pub hook_findings: crate::engine::validation::ValidationResult,
     /// Monotonic id stamped onto each dispatched findings pass; an older
     /// result is dropped, so a slow pass cannot overwrite a newer one.
-    pub stale_findings_generation: u64,
-    pub stale_findings_tx: crossbeam_channel::Sender<StaleFindingsRequest>,
+    pub background_findings_generation: u64,
+    pub background_findings_tx: crossbeam_channel::Sender<BackgroundFindingsRequest>,
+    /// Cloned into each findings request for the worker, and used directly by
+    /// the status picker's transitions. `--no-hooks` lands here.
+    pub hook_env: crate::engine::hooks::HookEnv,
     pub show_help: bool,
     pub help_scroll: u16,
     /// Maximum legal `help_scroll` for the current help content + viewport,
@@ -123,6 +130,12 @@ pub struct App {
     pub available_statuses: Vec<String>,
     pub type_icons: HashMap<String, String>,
     pub type_plurals: HashMap<String, String>,
+    /// Declared part stems in template order, per type whose template is a
+    /// directory (RFC-074), keyed by type name. Refreshed in `apply_config`
+    /// from the real config -- never from `settings_buffer`, which can hold
+    /// unsaved edits -- so `build_doc_tree`'s bundle rows (STORY-294) always
+    /// reflect what is on disk, not a pending settings edit.
+    pub bundle_part_order: HashMap<String, Vec<String>>,
     pub expanded_parents: HashSet<PathBuf>,
     pub wrap_mode: bool,
     pub doc_tree: Vec<DocListNode>,
@@ -251,7 +264,7 @@ Key navigation fields:
 - `scroll_offset` controls the vertical scroll position in both the preview pane and fullscreen view.
 - `expanded_parents: HashSet<PathBuf>` tracks which parent documents have been expanded in the tree.
 
-**src/tui/state/app.rs** @ `a6983d9` (SCROLL_PADDING)
+**src/tui/state/app.rs** @ `ad44f28` (SCROLL_PADDING)
 ```rust
 pub const SCROLL_PADDING: usize = 2;
 ```
@@ -260,7 +273,7 @@ Viewport adjustment uses a constant `SCROLL_PADDING` of 2 lines. When the select
 
 ## ViewMode and Mode Cycling
 
-**src/tui/state/app.rs** @ `a6983d9` (ViewMode)
+**src/tui/state/app.rs** @ `ad44f28` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -278,7 +291,7 @@ Mode transitions carry side effects. When entering `Graph` mode, `rebuild_graph`
 
 ## Key Dispatch Priority Chain
 
-**src/tui/views/keys.rs** @ `a6983d9` (handle_key)
+**src/tui/views/keys.rs** @ `ad44f28` (handle_key)
 ```rust
 pub fn handle_key(
         &mut self,
@@ -367,9 +380,15 @@ Within normal mode, `handle_normal_key` dispatches to mode-specific handlers for
 
 ## Document Tree Construction
 
-**src/tui/state/app.rs** @ `a6983d9` (DocListNode)
+**src/tui/state/app.rs** @ `ad44f28` (DocListNode)
 ```rust
 pub struct DocListNode {
+    /// The row's own file path: the document's path for `Doc`, the part's
+    /// file path for `Part`, and a synthetic (non-existent) path for
+    /// `MissingPart` -- stable and unique for row identity, but never read
+    /// from disk. Use [`DocListNode::doc_path`] to resolve to the document
+    /// this row belongs to, for anything keyed off "the selected document"
+    /// (status, relations, delete, etc.) rather than the row itself.
     pub path: PathBuf,
     pub id: String,
     pub title: String,
@@ -379,10 +398,11 @@ pub struct DocListNode {
     pub is_parent: bool,
     pub is_virtual: bool,
     pub has_duplicate_id: bool,
+    pub kind: DocRowKind,
 }
 ```
 
-**src/tui/state/app.rs** @ `a6983d9` (build_doc_tree)
+**src/tui/state/app.rs** @ `ad44f28` (build_doc_tree)
 ```rust
 pub fn build_doc_tree(&mut self) {
         let docs = self.store.list(&Filter {
@@ -401,6 +421,12 @@ pub fn build_doc_tree(&mut self) {
             }
         }
 
+        let declared_parts = self
+            .bundle_part_order
+            .get(self.current_type().as_str())
+            .cloned()
+            .unwrap_or_default();
+
         let mut tree = Vec::new();
 
         for doc in &sorted {
@@ -409,7 +435,8 @@ pub fn build_doc_tree(&mut self) {
             }
 
             let children = self.store.children_of(&doc.path);
-            let is_parent = !children.is_empty();
+            let part_rows = crate::engine::template::part_rows(&declared_parts, &doc.parts);
+            let is_parent = !children.is_empty() || !part_rows.is_empty();
             let has_duplicate_id = id_counts.get(&doc.id).copied().unwrap_or(0) > 1;
 
             tree.push(DocListNode {
@@ -422,28 +449,78 @@ pub fn build_doc_tree(&mut self) {
                 is_parent,
                 is_virtual: doc.virtual_doc,
                 has_duplicate_id,
+                kind: DocRowKind::Doc,
             });
 
-            if is_parent && self.is_expanded(&doc.path) {
-                let mut child_docs: Vec<&DocMeta> = children
-                    .iter()
-                    .filter_map(|cp| self.store.get(cp))
-                    .collect();
-                child_docs.sort_by(|a, b| DocMeta::sort_by_date(a, b));
+            if !is_parent || !self.is_expanded(&doc.path) {
+                continue;
+            }
 
-                for child in child_docs {
-                    tree.push(DocListNode {
-                        path: child.path.clone(),
-                        id: child.id.clone(),
-                        title: child.title.clone(),
-                        doc_type: child.doc_type.clone(),
-                        status: child.status.clone(),
-                        depth: 1,
-                        is_parent: false,
-                        is_virtual: child.virtual_doc,
-                        has_duplicate_id: false,
-                    });
-                }
+            let mut child_docs: Vec<&DocMeta> = children
+                .iter()
+                .filter_map(|cp| self.store.get(cp))
+                .collect();
+            child_docs.sort_by(|a, b| DocMeta::sort_by_date(a, b));
+
+            for child in child_docs {
+                tree.push(DocListNode {
+                    path: child.path.clone(),
+                    id: child.id.clone(),
+                    title: child.title.clone(),
+                    doc_type: child.doc_type.clone(),
+                    status: child.status.clone(),
+                    depth: 1,
+                    is_parent: false,
+                    is_virtual: child.virtual_doc,
+                    has_duplicate_id: false,
+                    kind: DocRowKind::Doc,
+                });
+            }
+
+            // STORY-294 AC1: one depth-1 row per part, in `show --parts`
+            // order, after the child docs.
+            for row in part_rows {
+                let (kind, title, row_path) = match row {
+                    crate::engine::template::PartRow::Present(part) => (
+                        DocRowKind::Part {
+                            parent: doc.path.clone(),
+                            name: part.name.clone(),
+                        },
+                        part.name,
+                        part.path,
+                    ),
+                    crate::engine::template::PartRow::Missing(name) => {
+                        // No file backs a missing part; a synthetic path
+                        // under the bundle's own folder keeps the row's
+                        // identity unique and stable without ever being
+                        // read from disk.
+                        let synthetic_path = doc
+                            .path
+                            .parent()
+                            .map(|dir| dir.join(format!("{name}.md")))
+                            .unwrap_or_else(|| doc.path.clone());
+                        (
+                            DocRowKind::MissingPart {
+                                parent: doc.path.clone(),
+                                name: name.clone(),
+                            },
+                            name,
+                            synthetic_path,
+                        )
+                    }
+                };
+                tree.push(DocListNode {
+                    path: row_path,
+                    id: String::new(),
+                    title,
+                    doc_type: doc.doc_type.clone(),
+                    status: doc.status.clone(),
+                    depth: 1,
+                    is_parent: false,
+                    is_virtual: false,
+                    has_duplicate_id: false,
+                    kind,
+                });
             }
         }
 
@@ -463,7 +540,7 @@ In Types mode, navigation follows a flat two-axis model. `h`/`l` (or arrow keys)
 
 ## Scroll Management
 
-**src/tui/state/app.rs** @ `a6983d9` (adjust_viewport)
+**src/tui/state/app.rs** @ `ad44f28` (adjust_viewport)
 ```rust
 pub fn adjust_viewport(&mut self, doc_count: usize) {
         self.doc_list_offset = clamp_viewport_offset(
@@ -511,4 +588,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>

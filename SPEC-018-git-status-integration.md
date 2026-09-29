@@ -13,7 +13,7 @@ The TUI displays a single-character gutter column at the left edge of every docu
 
 ## Status Classification
 
-**src/engine/git_status.rs** @ `a6983d9` (GitFileStatus)
+**src/engine/git_status.rs** @ `ad44f28` (GitFileStatus)
 ```rust
 pub enum GitFileStatus {
     New,
@@ -23,7 +23,7 @@ pub enum GitFileStatus {
 
 The `GitFileStatus` enum has two variants: `New` and `Modified`. There is no `Deleted` variant because deleted files do not appear in the document store and therefore have no row to annotate.
 
-**src/engine/git_status.rs** @ `a6983d9` (parse_porcelain_line)
+**src/engine/git_status.rs** @ `ad44f28` (parse_porcelain_line)
 ```rust
 pub fn parse_porcelain_line(line: &str) -> Option<(PathBuf, GitFileStatus)> {
     if line.len() < 4 {
@@ -60,7 +60,7 @@ Renamed files use `rsplit_once(" -> ")` to extract the destination path. If the 
 
 ## Querying Git Status
 
-**src/engine/git_status.rs** @ `a6983d9` (query_git_status)
+**src/engine/git_status.rs** @ `ad44f28` (query_git_status)
 ```rust
 pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStatus>> {
     let output = Command::new("git")
@@ -90,7 +90,7 @@ pub fn query_git_status(repo_root: &Path) -> Option<HashMap<PathBuf, GitFileStat
 
 ## Cache
 
-**src/engine/git_status.rs** @ `a6983d9` (GitStatusCache)
+**src/engine/git_status.rs** @ `ad44f28` (GitStatusCache)
 ```rust
 pub struct GitStatusCache {
     statuses: Option<HashMap<PathBuf, GitFileStatus>>,
@@ -107,7 +107,7 @@ The cache follows an invalidate-then-refresh lifecycle. `invalidate()` sets the 
 
 ## Cache Wiring
 
-**src/tui/state/app.rs** @ `a6983d9` (App)
+**src/tui/state/app.rs** @ `ad44f28` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -172,11 +172,18 @@ pub struct App {
     /// [`App::fold_validation`] the way the gh fetch warnings beside them are.
     /// Unlike `staleness`, this one is a cache: it holds the previous answer
     /// while the next is being computed, so the panel does not flicker.
-    pub stale_findings: crate::engine::validation::ValidationResult,
+    pub background_findings: crate::engine::validation::ValidationResult,
+    /// The `validate` hooks' findings from the last worker pass. The quick
+    /// refresh folds these in and touches no hook, so the render path does no
+    /// hook I/O (STORY-295 AC6).
+    pub hook_findings: crate::engine::validation::ValidationResult,
     /// Monotonic id stamped onto each dispatched findings pass; an older
     /// result is dropped, so a slow pass cannot overwrite a newer one.
-    pub stale_findings_generation: u64,
-    pub stale_findings_tx: crossbeam_channel::Sender<StaleFindingsRequest>,
+    pub background_findings_generation: u64,
+    pub background_findings_tx: crossbeam_channel::Sender<BackgroundFindingsRequest>,
+    /// Cloned into each findings request for the worker, and used directly by
+    /// the status picker's transitions. `--no-hooks` lands here.
+    pub hook_env: crate::engine::hooks::HookEnv,
     pub show_help: bool,
     pub help_scroll: u16,
     /// Maximum legal `help_scroll` for the current help content + viewport,
@@ -211,6 +218,12 @@ pub struct App {
     pub available_statuses: Vec<String>,
     pub type_icons: HashMap<String, String>,
     pub type_plurals: HashMap<String, String>,
+    /// Declared part stems in template order, per type whose template is a
+    /// directory (RFC-074), keyed by type name. Refreshed in `apply_config`
+    /// from the real config -- never from `settings_buffer`, which can hold
+    /// unsaved edits -- so `build_doc_tree`'s bundle rows (STORY-294) always
+    /// reflect what is on disk, not a pending settings edit.
+    pub bundle_part_order: HashMap<String, Vec<String>>,
     pub expanded_parents: HashSet<PathBuf>,
     pub wrap_mode: bool,
     pub doc_tree: Vec<DocListNode>,
@@ -332,7 +345,7 @@ pub struct App {
 
 The `App` struct owns a `git_status_cache: GitStatusCache` field, constructed with `GitStatusCache::new(store.root())` during `App::new`.
 
-**src/tui/infra/event_loop.rs** @ `a6983d9` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `ad44f28` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -368,7 +381,16 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
                         // absolute path as the cache/store key.
                         let key = path.strip_prefix(root).unwrap_or(path);
                         let _ = app.store.reload_file(root, key, &*app.fs);
-                        app.invalidate_expansion(key);
+                        // The concatenated preview lives under the index's own
+                        // path (STORY-291 AC6/AC8); a part's own path also
+                        // caches its standalone preview now that a part row
+                        // can be selected on its own (STORY-294 AC3) -- both
+                        // need invalidating on a change to either file.
+                        let cache_key = app.store.bundle_root(key);
+                        app.invalidate_expansion(&cache_key);
+                        if cache_key != key {
+                            app.invalidate_expansion(key);
+                        }
                     } else {
                         has_non_md = true;
                         // The root `.lazyspec.toml` (or the extended project's,
@@ -472,8 +494,12 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
         } => {
             app.apply_staleness(generation, staleness);
         }
-        AppEvent::StaleFindingsComputed { generation, result } => {
-            app.apply_stale_findings(generation, result, config);
+        AppEvent::BackgroundFindingsComputed {
+            generation,
+            result,
+            hook_findings,
+        } => {
+            app.apply_background_findings(generation, result, hook_findings, config);
         }
         AppEvent::CreateStarted => {}
         AppEvent::CreateProgress { message, state } => {
@@ -534,7 +560,7 @@ fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config
 
 Cache invalidation happens in the event loop. When a `FileChange` event completes processing (after store reload and validation refresh), `git_status_cache.invalidate()` is called. The same invalidation occurs after a successful `CreateComplete` event. This means the cache becomes stale after any document is created or modified on disk.
 
-**src/tui/views.rs** @ `a6983d9` (draw)
+**src/tui/views.rs** @ `ad44f28` (draw)
 ```rust
 pub fn draw(f: &mut Frame, app: &mut App, config: &Config) {
     app.git_status_cache.refresh();
@@ -776,7 +802,7 @@ The `draw` function calls `git_status_cache.refresh()` at the top of every rende
 
 ## Gutter Rendering -- Document Tree
 
-**src/tui/views/panels.rs** @ `a6983d9` (doc_table_widths)
+**src/tui/views/panels.rs** @ `ad44f28` (doc_table_widths)
 ```rust
 fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
     let inner = area_width.saturating_sub(2);
@@ -811,7 +837,7 @@ fn doc_table_widths(area_width: u16, columns: &[String]) -> Vec<Constraint> {
 
 The document table layout includes a 1-character gutter column as the first element (`Constraint::Length(1)`), followed by the tree-indent, ID, title, status, and tags columns.
 
-**src/tui/views/panels.rs** @ `a6983d9` (doc_row_for_node)
+**src/tui/views/panels.rs** @ `ad44f28` (doc_row_for_node)
 ```rust
 fn doc_row_for_node(
     app: &App,
@@ -846,6 +872,21 @@ fn doc_row_for_node(
     ));
 
     let gutter_cell = git_gutter_cell(app, &node.path);
+
+    // A part row does not go through the doc-cell machinery below, which
+    // reads off `app.store.get(&node.path)` and would find nothing for a
+    // part (or, worse, something unrelated for a missing row's synthetic
+    // path).
+    if let DocRowKind::Part { name, .. } | DocRowKind::MissingPart { name, .. } = &node.kind {
+        let missing = matches!(node.kind, DocRowKind::MissingPart { .. });
+        let mut cells = vec![gutter_cell, tree_cell];
+        cells.extend(bundle_part_row_cells(
+            name,
+            missing,
+            &config.ui.table.columns,
+        ));
+        return Row::new(cells).style(bundle_part_row_style());
+    }
 
     let doc = app.store.get(&node.path);
     let tags = doc.map(|doc| doc.tags.clone()).unwrap_or_default();
@@ -930,7 +971,7 @@ Each row looks up `node.path` in `git_status_cache.get()`. `GitFileStatus::New` 
 
 ## Gutter Rendering -- Search Overlay
 
-**src/tui/views/overlays.rs** @ `a6983d9` (draw_search_overlay)
+**src/tui/views/overlays.rs** @ `ad44f28` (draw_search_overlay)
 ```rust
 pub fn draw_search_overlay(f: &mut Frame, app: &App, colors: &StatusPalette) {
     let area = f.area();
@@ -1079,4 +1120,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-018-git-status-integration.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-018-git-status-integration.md) · mirror, do not edit here</sub>

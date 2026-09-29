@@ -36,4 +36,4 @@ Standalone: no dependency on the other three RFCs. Smallest blast radius.
 
 ---
 
-<sub>Source: [docs/rfcs/RFC-045-external-markdown-viewer.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-045-external-markdown-viewer.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-045-external-markdown-viewer.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-045-external-markdown-viewer.md) · mirror, do not edit here</sub>

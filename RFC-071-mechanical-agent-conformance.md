@@ -231,6 +231,7 @@ No new engine surface for the hooks. They compose `config --json`, `why --json` 
 
 - 🟣 [[ADR-036|ADR-036-structural-create-gate-supersedes-adr-033]] Structural create gate supersedes ADR-033
 - 🟢 [[RFC-072|RFC-072-external-git-repo-support]] External git repo support
+- 🔵 [[RFC-075|RFC-075-user-defined-hooks-external-commands-on-lazyspec-events]] User-defined hooks: external commands on lazyspec events
 
 <details><summary>Graph</summary>
 
@@ -239,6 +240,7 @@ graph LR
   ADR_036["ADR-036 Structural create gate supersedes ADR-033"]
   RFC_071["RFC-071 Mechanical agent conformance"]
   RFC_072["RFC-072 External git repo support"]
+  RFC_075["RFC-075 User-defined hooks: external commands on lazyspec events"]
   STORY_285["STORY-285 Route agent edits through the CLI and inject their specs"]
   STORY_286["STORY-286 Ask next what to do with a document"]
   STORY_287["STORY-287 See findings for the document I just changed"]
@@ -246,6 +248,7 @@ graph LR
   STORY_289["STORY-289 Require a parent when creating a document that needs one"]
   ADR_036 -->|related-to| RFC_071
   RFC_072 -->|related-to| RFC_071
+  RFC_075 -->|related-to| RFC_071
   STORY_285 -->|implements| RFC_071
   STORY_286 -->|implements| RFC_071
   STORY_287 -->|implements| RFC_071
@@ -256,4 +259,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-071-mechanical-agent-conformance.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-071-mechanical-agent-conformance.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-071-mechanical-agent-conformance.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-071-mechanical-agent-conformance.md) · mirror, do not edit here</sub>

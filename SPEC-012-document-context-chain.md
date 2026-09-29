@@ -23,7 +23,7 @@ The backward ancestor set is a list of `ContextNode` entries, each carrying its 
 
 `resolve_chain` accepts a `Store` and a shorthand ID string. It first calls `resolve_shorthand` to locate the target document, mapping `ResolveError` variants into `anyhow` errors. For `NotFound`, the message is `"document not found: {id}"`. For `Ambiguous`, the message lists all matching paths and prompts the user to specify the full path.
 
-**src/engine/store.rs** @ `a6983d9` (resolve_shorthand)
+**src/engine/store.rs** @ `ad44f28` (resolve_shorthand)
 ```rust
 pub fn resolve_shorthand(&self, id: &str) -> Result<&DocMeta, ResolveError> {
         let Some((parent_id, child_stem)) = id.split_once('/') else {
@@ -90,7 +90,7 @@ The `target` field is an explicit reference to the originally-requested document
 
 After building the backward node set, `resolve_chain` collects forward context: documents that implement the target. It queries `Store.reverse_links` for the target's path, filters to entries where the relation type is `Implements`, and resolves each source path through the store. Only direct implementors of the target are included; the traversal does not recurse transitively.
 
-**src/engine/store.rs** @ `a6983d9` (Store)
+**src/engine/store.rs** @ `ad44f28` (Store)
 ```rust
 pub struct Store {
     pub(crate) root: PathBuf,
@@ -135,14 +135,14 @@ Documents already present among the context nodes are excluded from related reco
 
 With the default `depth == 1` this reduces exactly to the prior behaviour — the direct `related-to` neighbours of the context documents, each at distance 1 — so the default is backward compatible. Every related entry carries three tags alongside its frontmatter: `relation` (always `"related-to"`), `distance` (the shortest hop count), and `via` (the path of the document it was reached through). See [JSON Output](#json-output) for the serialized shape.
 
-**src/engine/document.rs** @ `a6983d9` (RelationType)
+**src/engine/document.rs** @ `ad44f28` (RelationType)
 ```rust
 pub struct RelationType(String);
 ```
 
 ## Human Output
 
-**src/cli/context.rs** @ `a6983d9` (run_human)
+**src/cli/context.rs** @ `ad44f28` (run_human)
 ```rust
 pub fn run_human(store: &Store, id: &str, depth: usize) -> Result<String> {
     let mut resolved = resolve_chain(store, id, depth)?;
@@ -219,7 +219,7 @@ pub fn run_human(store: &Store, id: &str, depth: usize) -> Result<String> {
 
 `run_human` chooses one of two render modes based on the graph shape. When every node has at most one in-graph parent the lineage is linear and `render_stack` draws the existing vertical stack of mini-cards, backward compatible with the previous output. When some node has more than one parent the lineage is a DAG and `render_tree` draws an indented tree instead.
 
-**src/cli/context.rs** @ `a6983d9` (render_stack)
+**src/cli/context.rs** @ `ad44f28` (render_stack)
 ```rust
 fn render_stack(
     resolved: &ResolvedContext,
@@ -240,7 +240,7 @@ fn render_stack(
 }
 ```
 
-**src/cli/context.rs** @ `a6983d9` (render_tree)
+**src/cli/context.rs** @ `ad44f28` (render_tree)
 ```rust
 fn render_tree(
     resolved: &ResolvedContext,
@@ -299,7 +299,7 @@ fn render_tree(
 
 Each node is rendered by `mini_card`, which draws a bordered box containing the document title and a line with the uppercased shorthand ID, lowercase doc type, and status in brackets. When `colors_enabled()` returns true, the box uses Unicode box-drawing characters and the status receives colour styling via `styled_status`. When colours are disabled, the box falls back to ASCII (`+`, `-`, `|`).
 
-**src/cli/context.rs** @ `a6983d9` (mini_card)
+**src/cli/context.rs** @ `ad44f28` (mini_card)
 ```rust
 fn mini_card(colors: &StatusColors, doc: &DocMeta, marker: bool) -> String {
     let title = &doc.title;
@@ -353,7 +353,7 @@ The target document's mini-card receives a single `"<- you are here"` marker app
 
 In the linear stack, `chain_connector` separates cards with a vertical pipe character, and below each card the forward children are listed via `push_card_children` — indented lines with tree connectors (`├─` / `└─`) showing each child's shorthand, title, and status.
 
-**src/cli/context.rs** @ `a6983d9` (chain_connector)
+**src/cli/context.rs** @ `ad44f28` (chain_connector)
 ```rust
 fn chain_connector() -> String {
     if colors_enabled() {
@@ -364,7 +364,7 @@ fn chain_connector() -> String {
 }
 ```
 
-**src/cli/context.rs** @ `a6983d9` (push_card_children)
+**src/cli/context.rs** @ `ad44f28` (push_card_children)
 ```rust
 fn push_card_children(
     store: &Store,
@@ -407,7 +407,7 @@ Related records appear after a blank line and a `"--- related ---"` separator (o
 
 ## JSON Output
 
-**src/cli/context.rs** @ `a6983d9` (run_json)
+**src/cli/context.rs** @ `ad44f28` (run_json)
 ```rust
 pub fn run_json(store: &Store, id: &str, depth: usize) -> Result<String> {
     let mut resolved = resolve_chain(store, id, depth)?;
@@ -484,7 +484,7 @@ A `related` entry therefore looks like:
 
 and a `forward` entry carries the same three keys with `"relation": "implements"`, `"distance": 1`, and `via` set to the target's path. (Frontmatter fields above are abbreviated; the real object also carries `author`, `date`, `tags`, `related`, and family information.)
 
-**src/cli/json.rs** @ `a6983d9` (doc_to_json_with_family)
+**src/cli/json.rs** @ `ad44f28` (doc_to_json_with_family)
 ```rust
 pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
     let mut json = doc_to_json(doc);
@@ -557,4 +557,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-012-document-context-chain.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-012-document-context-chain.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-012-document-context-chain.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-012-document-context-chain.md) · mirror, do not edit here</sub>

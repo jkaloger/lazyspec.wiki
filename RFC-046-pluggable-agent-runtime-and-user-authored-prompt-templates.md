@@ -53,7 +53,7 @@ child: Child,
 
 `ClaudeP` runs `claude -p <prompt> --session-id <id>` with stdio discarded, passing `--allowedTools` when `allowed_tools` is `Some`. The current spawn logic in > [unresolved: src/tui/agent.rs#AgentSpawner] refactors onto this trait: `AgentSpawner` becomes the lifecycle/record owner (history, poll, status) and delegates process creation to an injected `AgentRunner`. The hardcoded `Command::new("claude")` call moves into `ClaudeP`.
 
-**Interactive.** Interactive hands over the terminal: the agent runs in the foreground attached to the inherited stdio, blocking until it exits, exactly as the `e` editor command does today (**src/tui/infra/event_loop.rs** @ `a6983d9` (run_editor)
+**Interactive.** Interactive hands over the terminal: the agent runs in the foreground attached to the inherited stdio, blocking until it exits, exactly as the `e` editor command does today (**src/tui/infra/event_loop.rs** @ `ad44f28` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -125,7 +125,7 @@ Render context:
 
 - `document`: the selected document, exposing `id`, `title`, `type`, `body`, `status`, `path`.
 - `child_types`: the list of child type names for `document.type`, derived from the parent-child rules already in config. This is what lets a user author a "create children" prompt without the engine hardcoding one: the template decides how to use `child_types`.
-- `context`: the selected document's resolved lineage, so a template can carry parent RFCs, Stories, and ADRs into the prompt as constraints (e.g. "refine this iteration against the RFC it implements"). It exposes `context.ancestors` (the `implements` chain, nearest parent first) and `context.related` (adjacent `related-to` documents). Each entry exposes the same `document.*` fields, so a template iterates `{% for node in context.ancestors %}{{ node.type }} {{ node.id }}: {{ node.body }}{% endfor %}`. Sourced from the existing **src/engine/context.rs** @ `a6983d9` (resolve_chain)
+- `context`: the selected document's resolved lineage, so a template can carry parent RFCs, Stories, and ADRs into the prompt as constraints (e.g. "refine this iteration against the RFC it implements"). It exposes `context.ancestors` (the `implements` chain, nearest parent first) and `context.related` (adjacent `related-to` documents). Each entry exposes the same `document.*` fields, so a template iterates `{% for node in context.ancestors %}{{ node.type }} {{ node.id }}: {{ node.body }}{% endfor %}`. Sourced from the existing **src/engine/context.rs** @ `ad44f28` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -246,7 +246,7 @@ The engine owns loading, frontmatter parsing, and rendering. The result is a ful
 
 ### Per-type opt-in
 
-**src/engine/config.rs** @ `a6983d9` (TypeDef)
+**src/engine/config.rs** @ `ad44f28` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -407,7 +407,7 @@ If the document's type has no resolved templates, the dialog offers only Custom 
 - @draft AgentContext / @draft AgentHandle -- inputs and headless handle for a spawned agent.
 - @draft AgentPrompt / @draft RunMode -- parsed template (frontmatter + minijinja body), `mode` selecting headless vs interactive.
 - @draft AgentsConfig -- the `[agents]` block; `interactive` is the optional shell command for terminal handover.
-- **src/engine/config.rs** @ `a6983d9` (TypeDef)
+- **src/engine/config.rs** @ `ad44f28` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -535,7 +535,7 @@ pub struct TypeDef {
     pub clickup_custom_field_map: Option<HashMap<String, String>>,
 }
 ``` -- gains `agents: Vec<String>`.
-- **src/engine/context.rs** @ `a6983d9` (resolve_chain)
+- **src/engine/context.rs** @ `ad44f28` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -655,7 +655,7 @@ pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<Res
 
 1. **AgentRunner trait + ClaudeP impl.** Introduce the `AgentRunner` trait (`spawn` headless) and `AgentContext` / `AgentHandle` in the engine. Implement `ClaudeP` running `claude -p`. Refactor > [unresolved: src/tui/agent.rs#AgentSpawner] so it owns records/polling and delegates spawning to an injected `AgentRunner`. No behaviour change to the existing actions yet; this is the seam.
 
-2. **Prompt template load + render.** `.lazyspec/agents/*.md` discovery, frontmatter parse (`name`, `description`, optional `mode`, optional `allowed_tools`), minijinja strict-undefined render with `document.*`, `child_types`, and `context` (resolved lineage from **src/engine/context.rs** @ `a6983d9` (resolve_chain)
+2. **Prompt template load + render.** `.lazyspec/agents/*.md` discovery, frontmatter parse (`name`, `description`, optional `mode`, optional `allowed_tools`), minijinja strict-undefined render with `document.*`, `child_types`, and `context` (resolved lineage from **src/engine/context.rs** @ `ad44f28` (resolve_chain)
 ```rust
 pub fn resolve_chain<'a>(store: &'a Store, id: &str, depth: usize) -> Result<ResolvedContext<'a>> {
     let doc = store
@@ -842,4 +842,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-046-pluggable-agent-runtime-and-user-authored-prompt-templates.md) · mirror, do not edit here</sub>

@@ -234,7 +234,7 @@ The `@ref` directive supports several forms. Pinned refs use git blob hashes rat
 
 | Form                           | Targets                     | Drift detection                 | Example                                             |
 | ------------------------------ | --------------------------- | ------------------------------- | --------------------------------------------------- |
-| `> [unresolved: path#symbol]@{blob:hash}` | A named symbol, pinned      | Blob hash comparison            | `**src/engine/document.rs** @ `a6983d9` (DocMeta)
+| `> [unresolved: path#symbol]@{blob:hash}` | A named symbol, pinned      | Blob hash comparison            | `**src/engine/document.rs** @ `ad44f28` (DocMeta)
 ```rust
 pub struct DocMeta {
     pub path: PathBuf,
@@ -263,9 +263,17 @@ pub struct DocMeta {
     /// attributes carry a coerced [`AttrValue`]; undeclared keys are preserved as
     /// [`AttrValue::Raw`].
     pub attributes: BTreeMap<String, AttrValue>,
+    /// Parts of this document (RFC-074): frontmatter-less `.md` files in the
+    /// same folder as an `index.md`, in template-declared order then extra
+    /// parts alphabetically. Empty for a document that is not a bundle.
+    pub parts: Vec<Part>,
+    /// Sidecar files of this document (RFC-074): non-`.md` files in the same
+    /// folder as an `index.md`, copied from the template on create and never
+    /// parsed. Empty for a document that is not a bundle.
+    pub sidecars: Vec<PathBuf>,
 }
 ```` |
-| `> [unresolved: path]@{blob:hash}`        | An entire file, pinned      | Blob hash comparison            | `**.lazyspec.toml** @ `a6983d9`
+| `> [unresolved: path]@{blob:hash}`        | An entire file, pinned      | Blob hash comparison            | `**.lazyspec.toml** @ `ad44f28`
 ```toml
 [coordination]
 remote = "origin"
@@ -533,7 +541,7 @@ normalize = false  # hash raw bytes, comments included
 > [!WARNING]
 > Blob hash stability depends on tree-sitter extraction consistency. If a tree-sitter grammar update changes how symbols are parsed (e.g. attribute node boundaries shift), all stored hashes for that language become stale, producing phantom drift across every spec. Mitigate this by pinning tree-sitter grammar versions in `Cargo.toml` and treating grammar bumps as certification-invalidating events that require a re-pinning pass (`lazyspec pin --all`). Normalization reduces (but does not eliminate) this risk, since minor grammar changes that only affect whitespace classification are absorbed.
 
-Whole-file blob hashing is sensitive to _any_ change in the file, including unrelated ones. If a spec pins `**.lazyspec.toml** @ `a6983d9`
+Whole-file blob hashing is sensitive to _any_ change in the file, including unrelated ones. If a spec pins `**.lazyspec.toml** @ `ad44f28`
 ```toml
 [coordination]
 remote = "origin"
@@ -1050,7 +1058,7 @@ The developer reads the audit findings and decides what to do. For conformance g
 
 Once an iteration lands (code merged, spec updated if needed), the spec is eligible for re-certification. The system does not auto-certify. The `/build` skill surfaces affected specs after completion and suggests running `/certify-spec`. The developer reviews the signals, confirms the spec accurately describes the current code, and runs `lazyspec certify`.
 
-**src/engine/document.rs** @ `a6983d9` (RelationType)
+**src/engine/document.rs** @ `ad44f28` (RelationType)
 ```rust
 pub struct RelationType(String);
 ```
@@ -1347,4 +1355,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-034-spec-certification-and-drift-detection.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-034-spec-certification-and-drift-detection.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-034-spec-certification-and-drift-detection.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-034-spec-certification-and-drift-detection.md) · mirror, do not edit here</sub>

@@ -156,4 +156,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-063-animated-spinner-and-mascot-system-for-cli-and-tui-loading-states.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-063-animated-spinner-and-mascot-system-for-cli-and-tui-loading-states.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-063-animated-spinner-and-mascot-system-for-cli-and-tui-loading-states.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-063-animated-spinner-and-mascot-system-for-cli-and-tui-loading-states.md) · mirror, do not edit here</sub>

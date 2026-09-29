@@ -101,7 +101,7 @@ Omitting the `[tui.statusbar]` section entirely uses the defaults above. Setting
 
 Invalid component names in config are silently ignored with a validation warning (consistent with how lazyspec handles other config issues).
 
-**src/engine/config.rs** @ `a6983d9` (Config)
+**src/engine/config.rs** @ `ad44f28` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -146,6 +146,10 @@ pub struct Config {
     /// bands step at. Serialized into `config --json` but parsed via `RawConfig`.
     #[serde(default, skip_deserializing)]
     pub staleness: StalenessConfig,
+    /// The `[[hooks]]` table (RFC-075): external commands bound to lazyspec
+    /// events. Serialized into `config --json` but parsed via `RawConfig`.
+    #[serde(default, skip_deserializing, skip_serializing_if = "Vec::is_empty")]
+    pub hooks: Vec<HookDef>,
     /// The extended location this config resolved from, when its
     /// `.lazyspec.toml` declared only `extends` (STORY-284). `None` for a
     /// config that declares its own `[[types]]`. Skipped on both directions:
@@ -216,4 +220,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-022-tui-status-bar.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-022-tui-status-bar.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-022-tui-status-bar.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-022-tui-status-bar.md) · mirror, do not edit here</sub>

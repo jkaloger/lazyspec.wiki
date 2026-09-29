@@ -1,6 +1,6 @@
 # Iterations
 
-Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -428,6 +428,8 @@ Generated mirror of the documents in this repository at [a6983d9](https://github
 - 🟢 [[ITERATION-444|ITERATION-444-refresh-the-config-clone-on-fetch]] Refresh the config clone on fetch
 - 🟢 [[ITERATION-445|ITERATION-445-reload-the-tui-and-web-view-on-an-extended-config-edit]] Reload the TUI and web view on an extended config edit
 - 🟢 [[ITERATION-446|ITERATION-446-document-the-git-backend-and-extends]] Document the git backend and extends
+- 🟢 [[ITERATION-447|ITERATION-447-rfc-075-hooks-follow-ups]] RFC-075 hooks follow-ups
+- 🟢 [[ITERATION-448|ITERATION-448-rfc-075-review-work-fixes]] RFC-075 review-work fixes
 
 **⚫ rejected**
 

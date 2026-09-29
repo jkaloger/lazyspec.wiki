@@ -1,12 +1,12 @@
 # STORY-291 — Scaffold, read and write a bundled document
 
-🟡 `draft` · [[story|Stories]] · 2026-09-28 · Jack Kaloger · edited 2026-09-28
+🟢 `complete` · [[story|Stories]] · 2026-09-28 · Jack Kaloger · edited 2026-09-29
 
-> **Implements** [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs 🟡
+> **Implements** [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs 🔵
 >
-> **Blocks** [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part 🟡
+> **Blocks** [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part 🟢
 >
-> **Blocks** [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command 🟡
+> **Blocks** [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command 🟢
 
 ## Value
 
@@ -34,12 +34,12 @@ As a lazyspec user with a bundle-shaped workflow (OpenSpec, Kiro, Autobots), I r
 
 **Blocks**
 
-- 🟡 [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part
-- 🟡 [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command
+- 🟢 [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part
+- 🟢 [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command
 
 **Implements**
 
-- 🟡 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+- 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
 <details><summary>Graph</summary>
 
@@ -57,4 +57,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md) · mirror, do not edit here</sub>

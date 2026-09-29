@@ -202,7 +202,7 @@ default_allowed_tools = "Read,Edit,Bash,Glob,Grep"
 watch_poll_interval = "30s"
 ```
 
-**.lazyspec.toml** @ `a6983d9`
+**.lazyspec.toml** @ `ad44f28`
 ```toml
 [coordination]
 remote = "origin"
@@ -472,4 +472,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-036-agent-orchestration-daemon.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-036-agent-orchestration-daemon.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-036-agent-orchestration-daemon.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-036-agent-orchestration-daemon.md) · mirror, do not edit here</sub>

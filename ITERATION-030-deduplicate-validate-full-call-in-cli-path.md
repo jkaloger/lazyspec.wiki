@@ -32,4 +32,4 @@ Existing tests cover validation output. No new tests needed -- this is a pure re
 
 ---
 
-<sub>Source: [docs/iterations/ITERATION-030-deduplicate-validate-full-call-in-cli-path.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/iterations/ITERATION-030-deduplicate-validate-full-call-in-cli-path.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-030-deduplicate-validate-full-call-in-cli-path.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-030-deduplicate-validate-full-call-in-cli-path.md) · mirror, do not edit here</sub>

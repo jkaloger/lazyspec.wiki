@@ -96,4 +96,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-324-github-milestone-issue-sync-emits-canonical-open-closed-lifecycle.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/iterations/ITERATION-324-github-milestone-issue-sync-emits-canonical-open-closed-lifecycle.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-324-github-milestone-issue-sync-emits-canonical-open-closed-lifecycle.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-324-github-milestone-issue-sync-emits-canonical-open-closed-lifecycle.md) · mirror, do not edit here</sub>

@@ -17,7 +17,7 @@ The TUI content rendering pipeline transforms document bodies into styled termin
 
 Markdown bodies pass through `extract_gfm_segments` before rendering. This function uses `pulldown-cmark` with GFM options enabled (tables, footnotes, strikethrough, task lists) and dispatches events to a set of extractors that implement the `GfmExtractor` trait.
 
-**src/tui/content/gfm/parse.rs** @ `a6983d9` (GfmExtractor)
+**src/tui/content/gfm/parse.rs** @ `ad44f28` (GfmExtractor)
 ```rust
 pub(super) trait GfmExtractor {
     fn try_start(&mut self, event: &Event, range: &std::ops::Range<usize>) -> bool;
@@ -28,7 +28,7 @@ pub(super) trait GfmExtractor {
 
 Three extractors run in priority order: `FootnoteExtractor`, `AdmonitionExtractor`, `TableExtractor`. Each watches the event stream for its start tag and accumulates content until the matching end tag. The `extract_gfm_segments` function iterates the `pulldown-cmark` offset iterator once, feeding each event to the first active extractor. When no extractor is active, it tries to start one. The result is a `Vec<GfmSegment>` where non-extracted byte ranges become `GfmSegment::Markdown` segments and extracted ranges become their respective typed variants.
 
-**src/tui/content/gfm.rs** @ `a6983d9` (GfmSegment)
+**src/tui/content/gfm.rs** @ `ad44f28` (GfmSegment)
 ```rust
 pub enum GfmSegment {
     Markdown(String),
@@ -42,7 +42,7 @@ Footnotes receive special handling: they are collected separately via `Extractor
 
 Rendering converts each `GfmSegment` into `Vec<Line>` via `render_gfm_segments`. Plain markdown segments delegate to `tui_markdown::from_str`. Tables render with column alignment (left, center, right), bold headers, and box-drawing separators. Admonitions display an uppercase label colored by kind (Note=blue, Warning=yellow, Tip=green, Important=magenta, Caution=red) followed by body lines prefixed with a colored `▌` gutter. Footnotes are collected across all segments and rendered at the bottom behind a horizontal rule.
 
-**src/tui/content/gfm/render.rs** @ `a6983d9` (render_gfm_segments)
+**src/tui/content/gfm/render.rs** @ `ad44f28` (render_gfm_segments)
 ```rust
 pub fn render_gfm_segments(segments: &[GfmSegment], max_width: u16) -> Vec<Line<'static>> {
     let mut lines: Vec<Line<'static>> = Vec::new();
@@ -90,7 +90,7 @@ pub fn render_gfm_segments(segments: &[GfmSegment], max_width: u16) -> Vec<Line<
 
 Fenced code blocks tagged `d2` or `mermaid` are identified by `extract_diagram_blocks`, which scans the body line-by-line. Blocks fenced with four or more backticks are skipped to avoid matching nested examples.
 
-**src/tui/content/diagram.rs** @ `a6983d9` (DiagramBlock)
+**src/tui/content/diagram.rs** @ `ad44f28` (DiagramBlock)
 ```rust
 pub struct DiagramBlock {
     pub language: DiagramLanguage,
@@ -101,7 +101,7 @@ pub struct DiagramBlock {
 
 Each detected block carries its `DiagramLanguage`, source text, and byte range within the document body. The `build_preview_segments` function splits the body into `PreviewSegment` variants: `Markdown` for text between diagrams, and `DiagramImage`, `DiagramText`, `DiagramLoading`, or `DiagramError` for diagram blocks depending on cache state and tool availability.
 
-**src/tui/content/diagram.rs** @ `a6983d9` (PreviewSegment)
+**src/tui/content/diagram.rs** @ `ad44f28` (PreviewSegment)
 ```rust
 pub enum PreviewSegment {
     Markdown(String),
@@ -114,7 +114,7 @@ pub enum PreviewSegment {
 
 Rendering is asynchronous. `request_diagram_render` checks `DiagramCache` first; if the source hash has no entry, it marks the hash as `Rendering` and spawns a background thread. That thread shells out to the `d2` CLI (at `--scale 2` for PNG mode) or produces ASCII text output when `ascii_diagrams` is true. Results arrive as `AppEvent::DiagramRendered` and are inserted into the in-memory cache.
 
-**src/tui/state/expansion.rs** @ `a6983d9` (request_diagram_render)
+**src/tui/state/expansion.rs** @ `ad44f28` (request_diagram_render)
 ```rust
 pub fn request_diagram_render(
         &mut self,
@@ -173,7 +173,7 @@ pub fn request_diagram_render(
 
 `DiagramCache` is a `HashMap<u64, DiagramCacheEntry>` keyed by content hash (`DefaultHasher` over the source string). The cache directory lives at `$TMPDIR/lazyspec-diagrams`. Cache invalidation is implicit: changed source text produces a different hash, so the old entry is never looked up again.
 
-**src/tui/content/diagram.rs** @ `a6983d9` (DiagramCache)
+**src/tui/content/diagram.rs** @ `ad44f28` (DiagramCache)
 ```rust
 pub struct DiagramCache {
     cache_dir: PathBuf,
@@ -187,24 +187,23 @@ When the CLI tool is missing or the terminal lacks image protocol support, `fall
 
 `request_expansion` runs `@ref` directive expansion on a background thread. It reads the document file, extracts the body, and checks whether the body contains any `> [unresolved: `] strings. If none exist, the raw body is sent back immediately with its hash.
 
-**src/tui/state/expansion.rs** @ `a6983d9` (request_expansion)
+**src/tui/state/expansion.rs** @ `ad44f28` (request_expansion)
 ```rust
 pub fn request_expansion(&mut self, tx: &crossbeam_channel::Sender<AppEvent>) {
-        let doc_path = match self.selected_doc_meta() {
-            Some(meta) => meta.path.clone(),
-            None => return,
+        let Some((cache_key, source)) = self.expansion_source() else {
+            return;
         };
 
-        if self.expanded_body_cache.contains_key(&doc_path)
-            && !self.expansion_stale.contains(&doc_path)
+        if self.expanded_body_cache.contains_key(&cache_key)
+            && !self.expansion_stale.contains(&cache_key)
         {
             return;
         }
 
-        if self.expansion_in_flight.as_ref() == Some(&doc_path) {
+        if self.expansion_in_flight.as_ref() == Some(&cache_key) {
             return;
         }
-        self.expansion_stale.remove(&doc_path);
+        self.expansion_stale.remove(&cache_key);
 
         if let Some(cancel) = &self.expansion_cancel {
             cancel.store(true, Ordering::Relaxed);
@@ -212,59 +211,101 @@ pub fn request_expansion(&mut self, tx: &crossbeam_channel::Sender<AppEvent>) {
 
         let cancel = Arc::new(AtomicBool::new(false));
         self.expansion_cancel = Some(cancel.clone());
-        self.expansion_in_flight = Some(doc_path.clone());
+        self.expansion_in_flight = Some(cache_key.clone());
 
         let root = self.store.root().to_path_buf();
         let tx = tx.clone();
         let disk_cache = self.disk_cache.clone();
-        std::thread::spawn(move || {
-            let full_path = root.join(&doc_path);
-            let content = match fs::read_to_string(&full_path) {
-                Ok(c) => c,
-                Err(_) => return,
-            };
-            let body = match DocMeta::extract_body(&content) {
-                Ok(b) => b,
-                Err(_) => return,
-            };
-
-            if !body.contains("@ref ") {
+        std::thread::spawn(move || match source {
+            ExpansionSource::Part { part_path } => {
+                // A part carries no frontmatter (RFC-074), so there is no
+                // body to extract -- the whole file, expanded, is the body.
+                let Ok(content) = fs::read_to_string(root.join(&part_path)) else {
+                    return;
+                };
+                let expander = RefExpander::new(root);
+                let body = expand_or_plain(&content, &expander, &cancel);
                 let body_hash = DiskCache::body_hash(&body);
                 let _ = tx.send(AppEvent::ExpansionResult {
-                    path: doc_path,
+                    path: cache_key,
                     body,
                     body_hash,
                 });
-                return;
             }
+            ExpansionSource::Doc { parts } => {
+                let doc_path = cache_key;
+                let full_path = root.join(&doc_path);
+                let content = match fs::read_to_string(&full_path) {
+                    Ok(c) => c,
+                    Err(_) => return,
+                };
+                let body = match DocMeta::extract_body(&content) {
+                    Ok(b) => b,
+                    Err(_) => return,
+                };
 
-            let body_hash = DiskCache::body_hash(&body);
-
-            if let Some(cached) = disk_cache.read(&doc_path, body_hash) {
-                let _ = tx.send(AppEvent::ExpansionResult {
-                    path: doc_path,
-                    body: cached,
-                    body_hash,
-                });
-                return;
-            }
-
-            let expander = RefExpander::new(root);
-            match expander.expand_cancellable(&body, &cancel) {
-                Ok(Some(expanded)) => {
+                // RFC-074 AC6: a bundle's parts are expanded the same way as
+                // the index body, then concatenated after it under a
+                // `## <name>` heading -- the same shape `show --parts`
+                // renders. Bypasses the disk cache below, which is keyed on
+                // the index body alone.
+                if !parts.is_empty() {
+                    let expander = RefExpander::new(root.clone());
+                    let mut full = expand_or_plain(&body, &expander, &cancel);
+                    for part in &parts {
+                        let Ok(part_content) = fs::read_to_string(root.join(&part.path)) else {
+                            continue;
+                        };
+                        let part_body = expand_or_plain(&part_content, &expander, &cancel);
+                        full.push_str(&format!("\n\n## {}\n\n{}", part.name, part_body));
+                    }
+                    let body_hash = DiskCache::body_hash(&full);
                     let _ = tx.send(AppEvent::ExpansionResult {
                         path: doc_path,
-                        body: expanded,
+                        body: full,
                         body_hash,
                     });
+                    return;
                 }
-                Ok(None) => {}
-                Err(_) => {
+
+                if !body.contains("@ref ") {
+                    let body_hash = DiskCache::body_hash(&body);
                     let _ = tx.send(AppEvent::ExpansionResult {
                         path: doc_path,
                         body,
                         body_hash,
                     });
+                    return;
+                }
+
+                let body_hash = DiskCache::body_hash(&body);
+
+                if let Some(cached) = disk_cache.read(&doc_path, body_hash) {
+                    let _ = tx.send(AppEvent::ExpansionResult {
+                        path: doc_path,
+                        body: cached,
+                        body_hash,
+                    });
+                    return;
+                }
+
+                let expander = RefExpander::new(root);
+                match expander.expand_cancellable(&body, &cancel) {
+                    Ok(Some(expanded)) => {
+                        let _ = tx.send(AppEvent::ExpansionResult {
+                            path: doc_path,
+                            body: expanded,
+                            body_hash,
+                        });
+                    }
+                    Ok(None) => {}
+                    Err(_) => {
+                        let _ = tx.send(AppEvent::ExpansionResult {
+                            path: doc_path,
+                            body,
+                            body_hash,
+                        });
+                    }
                 }
             }
         });
@@ -279,7 +320,7 @@ Expanded bodies are stored in `app.expanded_body_cache` keyed by document path. 
 
 The preview panel (`render_document_preview`) and fullscreen reader (`render_fullscreen_document`) both use a two-pass approach. The first pass calls `render_markdown_segment`, which iterates `PreviewSegment` variants and builds a flat `Vec<Line>`. For `DiagramImage` segments, it inserts blank placeholder lines sized to the image dimensions. The function returns a `SegmentLines` struct containing the lines, image segment metadata (hash, path, height), and the total wrapped height.
 
-**src/tui/views/panels.rs** @ `a6983d9` (render_markdown_segment)
+**src/tui/views/panels.rs** @ `ad44f28` (render_markdown_segment)
 ```rust
 fn render_markdown_segment(
     app: &mut App,
@@ -344,7 +385,7 @@ fn render_markdown_segment(
 
 The first pass output is rendered as a `Paragraph` widget with `Wrap { trim: false }`. The second pass, `render_diagram_overlays`, walks the segments again to compute y-offsets for each image and calls `render_image_overlay` to paint the actual image at the correct position. Images are decoded once via `image::open` and cached in `app.image_states` as `StatefulProtocol` instances for `ratatui-image`.
 
-**src/tui/views/panels.rs** @ `a6983d9` (render_image_overlay)
+**src/tui/views/panels.rs** @ `ad44f28` (render_image_overlay)
 ```rust
 fn render_image_overlay(
     f: &mut Frame,
@@ -376,7 +417,7 @@ Pressing Enter on a selected document opens the fullscreen reader. It renders a 
 
 Navigation uses vim-style keys: `j`/`k` for single-line scroll, `Ctrl-D`/`Ctrl-U` for half-page jumps (computed as `fullscreen_height / 2`), `g` to jump to top, `G` to jump to bottom. A vertical scrollbar appears when content exceeds the viewport, rendered via `ScrollbarState` with cyan thumb and dark gray track.
 
-**src/tui/views/panels.rs** @ `a6983d9` (render_fullscreen_document)
+**src/tui/views/panels.rs** @ `ad44f28` (render_fullscreen_document)
 ```rust
 pub fn render_fullscreen_document(f: &mut Frame, app: &mut App, colors: &StatusPalette) {
     let area = f.area();
@@ -390,6 +431,7 @@ pub fn render_fullscreen_document(f: &mut Frame, app: &mut App, colors: &StatusP
     let Some(doc) = app.selected_doc_meta() else {
         return;
     };
+    let node = app.doc_tree.get(app.selected_doc);
 
     let mut header_spans = vec![
         Span::styled(
@@ -415,13 +457,8 @@ pub fn render_fullscreen_document(f: &mut Frame, app: &mut App, colors: &StatusP
     let header = Line::from(header_spans);
     f.render_widget(Paragraph::new(header), layout[0]);
 
-    let body = app
-        .expanded_body_cache
-        .get(&doc.path)
-        .cloned()
-        .unwrap_or_default();
-
-    let expanding = app.expansion_in_flight.as_ref() == Some(&doc.path);
+    // STORY-294 AC3: same row-keyed body as the split-pane preview.
+    let (body, body_key, expanding) = resolve_preview_body(app, doc, node);
     let display_body = if expanding {
         format!("[expanding refs...]\n\n{}", body)
     } else {
@@ -434,7 +471,7 @@ pub fn render_fullscreen_document(f: &mut Frame, app: &mut App, colors: &StatusP
 
     let display_body_hash = crate::engine::cache::DiskCache::body_hash(&display_body);
     let fullscreen_blocks = match &app.diagram_blocks_cache {
-        Some((p, h, b)) if p == &doc.path && *h == display_body_hash => b.clone(),
+        Some((p, h, b)) if p == &body_key && *h == display_body_hash => b.clone(),
         _ => crate::tui::content::diagram::extract_diagram_blocks(&display_body),
     };
     let segments = crate::tui::content::diagram::build_preview_segments(
@@ -512,4 +549,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-017-tui-content-rendering.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-017-tui-content-rendering.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-017-tui-content-rendering.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-017-tui-content-rendering.md) · mirror, do not edit here</sub>

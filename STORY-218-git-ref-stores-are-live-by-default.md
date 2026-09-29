@@ -56,4 +56,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-218-git-ref-stores-are-live-by-default.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/stories/STORY-218-git-ref-stores-are-live-by-default.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-218-git-ref-stores-are-live-by-default.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-218-git-ref-stores-are-live-by-default.md) · mirror, do not edit here</sub>

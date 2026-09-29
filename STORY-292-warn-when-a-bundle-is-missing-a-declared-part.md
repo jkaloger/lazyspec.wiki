@@ -1,8 +1,8 @@
 # STORY-292 — Warn when a bundle is missing a declared part
 
-🟡 `draft` · [[story|Stories]] · 2026-09-28 · Jack Kaloger · edited 2026-09-28
+🟢 `complete` · [[story|Stories]] · 2026-09-28 · Jack Kaloger · edited 2026-09-29
 
-> **Implements** [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs 🟡
+> **Implements** [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs 🔵
 
 ## Value
 
@@ -26,11 +26,11 @@ Per-part severity (wrap `validate --json` in CI for a hard error). Flagging a pa
 
 **Blocked by**
 
-- 🟡 [[STORY-291|STORY-291-scaffold-read-and-write-a-bundled-document]] Scaffold, read and write a bundled document
+- 🟢 [[STORY-291|STORY-291-scaffold-read-and-write-a-bundled-document]] Scaffold, read and write a bundled document
 
 **Implements**
 
-- 🟡 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+- 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
 <details><summary>Graph</summary>
 
@@ -46,4 +46,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-292-warn-when-a-bundle-is-missing-a-declared-part.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/stories/STORY-292-warn-when-a-bundle-is-missing-a-declared-part.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-292-warn-when-a-bundle-is-missing-a-declared-part.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-292-warn-when-a-bundle-is-missing-a-declared-part.md) · mirror, do not edit here</sub>

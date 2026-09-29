@@ -1,11 +1,12 @@
 # Audits
 
-Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
 - 🟡 [[AUDIT-016|AUDIT-016-distributed-lease-protocol-safety-review]] Distributed lease protocol safety review
 - 🟡 [[AUDIT-018|AUDIT-018-codebase-health-high-priority-solvable-issues-2026-07-16]] Codebase health: high-priority solvable issues (2026-07-16)
+- 🟡 [[AUDIT-020|AUDIT-020-rfc-074-chunk-review-follow-ups]] RFC-074 chunk review follow-ups
 
 **🟢 accepted**
 

@@ -27,7 +27,7 @@ The primitive is deliberately larger than its consumer. Marking documents is use
 
 ### Selection primitive
 
-**src/tui/state/app.rs** @ `a6983d9` (App)
+**src/tui/state/app.rs** @ `ad44f28` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -92,11 +92,18 @@ pub struct App {
     /// [`App::fold_validation`] the way the gh fetch warnings beside them are.
     /// Unlike `staleness`, this one is a cache: it holds the previous answer
     /// while the next is being computed, so the panel does not flicker.
-    pub stale_findings: crate::engine::validation::ValidationResult,
+    pub background_findings: crate::engine::validation::ValidationResult,
+    /// The `validate` hooks' findings from the last worker pass. The quick
+    /// refresh folds these in and touches no hook, so the render path does no
+    /// hook I/O (STORY-295 AC6).
+    pub hook_findings: crate::engine::validation::ValidationResult,
     /// Monotonic id stamped onto each dispatched findings pass; an older
     /// result is dropped, so a slow pass cannot overwrite a newer one.
-    pub stale_findings_generation: u64,
-    pub stale_findings_tx: crossbeam_channel::Sender<StaleFindingsRequest>,
+    pub background_findings_generation: u64,
+    pub background_findings_tx: crossbeam_channel::Sender<BackgroundFindingsRequest>,
+    /// Cloned into each findings request for the worker, and used directly by
+    /// the status picker's transitions. `--no-hooks` lands here.
+    pub hook_env: crate::engine::hooks::HookEnv,
     pub show_help: bool,
     pub help_scroll: u16,
     /// Maximum legal `help_scroll` for the current help content + viewport,
@@ -131,6 +138,12 @@ pub struct App {
     pub available_statuses: Vec<String>,
     pub type_icons: HashMap<String, String>,
     pub type_plurals: HashMap<String, String>,
+    /// Declared part stems in template order, per type whose template is a
+    /// directory (RFC-074), keyed by type name. Refreshed in `apply_config`
+    /// from the real config -- never from `settings_buffer`, which can hold
+    /// unsaved edits -- so `build_doc_tree`'s bundle rows (STORY-294) always
+    /// reflect what is on disk, not a pending settings edit.
+    pub bundle_part_order: HashMap<String, Vec<String>>,
     pub expanded_parents: HashSet<PathBuf>,
     pub wrap_mode: bool,
     pub doc_tree: Vec<DocListNode>,
@@ -312,7 +325,7 @@ The interactive multi run is one terminal handover -- a single handover cannot f
 ## Interfaces
 
 - @draft MarkedSet -- the TUI marked set, keyed by document id; toggled by `space`, cleared on dispatch/`Esc`.
-- **src/tui/state/app.rs** @ `a6983d9` (App)
+- **src/tui/state/app.rs** @ `ad44f28` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -377,11 +390,18 @@ pub struct App {
     /// [`App::fold_validation`] the way the gh fetch warnings beside them are.
     /// Unlike `staleness`, this one is a cache: it holds the previous answer
     /// while the next is being computed, so the panel does not flicker.
-    pub stale_findings: crate::engine::validation::ValidationResult,
+    pub background_findings: crate::engine::validation::ValidationResult,
+    /// The `validate` hooks' findings from the last worker pass. The quick
+    /// refresh folds these in and touches no hook, so the render path does no
+    /// hook I/O (STORY-295 AC6).
+    pub hook_findings: crate::engine::validation::ValidationResult,
     /// Monotonic id stamped onto each dispatched findings pass; an older
     /// result is dropped, so a slow pass cannot overwrite a newer one.
-    pub stale_findings_generation: u64,
-    pub stale_findings_tx: crossbeam_channel::Sender<StaleFindingsRequest>,
+    pub background_findings_generation: u64,
+    pub background_findings_tx: crossbeam_channel::Sender<BackgroundFindingsRequest>,
+    /// Cloned into each findings request for the worker, and used directly by
+    /// the status picker's transitions. `--no-hooks` lands here.
+    pub hook_env: crate::engine::hooks::HookEnv,
     pub show_help: bool,
     pub help_scroll: u16,
     /// Maximum legal `help_scroll` for the current help content + viewport,
@@ -416,6 +436,12 @@ pub struct App {
     pub available_statuses: Vec<String>,
     pub type_icons: HashMap<String, String>,
     pub type_plurals: HashMap<String, String>,
+    /// Declared part stems in template order, per type whose template is a
+    /// directory (RFC-074), keyed by type name. Refreshed in `apply_config`
+    /// from the real config -- never from `settings_buffer`, which can hold
+    /// unsaved edits -- so `build_doc_tree`'s bundle rows (STORY-294) always
+    /// reflect what is on disk, not a pending settings edit.
+    pub bundle_part_order: HashMap<String, Vec<String>>,
     pub expanded_parents: HashSet<PathBuf>,
     pub wrap_mode: bool,
     pub doc_tree: Vec<DocListNode>,
@@ -582,4 +608,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>

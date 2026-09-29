@@ -19,7 +19,7 @@ The `lazyspec fix` command repairs broken or incomplete frontmatter and resolves
 
 ## Entry Point and Output Shape
 
-**src/cli/fix.rs** @ `a6983d9` (run)
+**src/cli/fix.rs** @ `ad44f28` (run)
 ```rust
 pub fn run(
     root: &Path,
@@ -108,7 +108,7 @@ Both flat files and subfolder documents (where the document is `index.md` inside
 
 ## Renumber Subcommand
 
-**src/cli/fix.rs** @ `a6983d9` (run_renumber)
+**src/cli/fix.rs** @ `ad44f28` (run_renumber)
 ```rust
 pub fn run_renumber(
     root: &Path,
@@ -198,7 +198,7 @@ pub fn run_renumber(
 
 A separate `fix renumber` subcommand converts all documents of a given type between numbering formats. It supports two formats: `incremental` (zero-padded three-digit numbers) and `sqids` (short hash-like IDs derived from the document's original number and a salt). The renumber operation also triggers reference cascade for every renamed document, and scans for external references that could not be auto-updated.
 
-**src/cli/fix/renumber.rs** @ `a6983d9` (scan_external_references)
+**src/cli/fix/renumber.rs** @ `ad44f28` (scan_external_references)
 ```rust
 pub fn scan_external_references(
     root: &Path,
@@ -267,7 +267,7 @@ Duplicate IDs affect more than just the fix command. When `resolve_shorthand` en
 
 The validation engine also participates: `validate_full` groups documents by extracted ID and emits a `DuplicateId` error for any ID shared by two or more documents. Documents with `validate_ignore: true` are excluded from this grouping. This diagnostic appears in both human-readable and JSON validation output.
 
-**src/engine/validation.rs** @ `a6983d9` (ValidationIssue)
+**src/engine/validation.rs** @ `ad44f28` (ValidationIssue)
 ```rust
 pub enum ValidationIssue {
     BrokenLink {
@@ -396,6 +396,33 @@ pub enum ValidationIssue {
         path: PathBuf,
         staleness: Staleness,
     },
+    /// A file a document's type directory template declares (other than
+    /// `index.md`) that the document's own folder lacks (RFC-074 AC1): a
+    /// part or a sidecar the bundle is missing. `part` is the declared file's
+    /// name, e.g. `"design.md"` or `"notes.yaml"`. Always a warning (AC3);
+    /// there is no per-part severity to read instead. Fires for a document
+    /// whose type's template only later became a directory just as it does
+    /// for one scaffolded against today's template -- there is no migration
+    /// step and nothing to ignore (AC4).
+    MissingPart {
+        path: PathBuf,
+        part: String,
+    },
+    /// A finding a `validate` hook reported (RFC-075). `hook` names the hook that
+    /// raised it; `id`, `part` and `line` locate it when the hook could. Severity
+    /// is the hook's own, carried beside the issue like every other rule's.
+    Hook {
+        hook: String,
+        id: Option<String>,
+        part: Option<String>,
+        line: Option<u32>,
+        message: String,
+    },
+    /// `validate` hooks are configured but not trusted, so none ran (RFC-075
+    /// Trust). One warning per validation, naming the hooks it skipped.
+    HooksUntrusted {
+        hooks: Vec<String>,
+    },
 }
 ```
 
@@ -431,4 +458,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>

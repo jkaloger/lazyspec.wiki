@@ -134,7 +134,7 @@ This is a **CLI-only interactive feature**; the TUI and web view have no interac
 **Related to**
 
 - 🟢 [[RFC-035|RFC-035-git-ref-document-storage-with-lease-based-claiming]] Git Ref Task Coordination
-- 🟡 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+- 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
 <details><summary>Graph</summary>
 
@@ -160,4 +160,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring.md) · mirror, do not edit here</sub>

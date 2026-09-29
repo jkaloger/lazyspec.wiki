@@ -9,7 +9,7 @@ All project configuration lives in a single `.lazyspec.toml` file at the reposit
 
 ## Config Loading
 
-**src/engine/config.rs** @ `a6983d9` (Config)
+**src/engine/config.rs** @ `ad44f28` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -54,6 +54,10 @@ pub struct Config {
     /// bands step at. Serialized into `config --json` but parsed via `RawConfig`.
     #[serde(default, skip_deserializing)]
     pub staleness: StalenessConfig,
+    /// The `[[hooks]]` table (RFC-075): external commands bound to lazyspec
+    /// events. Serialized into `config --json` but parsed via `RawConfig`.
+    #[serde(default, skip_deserializing, skip_serializing_if = "Vec::is_empty")]
+    pub hooks: Vec<HookDef>,
     /// The extended location this config resolved from, when its
     /// `.lazyspec.toml` declared only `extends` (STORY-284). `None` for a
     /// config that declares its own `[[types]]`. Skipped on both directions:
@@ -66,7 +70,7 @@ pub struct Config {
 
 The `Config::load` method checks for `.lazyspec.toml` at the project root via the injected `FileSystem` trait. If the file exists, its contents are passed to `Config::parse`; otherwise `Config::default()` produces the full default configuration. There is no config merging: the file either exists and is parsed in full, or defaults apply wholesale.
 
-**src/engine/config.rs** @ `a6983d9` (RawConfig)
+**src/engine/config.rs** @ `ad44f28` (RawConfig)
 ```rust
 struct RawConfig {
     /// The document types this project declares, one per `[[types]]` block. At
@@ -135,6 +139,11 @@ struct RawConfig {
     /// The `[staleness]` block: the age thresholds the staleness bands step at.
     #[serde(default)]
     staleness: Option<StalenessConfig>,
+    /// External commands bound to lazyspec events, one per `[[hooks]]` block:
+    /// `validate` hooks add findings, `pre-transition` hooks can block a status
+    /// change or return body updates saved with it.
+    #[serde(default)]
+    hooks: Option<Vec<HookDef>>,
     /// `extends`: point this config at another directory's `.lazyspec.toml`
     /// instead of declaring `[[types]]`/`[[relationships]]` locally -- the
     /// whole config, since STORY-284's exclusivity rule forbids any sibling
@@ -151,7 +160,7 @@ Parsing uses a `RawConfig` intermediate struct. TOML is deserialized into `RawCo
 
 ## Type Definitions
 
-**src/engine/config.rs** @ `a6983d9` (TypeDef)
+**src/engine/config.rs** @ `ad44f28` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -290,7 +299,7 @@ The legacy path (`types_from_directories`) only produces four types (rfc, story,
 
 ## Numbering Strategies
 
-**src/engine/config.rs** @ `a6983d9` (NumberingStrategy)
+**src/engine/config.rs** @ `ad44f28` (NumberingStrategy)
 ```rust
 pub enum NumberingStrategy {
     #[default]
@@ -304,7 +313,7 @@ The `NumberingStrategy` enum has three variants: `Incremental` (the default), `S
 
 ### Sqids
 
-**src/engine/config.rs** @ `a6983d9` (SqidsConfig)
+**src/engine/config.rs** @ `ad44f28` (SqidsConfig)
 ```rust
 pub struct SqidsConfig {
     pub salt: String,
@@ -317,7 +326,7 @@ When any type uses `Sqids` numbering, a `[numbering.sqids]` section must be pres
 
 ### Reserved
 
-**src/engine/config.rs** @ `a6983d9` (ReservedConfig)
+**src/engine/config.rs** @ `ad44f28` (ReservedConfig)
 ```rust
 pub struct ReservedConfig {
     #[serde(default = "default_reserved_remote")]
@@ -346,7 +355,7 @@ The `Naming` struct holds a single `pattern` string. The default is `{type}-{n:0
 
 ## UI Configuration
 
-**src/engine/config.rs** @ `a6983d9` (UiConfig)
+**src/engine/config.rs** @ `ad44f28` (UiConfig)
 ```rust
 pub struct UiConfig {
     #[serde(default)]
@@ -381,4 +390,4 @@ The `[tui]` section contains a single boolean, `ascii_diagrams`, which defaults 
 
 ---
 
-<sub>Source: [docs/specs/SPEC-004-project-configuration.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-004-project-configuration.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-004-project-configuration.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-004-project-configuration.md) · mirror, do not edit here</sub>
