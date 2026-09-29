@@ -13,7 +13,7 @@ The TUI application follows a multi-threaded architecture where a single main th
 
 ## Initialization
 
-**src/tui/infra/event_loop.rs** @ `f7cf354` (run)
+**src/tui/infra/event_loop.rs** @ `a6983d9` (run)
 ```rust
 pub fn run(store: Store, config: &Config) -> Result<()> {
     // Owned, reassignable session config: `reload_session` re-parses
@@ -596,7 +596,7 @@ pub fn run(store: Store, config: &Config) -> Result<()> {
 
 The `run` function is the TUI entrypoint. It enables raw mode, enters the alternate screen, and constructs a ratatui `Terminal` backed by crossterm. An `App` is created with an initial halfblocks `Picker` (a cheap fallback that does not require terminal queries), then validation is run against the loaded store.
 
-**src/tui/state/app.rs** @ `f7cf354` (App)
+**src/tui/state/app.rs** @ `a6983d9` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -829,7 +829,7 @@ Three persistent threads exist for the lifetime of the application, plus a one-s
 
 The main thread owns the `App` struct, the ratatui `Terminal`, and the crossbeam receiver. Each iteration of the main loop performs: draw, request background expansion and diagram renders, then `recv_timeout` on the channel for 16ms. When events arrive, it drains them all via `try_recv` before proceeding to post-loop checks (editor launch, fix request, quit).
 
-**src/tui/infra/event_loop.rs** @ `f7cf354` (handle_app_event)
+**src/tui/infra/event_loop.rs** @ `a6983d9` (handle_app_event)
 ```rust
 fn handle_app_event(app: &mut App, event: AppEvent, root: &Path, config: &Config) -> bool {
     let mut needs_validation = false;
@@ -1041,7 +1041,7 @@ The `notify` crate spawns its own OS thread internally. `run` creates a `recomme
 
 A one-shot thread launched at startup that detects terminal image protocol support and diagram tool availability. It calls `create_picker`, which queries the terminal via `Picker::from_query_stdio` and falls back to halfblocks on failure. The result arrives as `AppEvent::ProbeResult`, which replaces the initial halfblocks picker and populates `terminal_image_protocol` and `tool_availability` on the app.
 
-**src/tui/infra/terminal_caps.rs** @ `f7cf354` (create_picker)
+**src/tui/infra/terminal_caps.rs** @ `a6983d9` (create_picker)
 ```rust
 pub fn create_picker() -> Picker {
     Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks())
@@ -1050,7 +1050,7 @@ pub fn create_picker() -> Picker {
 
 ## Channel Architecture
 
-**src/tui/state/app.rs** @ `f7cf354` (AppEvent)
+**src/tui/state/app.rs** @ `a6983d9` (AppEvent)
 ```rust
 pub enum AppEvent {
     Terminal(crossterm::event::KeyEvent),
@@ -1114,7 +1114,7 @@ The main loop calls `recv_timeout(Duration::from_millis(16))` to wait for the fi
 
 When the main thread needs to hand terminal control to an external process (editor or Claude agent), it follows a specific pause protocol:
 
-**src/tui/infra/event_loop.rs** @ `f7cf354` (run_editor)
+**src/tui/infra/event_loop.rs** @ `a6983d9` (run_editor)
 ```rust
 fn run_editor(terminal: &mut Terminal<CrosstermBackend<io::Stdout>>, path: &Path) -> Result<()> {
     execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
@@ -1157,7 +1157,7 @@ Watch registration is non-recursive: only the top-level directory for each docum
 
 ## Terminal Capability Detection
 
-**src/tui/infra/terminal_caps.rs** @ `f7cf354` (TerminalImageProtocol)
+**src/tui/infra/terminal_caps.rs** @ `a6983d9` (TerminalImageProtocol)
 ```rust
 pub enum TerminalImageProtocol {
     Sixel,
@@ -1199,4 +1199,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-014-tui-lifecycle-and-threading.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-014-tui-lifecycle-and-threading.md) · mirror, do not edit here</sub>

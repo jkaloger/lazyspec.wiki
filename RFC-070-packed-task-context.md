@@ -128,6 +128,10 @@ lazyspec context STORY-300 --pack --json
 
 - 🟢 [[RFC-069|RFC-069-document-trust-and-staleness-signals]] Document trust and staleness signals
 
+**Related to**
+
+- 🟡 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+
 **Supersedes**
 
 - ⚫ [[RFC-064|RFC-064-context-engine-packed-assembly-citation-comments-and-trust-signals]] ~~Context engine: packed assembly, citation comments, and trust signals~~
@@ -139,11 +143,13 @@ graph LR
   RFC_064["RFC-064 Context engine: packed assembly, citation comments, and trust signals"]
   RFC_069["RFC-069 Document trust and staleness signals"]
   RFC_070["RFC-070 Packed task context"]
+  RFC_074["RFC-074 Nested document bundles and workflow packs"]
   RFC_070 -->|supersedes| RFC_064
   RFC_069 -->|blocks| RFC_070
+  RFC_074 -->|related-to| RFC_070
   style RFC_070 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-070-packed-task-context.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/rfcs/RFC-070-packed-task-context.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-070-packed-task-context.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/rfcs/RFC-070-packed-task-context.md) · mirror, do not edit here</sub>

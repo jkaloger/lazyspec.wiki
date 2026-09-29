@@ -19,4 +19,4 @@ Dictums are amended by updating the document and recording the rationale in the 
 
 ---
 
-<sub>Source: [docs/convention/CONVENTION.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/convention/CONVENTION.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/convention/CONVENTION.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/convention/CONVENTION.md) · mirror, do not edit here</sub>

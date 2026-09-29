@@ -1,6 +1,6 @@
 # BUGs
 
-Generated mirror of the documents in this repository at [f7cf354](https://github.com/jkaloger/lazyspec/commit/f7cf3546d1360fbc512ae89a9b636d09f4ad2493). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
 
 **⚪ reported**
 
@@ -17,6 +17,8 @@ Generated mirror of the documents in this repository at [f7cf354](https://github
 - ⚪ [[BUG-025|BUG-025-filters-view-expands-the-wrong-document]] Filters view expands the wrong document
 - ⚪ [[BUG-026|BUG-026-shorthand-id-resolution-too-strict-on-case-and-padding]] Shorthand ID resolution too strict on case and padding
 - ⚪ [[BUG-028|BUG-028-git-ref-store-races-itself-on-concurrent-writes-and-wedges-the-remote-after-one-missed-push]] git-ref store races itself on concurrent writes and wedges the remote after one missed push
+- ⚪ [[BUG-034|BUG-034-subdirectory-children-have-inconsistent-identity-across-resolvers]] Subdirectory children have inconsistent identity across resolvers
+- ⚪ [[BUG-035|BUG-035-context-json-emits-target-as-a-path-string-not-a-record]] context --json emits target as a path string, not a record
 
 **⚪ triaged**
 

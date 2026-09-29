@@ -54,13 +54,13 @@ The function iterates every document in `store.all_docs()` and for each:
 
 1. **Related entries** -- read the file, parse frontmatter YAML as `serde_yaml::Value`, walk the `related` sequence. For each mapping value that contains `old_path` as a substring, record a `ReferenceUpdate { field: "related", .. }` and replace the substring with `new_path` in the YAML value. If any replacements occurred and `!dry_run`, rewrite the frontmatter using the pattern from `rewrite_frontmatter`.
 
-2. **Body **directives**** @ `f7cf354`
+2. **Body **directives**** @ `a6983d9`
 ```
-commit f7cf3546d1360fbc512ae89a9b636d09f4ad2493
+commit a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Thu Sep 24 17:10:25 2026 +1000
+Date:   Mon Sep 28 10:40:41 2026 +1000
 
-    fix: put flake rustc on PATH for clippy pre-push hook (#109)
+    docs: RFC-074 stories
 
 ``` -- use `regex::Regex` with `refs::REF_PATTERN` to find `@ref` matches in the body. For each match whose path component contains `old_path` as a substring, record a `ReferenceUpdate { field: "body", .. }` and replace the old path substring with `new_path` in the body text. If any replacements occurred and `!dry_run`, write the full file back (frontmatter + updated body).
 
@@ -132,4 +132,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>

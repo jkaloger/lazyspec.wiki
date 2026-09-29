@@ -45,4 +45,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-212-tui-and-cli-share-one-engine-operations-layer.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/stories/STORY-212-tui-and-cli-share-one-engine-operations-layer.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-212-tui-and-cli-share-one-engine-operations-layer.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/stories/STORY-212-tui-and-cli-share-one-engine-operations-layer.md) · mirror, do not edit here</sub>

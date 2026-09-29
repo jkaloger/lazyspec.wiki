@@ -1,6 +1,6 @@
 # Stories
 
-Generated mirror of the documents in this repository at [f7cf354](https://github.com/jkaloger/lazyspec/commit/f7cf3546d1360fbc512ae89a9b636d09f4ad2493). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [a6983d9](https://github.com/jkaloger/lazyspec/commit/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -31,6 +31,9 @@ Generated mirror of the documents in this repository at [f7cf354](https://github
 - 🟡 [[STORY-287|STORY-287-see-findings-for-the-document-i-just-changed]] See findings for the document I just changed
 - 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
 - 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
+- 🟡 [[STORY-291|STORY-291-scaffold-read-and-write-a-bundled-document]] Scaffold, read and write a bundled document
+- 🟡 [[STORY-292|STORY-292-warn-when-a-bundle-is-missing-a-declared-part]] Warn when a bundle is missing a declared part
+- 🟡 [[STORY-293|STORY-293-adopt-a-workflow-pack-with-one-command]] Adopt a workflow pack with one command
 
 **🟢 accepted**
 

@@ -21,7 +21,7 @@ The TUI provides six modal overlay dialogs for document lifecycle operations: cr
 
 ## Create Form
 
-**src/tui/state/forms.rs** @ `f7cf354` (CreateForm)
+**src/tui/state/forms.rs** @ `a6983d9` (CreateForm)
 ```rust
 pub struct CreateForm {
     pub active: bool,
@@ -44,7 +44,7 @@ pub struct CreateForm {
 
 The create form opens when the user presses `n` from normal mode. `open_create_form` resets the form state and sets `doc_type` to the currently selected type in the type panel.
 
-**src/tui/state/app.rs** @ `f7cf354` (open_create_form)
+**src/tui/state/app.rs** @ `a6983d9` (open_create_form)
 ```rust
 pub fn open_create_form(&mut self) {
         self.create_form.reset();
@@ -55,7 +55,7 @@ pub fn open_create_form(&mut self) {
 
 The form presents four fields: Title, Author, Tags, and Related. Field focus cycles with Tab (forward) and Shift+Tab (backward) through the `FormField` enum, which defines the order Title, Author, Tags, Related. Each field is a plain `String`; text input appends characters and backspace pops. The focused field's label renders in cyan with a trailing underscore cursor.
 
-**src/tui/state/forms.rs** @ `f7cf354` (FormField)
+**src/tui/state/forms.rs** @ `a6983d9` (FormField)
 ```rust
 pub enum FormField {
     Title,
@@ -67,7 +67,7 @@ pub enum FormField {
 
 On Enter, `submit_create_form` validates that the title is non-empty and that any relation string resolves to an existing document. Tags are parsed as a comma-separated string. Relations accept the format `type:ID` (e.g. `implements:RFC-001`) or a bare ID that defaults to `related-to`. If the document type uses `NumberingStrategy::Reserved`, the submission spawns a background thread that performs the git remote operations and sends `AppEvent::CreateProgress` messages back through the channel. The form enters a loading state where inputs are disabled and a status message (e.g. "Querying remote for latest tag...") replaces the footer. Non-reserved types submit synchronously on the main thread.
 
-**src/tui/state/app.rs** @ `f7cf354` (submit_create_form)
+**src/tui/state/app.rs** @ `a6983d9` (submit_create_form)
 ```rust
 pub fn submit_create_form(&mut self, root: &Path, config: &Config) -> Result<()> {
         let title = self.create_form.title.trim().to_string();
@@ -262,7 +262,7 @@ On success, the form closes and the TUI navigates to the new document by selecti
 
 ## Delete Confirmation
 
-**src/tui/state/forms.rs** @ `f7cf354` (DeleteConfirm)
+**src/tui/state/forms.rs** @ `a6983d9` (DeleteConfirm)
 ```rust
 pub struct DeleteConfirm {
     pub active: bool,
@@ -274,7 +274,7 @@ pub struct DeleteConfirm {
 
 Pressing `d` with a document selected calls `open_delete_confirm`, which pre-fetches all documents that reference the target via `store.referenced_by()`. The dialog displays the document title and, if references exist, lists each referencing document with its relation type. If no references exist, the references section is omitted entirely. The popup height adjusts dynamically based on reference count.
 
-**src/tui/state/app.rs** @ `f7cf354` (confirm_delete)
+**src/tui/state/app.rs** @ `a6983d9` (confirm_delete)
 ```rust
 pub fn confirm_delete(&mut self, root: &Path, config: &Config) -> Result<()> {
         let doc_path = self.delete_confirm.doc_path.clone();
@@ -301,7 +301,7 @@ Enter delegates to `cli::delete::run()`, removes the document from the store, re
 
 ## Status Picker
 
-**src/tui/state/forms.rs** @ `f7cf354` (StatusPicker)
+**src/tui/state/forms.rs** @ `a6983d9` (StatusPicker)
 ```rust
 pub struct StatusPicker {
     pub active: bool,
@@ -316,7 +316,7 @@ pub struct StatusPicker {
 
 The status picker opens with `s` and lists all five statuses: Draft, Review, Accepted, Rejected, Superseded. The current document's status is pre-selected by index. Each status renders in its assigned color (yellow for Draft, blue for Review, green for Accepted, red for Rejected, gray for Superseded). Navigation uses `j`/`k`. Enter writes the new status to the document's frontmatter via `cli::update::run()`, reloads the store, and closes the picker.
 
-**src/tui/state/app.rs** @ `f7cf354` (confirm_status_change)
+**src/tui/state/app.rs** @ `a6983d9` (confirm_status_change)
 ```rust
 pub fn confirm_status_change(&mut self, root: &Path, config: &Config) -> Result<()> {
         let status = match self.status_picker.states.get(self.status_picker.selected) {
@@ -351,7 +351,7 @@ The picker is available in both Types and Filters view modes. If no document is 
 
 ## Link Editor
 
-**src/tui/state/forms.rs** @ `f7cf354` (LinkEditor)
+**src/tui/state/forms.rs** @ `a6983d9` (LinkEditor)
 ```rust
 pub struct LinkEditor {
     pub active: bool,
@@ -370,7 +370,7 @@ pub struct LinkEditor {
 
 The link editor opens with `r` and provides two controls: a relation type selector and a search field. The relation type cycles through `implements`, `supersedes`, `blocks`, and `related-to` (the `REL_TYPES` constant sourced from `RelationType::ALL_STRS`) via Tab. The search field filters all documents in the store by matching the lowercased query against each document's `ID: Title` string. Results update live on each keystroke via `update_link_search`, which excludes the source document and sorts alphabetically. The selected result is highlighted with `>` prefix and cyan bold styling. If no documents match, "(no matches)" is displayed.
 
-**src/tui/state/app.rs** @ `f7cf354` (confirm_link)
+**src/tui/state/app.rs** @ `a6983d9` (confirm_link)
 ```rust
 pub(crate) fn confirm_link(&mut self, root: &Path, config: &Config) -> Result<()> {
         let selected = self.link_editor.selected;
@@ -461,4 +461,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-016-tui-document-operations.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/specs/SPEC-016-tui-document-operations.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-016-tui-document-operations.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-016-tui-document-operations.md) · mirror, do not edit here</sub>

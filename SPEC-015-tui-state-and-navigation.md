@@ -19,7 +19,7 @@ The TUI holds all runtime state in a single `App` struct. Navigation flows throu
 
 ## App: The God-Struct
 
-**src/tui/state/app.rs** @ `f7cf354` (App)
+**src/tui/state/app.rs** @ `a6983d9` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -251,7 +251,7 @@ Key navigation fields:
 - `scroll_offset` controls the vertical scroll position in both the preview pane and fullscreen view.
 - `expanded_parents: HashSet<PathBuf>` tracks which parent documents have been expanded in the tree.
 
-**src/tui/state/app.rs** @ `f7cf354` (SCROLL_PADDING)
+**src/tui/state/app.rs** @ `a6983d9` (SCROLL_PADDING)
 ```rust
 pub const SCROLL_PADDING: usize = 2;
 ```
@@ -260,7 +260,7 @@ Viewport adjustment uses a constant `SCROLL_PADDING` of 2 lines. When the select
 
 ## ViewMode and Mode Cycling
 
-**src/tui/state/app.rs** @ `f7cf354` (ViewMode)
+**src/tui/state/app.rs** @ `a6983d9` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -278,7 +278,7 @@ Mode transitions carry side effects. When entering `Graph` mode, `rebuild_graph`
 
 ## Key Dispatch Priority Chain
 
-**src/tui/views/keys.rs** @ `f7cf354` (handle_key)
+**src/tui/views/keys.rs** @ `a6983d9` (handle_key)
 ```rust
 pub fn handle_key(
         &mut self,
@@ -367,7 +367,7 @@ Within normal mode, `handle_normal_key` dispatches to mode-specific handlers for
 
 ## Document Tree Construction
 
-**src/tui/state/app.rs** @ `f7cf354` (DocListNode)
+**src/tui/state/app.rs** @ `a6983d9` (DocListNode)
 ```rust
 pub struct DocListNode {
     pub path: PathBuf,
@@ -382,7 +382,7 @@ pub struct DocListNode {
 }
 ```
 
-**src/tui/state/app.rs** @ `f7cf354` (build_doc_tree)
+**src/tui/state/app.rs** @ `a6983d9` (build_doc_tree)
 ```rust
 pub fn build_doc_tree(&mut self) {
         let docs = self.store.list(&Filter {
@@ -463,7 +463,7 @@ In Types mode, navigation follows a flat two-axis model. `h`/`l` (or arrow keys)
 
 ## Scroll Management
 
-**src/tui/state/app.rs** @ `f7cf354` (adjust_viewport)
+**src/tui/state/app.rs** @ `a6983d9` (adjust_viewport)
 ```rust
 pub fn adjust_viewport(&mut self, doc_count: usize) {
         self.doc_list_offset = clamp_viewport_offset(
@@ -511,4 +511,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-015-tui-state-and-navigation.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/specs/SPEC-015-tui-state-and-navigation.md) · mirror, do not edit here</sub>

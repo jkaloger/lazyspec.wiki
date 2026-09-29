@@ -83,4 +83,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-036-tree-node-keybinding-and-display-name-fixes.md](https://github.com/jkaloger/lazyspec/blob/f7cf3546d1360fbc512ae89a9b636d09f4ad2493/docs/iterations/ITERATION-036-tree-node-keybinding-and-display-name-fixes.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-036-tree-node-keybinding-and-display-name-fixes.md](https://github.com/jkaloger/lazyspec/blob/a6983d9cb6cbf9c5c2a647cfca0703ff0b38da8b/docs/iterations/ITERATION-036-tree-node-keybinding-and-display-name-fixes.md) · mirror, do not edit here</sub>
