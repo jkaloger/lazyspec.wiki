@@ -44,4 +44,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/bugs/BUG-003-wrap-mode-measures-unconfigured-tag-provenance-columns-inflating-row-heights.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/bugs/BUG-003-wrap-mode-measures-unconfigured-tag-provenance-columns-inflating-row-heights.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-003-wrap-mode-measures-unconfigured-tag-provenance-columns-inflating-row-heights.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/bugs/BUG-003-wrap-mode-measures-unconfigured-tag-provenance-columns-inflating-row-heights.md) · mirror, do not edit here</sub>

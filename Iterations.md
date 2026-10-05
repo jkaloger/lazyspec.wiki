@@ -1,6 +1,6 @@
 # Iterations
 
-Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [3131a15](https://github.com/jkaloger/lazyspec/commit/3131a15d43616fcdda062f3d8f3af8bd6fac63b5). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -14,6 +14,7 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[ITERATION-209|ITERATION-209-implement-graph-view-nested-table-with-columns-and-sort]] Implement graph view nested table with columns and sort
 - 🟡 [[ITERATION-343|ITERATION-343-comment-write-path-and-filesystem-maildir-store]] Comment write path and filesystem maildir store
 - 🟡 [[ITERATION-344|ITERATION-344-comment-read-path-and-ordering-fold]] Comment read path and ordering fold
+- 🟡 [[ITERATION-449|ITERATION-449-typescript-test-block-symbol-lookup]] TypeScript test block symbol lookup
 
 **🟢 accepted**
 

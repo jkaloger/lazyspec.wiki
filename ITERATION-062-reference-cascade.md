@@ -54,13 +54,18 @@ The function iterates every document in `store.all_docs()` and for each:
 
 1. **Related entries** -- read the file, parse frontmatter YAML as `serde_yaml::Value`, walk the `related` sequence. For each mapping value that contains `old_path` as a substring, record a `ReferenceUpdate { field: "related", .. }` and replace the substring with `new_path` in the YAML value. If any replacements occurred and `!dry_run`, rewrite the frontmatter using the pattern from `rewrite_frontmatter`.
 
-2. **Body **directives**** @ `ad44f28`
+2. **Body **directives**** @ `3131a15`
 ```
-commit ad44f287237e29466c5c29ab015a10d15325d479
+commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Tue Sep 29 13:37:55 2026 +1000
+Date:   Mon Oct 5 19:15:35 2026 +1100
 
-    feat(engine): document bundles, workflow packs, and hooks (#111)
+    docs: stories and RFC for remaining hydra adoption asks
+    
+    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
+    STORY-301 show inverse relations, STORY-302 list attribute kind,
+    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
+    workflow packs ship seed documents.
 
 ``` -- use `regex::Regex` with `refs::REF_PATTERN` to find `@ref` matches in the body. For each match whose path component contains `old_path` as a substring, record a `ReferenceUpdate { field: "body", .. }` and replace the old path substring with `new_path` in the body text. If any replacements occurred and `!dry_run`, write the full file back (frontmatter + updated body).
 
@@ -132,4 +137,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>

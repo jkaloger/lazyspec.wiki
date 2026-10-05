@@ -141,16 +141,18 @@ These are compile-time dependencies. The grammars include C source that gets com
 
 ## Relations
 
-**Implemented by** — 0/4 complete
+**Implemented by** — 0/5 complete
 
 - 🟢 [[STORY-055|STORY-055-ref-parsing-and-expansion-pipeline]] Ref parsing and expansion pipeline
 - 🟢 [[STORY-056|STORY-056-tree-sitter-symbol-extraction]] Tree-sitter symbol extraction
 - 🟢 [[STORY-057|STORY-057-rendering-integration]] Rendering integration
 - 🟢 [[STORY-058|STORY-058-ref-expansion-hardening-and-performance]] Ref expansion hardening and performance
+- 🟡 [[STORY-298|STORY-298-resolve-jest-vitest-test-blocks-as-typescript-ref-symbols]] Resolve Jest/Vitest test blocks as TypeScript @ref symbols
 
 **Related to**
 
 - 🟢 [[AUDIT-001|AUDIT-001-architecture-documentation-review]] Architecture Documentation Review
+- ⚪ [[BUG-038|BUG-038-rust-symbol-extraction-omits-leading-attributes-and-doc-comments]] Rust symbol extraction omits leading attributes and doc comments
 - 🟢 [[ITERATION-056|ITERATION-056-replace-hardcoded-code-blocks-with-sha-pinned-ref-directives]] Replace hardcoded code blocks with SHA-pinned @ref directives
 - 🟡 [[RFC-026|RFC-026-evergreen-architecture-documentation-skills]] Evergreen Architecture Documentation Skills
 - 🟡 [[RFC-034|RFC-034-spec-certification-and-drift-detection]] Spec Certification and Drift Detection
@@ -160,6 +162,7 @@ These are compile-time dependencies. The grammars include C source that gets com
 ```mermaid
 graph LR
   AUDIT_001["AUDIT-001 Architecture Documentation Review"]
+  BUG_038["BUG-038 Rust symbol extraction omits leading attributes and doc comments"]
   ITERATION_056["ITERATION-056 Replace hardcoded code blocks with SHA-pinned @ref directives"]
   RFC_019["RFC-019 Inline type references with @ref"]
   RFC_026["RFC-026 Evergreen Architecture Documentation Skills"]
@@ -168,7 +171,9 @@ graph LR
   STORY_056["STORY-056 Tree-sitter symbol extraction"]
   STORY_057["STORY-057 Rendering integration"]
   STORY_058["STORY-058 Ref expansion hardening and performance"]
+  STORY_298["STORY-298 Resolve Jest/Vitest test blocks as TypeScript @ref symbols"]
   AUDIT_001 -->|related-to| RFC_019
+  BUG_038 -->|related-to| RFC_019
   ITERATION_056 -->|related-to| RFC_019
   RFC_026 -->|related-to| RFC_019
   RFC_034 -->|related-to| RFC_019
@@ -176,9 +181,10 @@ graph LR
   STORY_056 -->|implements| RFC_019
   STORY_057 -->|implements| RFC_019
   STORY_058 -->|implements| RFC_019
+  STORY_298 -->|implements| RFC_019
   style RFC_019 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-019-inline-type-references-with-ref.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-019-inline-type-references-with-ref.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-019-inline-type-references-with-ref.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-019-inline-type-references-with-ref.md) · mirror, do not edit here</sub>

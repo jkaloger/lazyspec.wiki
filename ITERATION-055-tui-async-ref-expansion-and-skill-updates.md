@@ -42,13 +42,18 @@
    - When the file watcher fires for a non-doc file (could be a referenced source file): clear entire cache (conservative approach, since we don't track which refs point where).
    - File: `src/tui/mod.rs`
 
-6. **Update `./skills/build/SKILL.md` with **guidance**** @ `ad44f28`
+6. **Update `./skills/build/SKILL.md` with **guidance**** @ `3131a15`
 ```
-commit ad44f287237e29466c5c29ab015a10d15325d479
+commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Tue Sep 29 13:37:55 2026 +1000
+Date:   Mon Oct 5 19:15:35 2026 +1100
 
-    feat(engine): document bundles, workflow packs, and hooks (#111)
+    docs: stories and RFC for remaining hydra adoption asks
+    
+    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
+    STORY-301 show inverse relations, STORY-302 list attribute kind,
+    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
+    workflow packs ship seed documents.
 
 ```
    - In the implementer prompt section, add a note about `@ref` directives:
@@ -57,13 +62,18 @@ Date:   Tue Sep 29 13:37:55 2026 +1000
      - CLI: `lazyspec show -e <id>` to see expanded output
    - File: `skills/build/SKILL.md`
 
-7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `ad44f28`
+7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `3131a15`
 ```
-commit ad44f287237e29466c5c29ab015a10d15325d479
+commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Tue Sep 29 13:37:55 2026 +1000
+Date:   Mon Oct 5 19:15:35 2026 +1100
 
-    feat(engine): document bundles, workflow packs, and hooks (#111)
+    docs: stories and RFC for remaining hydra adoption asks
+    
+    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
+    STORY-301 show inverse relations, STORY-302 list attribute kind,
+    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
+    workflow packs ship seed documents.
 
 ```
    - Expand the existing `@ref` mention (around line 88-91) to include:
@@ -116,4 +126,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>

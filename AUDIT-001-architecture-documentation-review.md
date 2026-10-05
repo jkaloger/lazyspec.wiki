@@ -257,4 +257,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/audits/AUDIT-001-architecture-documentation-review.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/audits/AUDIT-001-architecture-documentation-review.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/audits/AUDIT-001-architecture-documentation-review.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/audits/AUDIT-001-architecture-documentation-review.md) · mirror, do not edit here</sub>

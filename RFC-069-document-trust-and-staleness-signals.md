@@ -179,7 +179,7 @@ lazyspec update SPEC-001 --status accepted --json   # stamps reviewed
 
 - 🟢 [[RFC-070|RFC-070-packed-task-context]] Packed task context
 
-**Implemented by** — 6/8 complete
+**Implemented by** — 6/9 complete
 
 - 🟢 [[STORY-272|STORY-272-see-how-stale-a-document-is]] See how stale a document is
 - 🟢 [[STORY-273|STORY-273-report-stale-documents-as-validation-findings]] Report stale documents as validation findings
@@ -189,6 +189,7 @@ lazyspec update SPEC-001 --status accepted --json   # stamps reviewed
 - 🟢 [[STORY-277|STORY-277-tidy-the-residue-of-the-staleness-batch]] Tidy the residue of the staleness batch
 - 🟡 [[STORY-278|STORY-278-decide-the-fate-of-the-staleness-age-short-circuit]] Decide the fate of the staleness age short-circuit
 - 🟡 [[STORY-279|STORY-279-make-the-test-support-seams-cheap-to-use]] Make the test-support seams cheap to use
+- 🟡 [[STORY-304|STORY-304-document-that-reviewed-is-not-approval]] Document that reviewed is not approval
 
 **Related to**
 
@@ -217,6 +218,7 @@ graph LR
   STORY_277["STORY-277 Tidy the residue of the staleness batch"]
   STORY_278["STORY-278 Decide the fate of the staleness age short-circuit"]
   STORY_279["STORY-279 Make the test-support seams cheap to use"]
+  STORY_304["STORY-304 Document that reviewed is not approval"]
   RFC_069 -->|blocks| RFC_070
   RFC_069 -->|supersedes| RFC_064
   BUG_021 -->|related-to| RFC_069
@@ -230,9 +232,10 @@ graph LR
   STORY_277 -->|implements| RFC_069
   STORY_278 -->|implements| RFC_069
   STORY_279 -->|implements| RFC_069
+  STORY_304 -->|implements| RFC_069
   style RFC_069 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-069-document-trust-and-staleness-signals.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-069-document-trust-and-staleness-signals.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-069-document-trust-and-staleness-signals.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-069-document-trust-and-staleness-signals.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # SPEC-005 — Ref Directives
 
-🟡 `draft` · [[spec|Specs]] · 2026-03-25 · jkaloger · edited 2026-09-07
+🟡 `draft` · [[spec|Specs]] · 2026-03-25 · jkaloger · edited 2026-10-05
 [[#refs|Tag-refs]] [[#engine|Tag-engine]] [[#expansion|Tag-expansion]]
 
 > **Related to** [[STORY-055|STORY-055-ref-parsing-and-expansion-pipeline]] Ref parsing and expansion pipeline 🟢
@@ -17,24 +17,24 @@ Spec documents and other markdown bodies can reference source code inline using 
 
 Ref directives are parsed by a single regex defined as a module-level constant:
 
-**src/engine/refs.rs** @ `ad44f28` (REF_PATTERN)
+**src/engine/refs.rs** @ `3131a15` (REF_PATTERN)
 ```rust
-pub const REF_PATTERN: &str =
-    r"@ref\s+([^#@\s]+)(?:#([^@\s]+))?(?:@\{blob:([a-fA-F0-9]+)\}|@([a-fA-F0-9]+))?";
+pub const REF_PATTERN: &str = r##"@ref\s+([^#@\s]+)(?:#("(?:[^"\\\n]|\\[^\n])*"|[^@\s]+))?(?:@\{blob:([a-fA-F0-9]+)\}|@([a-fA-F0-9]+))?"##;
 ```
 
-The pattern decomposes each directive into three capture groups: a file path (required), a symbol or line number after `#` (optional), and a hex SHA after `@` (optional). This yields four practical forms:
+The pattern decomposes each directive into a file path (required), a symbol or line number after `#` (optional, bare or quoted), a blob hash after `@{blob:` (optional), and a hex SHA after `@` (optional). This yields these practical forms:
 
 - `> [unresolved: src/foo.rs`] resolves the entire file.
 - `> [unresolved: src/foo.rs#MyStruct`] resolves a named symbol within the file.
 - `> [unresolved: src/foo.rs#42`] resolves line 42 of the file.
 - `> [unresolved: src/foo.rs#MyStruct]` resolves a symbol at a pinned git commit.
+- `> [unresolved: src/foo.test.ts#"does] a thing"` resolves a symbol whose name contains spaces, such as a Jest or Vitest test title. The text between the quotes is passed to the extractor as-is; `\"` stands for a literal quote and `\\` for a literal backslash; any other backslash is kept as written. A blob or SHA suffix follows the closing quote, and `pin` re-emits the quotes. A quoted symbol cannot span lines: an opening quote with no closing quote on the same line falls back to a bare symbol.
 
 Path segments may not contain `#`, `@`, or whitespace. SHA fragments must be hexadecimal.
 
 ## The RefExpander
 
-**src/engine/refs.rs** @ `ad44f28` (RefExpander)
+**src/engine/refs.rs** @ `3131a15` (RefExpander)
 ```rust
 pub struct RefExpander {
     pub(crate) root: PathBuf,
@@ -48,7 +48,7 @@ pub struct RefExpander {
 
 The `expand` method drives a straightforward pipeline. It compiles the regex, identifies all matches in the input, skips any that fall inside existing fenced code blocks, resolves each match through git, and applies replacements in reverse offset order so that earlier substitutions do not invalidate later byte positions.
 
-**src/engine/refs/resolve.rs** @ `ad44f28` (resolve_ref)
+**src/engine/refs/resolve.rs** @ `3131a15` (resolve_ref)
 ```rust
 pub(super) fn resolve_ref(
         &self,
@@ -134,7 +134,7 @@ The caption includes the file path, the short SHA (resolved once per expansion p
 
 ### Language Detection
 
-**src/engine/refs/resolve.rs** @ `ad44f28` (language_from_extension)
+**src/engine/refs/resolve.rs** @ `3131a15` (language_from_extension)
 ```rust
 pub fn language_from_extension(path: &str) -> &'static str {
     let ext = Path::new(path)
@@ -165,7 +165,7 @@ The `language_from_extension` function maps file extensions to code fence langua
 
 When the resolved content exceeds `max_lines`, only the first `max_lines` lines are kept and a language-appropriate truncation comment is appended. Python, YAML, and TOML use `#` comments; Markdown uses HTML comments; everything else uses `//`.
 
-**src/engine/refs/resolve.rs** @ `ad44f28` (truncation_comment)
+**src/engine/refs/resolve.rs** @ `3131a15` (truncation_comment)
 ```rust
 fn truncation_comment(lang: &str, remaining: usize) -> String {
     match lang {
@@ -178,7 +178,7 @@ fn truncation_comment(lang: &str, remaining: usize) -> String {
 
 ## Code Fence Detection
 
-**src/engine/refs/code_fence.rs** @ `ad44f28` (find_fenced_code_ranges)
+**src/engine/refs/code_fence.rs** @ `3131a15` (find_fenced_code_ranges)
 ```rust
 pub fn find_fenced_code_ranges(content: &str) -> Vec<(usize, usize)> {
     let mut ranges = Vec::new();
@@ -226,7 +226,7 @@ pub fn find_fenced_code_ranges(content: &str) -> Vec<(usize, usize)> {
 
 Refs that appear inside existing fenced code blocks must not be expanded (this prevents recursive expansion of previously-expanded output). The `find_fenced_code_ranges` function scans content byte-by-byte for triple-backtick fence pairs and returns their byte ranges. An unclosed fence extends to EOF.
 
-**src/engine/refs/code_fence.rs** @ `ad44f28` (is_inside_fence)
+**src/engine/refs/code_fence.rs** @ `3131a15` (is_inside_fence)
 ```rust
 pub fn is_inside_fence(ranges: &[(usize, usize)], offset: usize) -> bool {
     ranges
@@ -241,7 +241,7 @@ pub fn is_inside_fence(ranges: &[(usize, usize)], offset: usize) -> bool {
 
 The TUI needs to expand refs in a background thread and discard results when the user navigates away. `expand_cancellable` mirrors `expand` but accepts an `AtomicBool` flag. Before resolving each match, it checks the flag and returns `Ok(None)` if cancellation has been signalled. This avoids wasted git calls when the user switches documents quickly.
 
-**src/engine/refs.rs** @ `ad44f28` (expand_cancellable)
+**src/engine/refs.rs** @ `3131a15` (expand_cancellable)
 ```rust
 pub fn expand_cancellable(&self, content: &str, cancel: &AtomicBool) -> Result<Option<String>> {
         let parsed = parse_refs(content);
@@ -274,7 +274,7 @@ The TUI integration in `App::request_expansion` spawns a thread, passes a cancel
 
 ## DiskCache
 
-**src/engine/cache.rs** @ `ad44f28` (DiskCache)
+**src/engine/cache.rs** @ `3131a15` (DiskCache)
 ```rust
 pub struct DiskCache {
     /// `None` when there is no user state dir: nothing is cached.
@@ -320,4 +320,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-005-ref-directives.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-005-ref-directives.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-005-ref-directives.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-005-ref-directives.md) · mirror, do not edit here</sub>

@@ -48,4 +48,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-296-run-hooks-on-status-changes.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-296-run-hooks-on-status-changes.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-296-run-hooks-on-status-changes.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/stories/STORY-296-run-hooks-on-status-changes.md) · mirror, do not edit here</sub>

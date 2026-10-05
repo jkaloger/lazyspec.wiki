@@ -139,7 +139,7 @@ Vertical slices, in dependency order:
 
 ## Relations
 
-**Implemented by** — 1/6 complete
+**Implemented by** — 1/7 complete
 
 - 🟢 [[STORY-150|STORY-150-custom-frontmatter-attribute-schema-capture-and-validation]] Custom frontmatter attribute schema, capture, and validation
 - 🟢 [[STORY-151|STORY-151-engine-anchored-forest-and-context-json-anchor]] Engine anchored forest and context --json --anchor
@@ -147,6 +147,7 @@ Vertical slices, in dependency order:
 - 🟢 [[STORY-153|STORY-153-graph-view-pivot-sidebar-for-anchor-type-selection]] Graph view pivot sidebar for anchor type selection
 - 🟢 [[STORY-154|STORY-154-graph-view-nested-table-with-config-columns-and-sort]] Graph view nested table with config columns and sort
 - 🟢 [[STORY-247|STORY-247-graph-pivot-surfaces-reverse-chain-lineage-as-an-inverted-subtree]] Graph pivot surfaces reverse chain lineage as an inverted subtree
+- 🟡 [[STORY-302|STORY-302-declare-list-attributes-and-update-them-without-comma-splitting]] Declare list attributes and update them without comma splitting
 
 **Related to**
 
@@ -164,6 +165,7 @@ graph LR
   STORY_154["STORY-154 Graph view nested table with config columns and sort"]
   STORY_222["STORY-222 Assignee as first-class frontmatter"]
   STORY_247["STORY-247 Graph pivot surfaces reverse chain lineage as an inverted subtree"]
+  STORY_302["STORY-302 Declare list attributes and update them without comma splitting"]
   STORY_150 -->|implements| RFC_049
   STORY_151 -->|implements| RFC_049
   STORY_152 -->|implements| RFC_049
@@ -171,9 +173,10 @@ graph LR
   STORY_154 -->|implements| RFC_049
   STORY_222 -->|related-to| RFC_049
   STORY_247 -->|implements| RFC_049
+  STORY_302 -->|implements| RFC_049
   style RFC_049 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-049-extensible-frontmatter-attributes-tui-sort-heuristics-and-decomposition-grouping.md) · mirror, do not edit here</sub>

@@ -157,17 +157,20 @@ The TUI refreshes validation often, so its quick refresh (`validate_without_stal
 
 ## Relations
 
-**Implemented by** — 3/3 complete
+**Implemented by** — 3/4 complete
 
 - 🟢 [[STORY-295|STORY-295-check-document-bodies-with-validate-hooks]] Check document bodies with validate hooks
 - 🟢 [[STORY-296|STORY-296-run-hooks-on-status-changes]] Run hooks on status changes
 - 🟢 [[STORY-297|STORY-297-ship-hooks-in-a-workflow-pack]] Ship hooks in a workflow pack
+- 🟡 [[STORY-300|STORY-300-dry-run-pre-transition-hooks-against-a-target-status]] Dry-run pre-transition hooks against a target status
 
 **Related to**
 
 - 🟣 [[RFC-071|RFC-071-mechanical-agent-conformance]] Mechanical agent conformance
 - 🟣 [[RFC-073|RFC-073-tui-rethink-one-list-many-scopes-a-command-palette]] TUI rethink: one list, many scopes, a command palette
 - 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
+- 🟡 [[RFC-076|RFC-076-workflow-packs-ship-seed-documents]] Workflow packs ship seed documents
+- 🟡 [[STORY-303|STORY-303-add-an-info-severity-that-never-fails-a-run]] Add an info severity that never fails a run
 
 <details><summary>Graph</summary>
 
@@ -177,18 +180,24 @@ graph LR
   RFC_073["RFC-073 TUI rethink: one list, many scopes, a command palette"]
   RFC_074["RFC-074 Nested document bundles and workflow packs"]
   RFC_075["RFC-075 User-defined hooks: external commands on lazyspec events"]
+  RFC_076["RFC-076 Workflow packs ship seed documents"]
   STORY_295["STORY-295 Check document bodies with validate hooks"]
   STORY_296["STORY-296 Run hooks on status changes"]
   STORY_297["STORY-297 Ship hooks in a workflow pack"]
+  STORY_300["STORY-300 Dry-run pre-transition hooks against a target status"]
+  STORY_303["STORY-303 Add an info severity that never fails a run"]
   RFC_075 -->|related-to| RFC_074
   RFC_075 -->|related-to| RFC_071
   RFC_075 -->|related-to| RFC_073
+  RFC_076 -->|related-to| RFC_075
   STORY_295 -->|implements| RFC_075
   STORY_296 -->|implements| RFC_075
   STORY_297 -->|implements| RFC_075
+  STORY_300 -->|implements| RFC_075
+  STORY_303 -->|related-to| RFC_075
   style RFC_075 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-075-user-defined-hooks-external-commands-on-lazyspec-events.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-075-user-defined-hooks-external-commands-on-lazyspec-events.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-075-user-defined-hooks-external-commands-on-lazyspec-events.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-075-user-defined-hooks-external-commands-on-lazyspec-events.md) · mirror, do not edit here</sub>

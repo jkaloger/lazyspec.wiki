@@ -20,4 +20,4 @@ Add a `parent_type` check to `parse_inner` beside the edge-position checks, refu
 
 ---
 
-<sub>Source: [docs/bugs/BUG-018-loader-accepts-a-parent-type-naming-no-declared-type.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/bugs/BUG-018-loader-accepts-a-parent-type-naming-no-declared-type.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-018-loader-accepts-a-parent-type-naming-no-declared-type.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/bugs/BUG-018-loader-accepts-a-parent-type-naming-no-declared-type.md) · mirror, do not edit here</sub>

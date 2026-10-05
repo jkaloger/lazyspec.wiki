@@ -75,12 +75,13 @@ None blocking. Sequencing note: story 2 is the heavy slice and should land befor
 
 ## Relations
 
-**Implemented by** — 0/4 complete
+**Implemented by** — 0/5 complete
 
 - 🟢 [[STORY-125|STORY-125-strict-config-driven-document-types]] Strict config-driven document types
 - 🟢 [[STORY-126|STORY-126-relationship-vocabulary-as-config]] Relationship vocabulary as config
 - 🟢 [[STORY-127|STORY-127-init-writes-relationships-and-rules]] init writes relationships and rules
 - 🟢 [[STORY-128|STORY-128-fix-config-migration]] fix --config migration
+- 🟡 [[STORY-301|STORY-301-show-inverse-relations-on-a-document]] Show inverse relations on a document
 
 **Related to**
 
@@ -108,6 +109,7 @@ graph LR
   STORY_126["STORY-126 Relationship vocabulary as config"]
   STORY_127["STORY-127 init writes relationships and rules"]
   STORY_128["STORY-128 fix --config migration"]
+  STORY_301["STORY-301 Show inverse relations on a document"]
   ADR_010 -->|related-to| RFC_042
   ADR_011 -->|related-to| RFC_042
   ADR_012 -->|related-to| RFC_042
@@ -119,9 +121,10 @@ graph LR
   STORY_126 -->|implements| RFC_042
   STORY_127 -->|implements| RFC_042
   STORY_128 -->|implements| RFC_042
+  STORY_301 -->|implements| RFC_042
   style RFC_042 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-042-unopinionated-document-types-and-relationships.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-042-unopinionated-document-types-and-relationships.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-042-unopinionated-document-types-and-relationships.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-042-unopinionated-document-types-and-relationships.md) · mirror, do not edit here</sub>

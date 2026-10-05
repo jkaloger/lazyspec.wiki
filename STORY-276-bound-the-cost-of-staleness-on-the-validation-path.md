@@ -36,6 +36,7 @@ The last two criteria came out of the batch's comprehensive review and are cheap
 
 **Related to**
 
+- ⚪ [[BUG-037|BUG-037-staleness-cache-written-into-working-tree-without-gitignore]] Staleness cache written into working tree without gitignore
 - 🟢 [[ITERATION-427|ITERATION-427-stamp-reviewed-on-a-local-status-transition]] Stamp reviewed on a local status transition
 - 🟢 [[ITERATION-428|ITERATION-428-stamp-reviewed-on-a-board-bound-transition-never-on-a-fetch]] Stamp reviewed on a board-bound transition, never on a fetch
 - 🟢 [[STORY-274|STORY-274-stamp-reviewed-when-i-move-a-document-s-status]] Stamp reviewed when I move a document's status
@@ -44,6 +45,7 @@ The last two criteria came out of the batch's comprehensive review and are cheap
 
 ```mermaid
 graph LR
+  BUG_037["BUG-037 Staleness cache written into working tree without gitignore"]
   ITERATION_427["ITERATION-427 Stamp reviewed on a local status transition"]
   ITERATION_428["ITERATION-428 Stamp reviewed on a board-bound transition, never on a fetch"]
   RFC_069["RFC-069 Document trust and staleness signals"]
@@ -51,6 +53,7 @@ graph LR
   STORY_276["STORY-276 Bound the cost of staleness on the validation path"]
   STORY_276 -->|related-to| STORY_274
   STORY_276 -->|implements| RFC_069
+  BUG_037 -->|related-to| STORY_276
   ITERATION_427 -->|related-to| STORY_276
   ITERATION_428 -->|related-to| STORY_276
   style STORY_276 stroke-width:3px
@@ -58,4 +61,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-276-bound-the-cost-of-staleness-on-the-validation-path.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-276-bound-the-cost-of-staleness-on-the-validation-path.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-276-bound-the-cost-of-staleness-on-the-validation-path.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/stories/STORY-276-bound-the-cost-of-staleness-on-the-validation-path.md) · mirror, do not edit here</sub>

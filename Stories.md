@@ -1,6 +1,6 @@
 # Stories
 
-Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [3131a15](https://github.com/jkaloger/lazyspec/commit/3131a15d43616fcdda062f3d8f3af8bd6fac63b5). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -31,6 +31,13 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[STORY-287|STORY-287-see-findings-for-the-document-i-just-changed]] See findings for the document I just changed
 - 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
 - 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
+- 🟡 [[STORY-298|STORY-298-resolve-jest-vitest-test-blocks-as-typescript-ref-symbols]] Resolve Jest/Vitest test blocks as TypeScript @ref symbols
+- 🟡 [[STORY-299|STORY-299-fall-back-to-git-user-name-for-the-template-author]] Fall back to git user.name for the template author
+- 🟡 [[STORY-300|STORY-300-dry-run-pre-transition-hooks-against-a-target-status]] Dry-run pre-transition hooks against a target status
+- 🟡 [[STORY-301|STORY-301-show-inverse-relations-on-a-document]] Show inverse relations on a document
+- 🟡 [[STORY-302|STORY-302-declare-list-attributes-and-update-them-without-comma-splitting]] Declare list attributes and update them without comma splitting
+- 🟡 [[STORY-303|STORY-303-add-an-info-severity-that-never-fails-a-run]] Add an info severity that never fails a run
+- 🟡 [[STORY-304|STORY-304-document-that-reviewed-is-not-approval]] Document that reviewed is not approval
 
 **🟢 accepted**
 

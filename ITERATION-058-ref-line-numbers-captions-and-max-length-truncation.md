@@ -135,7 +135,7 @@ Read the README and confirm it matches the implementation.
 | Test | What it verifies |
 |------|-----------------|
 | `test_line_number_ref_extracts_from_line` | `> [unresolved: Cargo.toml#1`] expands to content starting at line 1, code fence present |
-| `test_line_number_ref_with_sha` | `**Cargo.toml** @ `ad44f28` (L1)
+| `test_line_number_ref_with_sha` | `**Cargo.toml** @ `3131a15` (L1)
 ```toml
 [package]
 ```@<valid-sha>` resolves against that commit |
@@ -189,4 +189,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-058-ref-line-numbers-captions-and-max-length-truncation.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-058-ref-line-numbers-captions-and-max-length-truncation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-058-ref-line-numbers-captions-and-max-length-truncation.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-058-ref-line-numbers-captions-and-max-length-truncation.md) · mirror, do not edit here</sub>

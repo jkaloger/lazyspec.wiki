@@ -11,7 +11,7 @@ The search overlay provides a fuzzy-find mechanism for navigating to any documen
 
 ## Activation
 
-Pressing `/` in the normal view mode calls > [unresolved: src/tui/state/app.rs#enter_search,] which sets `search_mode` to true and clears any prior query and results. The `/` binding is also available from the Filters view via > [unresolved: src/tui/views/keys.rs#handle_filters_key.] Once search mode is active, all key events route through **src/tui/views/keys.rs** @ `ad44f28` (handle_search_key)
+Pressing `/` in the normal view mode calls > [unresolved: src/tui/state/app.rs#enter_search,] which sets `search_mode` to true and clears any prior query and results. The `/` binding is also available from the Filters view via > [unresolved: src/tui/views/keys.rs#handle_filters_key.] Once search mode is active, all key events route through **src/tui/views/keys.rs** @ `3131a15` (handle_search_key)
 ```rust
 fn handle_search_key(&mut self, code: KeyCode, modifiers: KeyModifiers) {
         match code {
@@ -44,7 +44,7 @@ On startup and after any store mutation (create, delete, reload), > [unresolved:
 
 ## Query Input
 
-Character keys append to `search_query`. Backspace pops the last character. After each mutation, **src/tui/state/app.rs** @ `ad44f28` (update_search)
+Character keys append to `search_query`. Backspace pops the last character. After each mutation, **src/tui/state/app.rs** @ `3131a15` (update_search)
 ```rust
 pub fn update_search(&mut self) {
         self.search_generation = self.search_generation.wrapping_add(1);
@@ -68,7 +68,7 @@ pub fn update_search(&mut self) {
 
 ## Result Rendering
 
-**src/tui/views/overlays.rs** @ `ad44f28` (draw_search_overlay)
+**src/tui/views/overlays.rs** @ `3131a15` (draw_search_overlay)
 ```rust
 pub fn draw_search_overlay(f: &mut Frame, app: &App, colors: &StatusPalette) {
     let area = f.area();
@@ -188,14 +188,14 @@ Each result row shows three elements: a git status gutter, the document title (l
 
 ## Result Navigation
 
-`Ctrl-j`, `Ctrl-k`, the Down arrow, and the Up arrow move the selection cursor. **src/tui/state/app.rs** @ `ad44f28` (search_move_down)
+`Ctrl-j`, `Ctrl-k`, the Down arrow, and the Up arrow move the selection cursor. **src/tui/state/app.rs** @ `3131a15` (search_move_down)
 ```rust
 pub fn search_move_down(&mut self) {
         if !self.search_results.is_empty() && self.search_selected < self.search_results.len() - 1 {
             self.search_selected += 1;
         }
     }
-``` increments the selection index if it is not already at the last result. **src/tui/state/app.rs** @ `ad44f28` (search_move_up)
+``` increments the selection index if it is not already at the last result. **src/tui/state/app.rs** @ `3131a15` (search_move_up)
 ```rust
 pub fn search_move_up(&mut self) {
         if self.search_selected > 0 {
@@ -232,4 +232,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-022-tui-search-overlay.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/specs/SPEC-022-tui-search-overlay.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-022-tui-search-overlay.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-022-tui-search-overlay.md) · mirror, do not edit here</sub>

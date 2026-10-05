@@ -41,10 +41,15 @@ As a lazyspec user with a bundle-shaped workflow (OpenSpec, Kiro, Autobots), I r
 
 - 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
+**Related to**
+
+- ⚪ [[BUG-036|BUG-036-deleting-a-bundle-removes-only-index-md]] Deleting a bundle removes only index.md
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  BUG_036["BUG-036 Deleting a bundle removes only index.md"]
   RFC_074["RFC-074 Nested document bundles and workflow packs"]
   STORY_291["STORY-291 Scaffold, read and write a bundled document"]
   STORY_292["STORY-292 Warn when a bundle is missing a declared part"]
@@ -52,9 +57,10 @@ graph LR
   STORY_291 -->|implements| RFC_074
   STORY_291 -->|blocks| STORY_292
   STORY_291 -->|blocks| STORY_293
+  BUG_036 -->|related-to| STORY_291
   style STORY_291 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/stories/STORY-291-scaffold-read-and-write-a-bundled-document.md) · mirror, do not edit here</sub>

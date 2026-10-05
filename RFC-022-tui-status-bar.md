@@ -101,7 +101,7 @@ Omitting the `[tui.statusbar]` section entirely uses the defaults above. Setting
 
 Invalid component names in config are silently ignored with a validation warning (consistent with how lazyspec handles other config issues).
 
-**src/engine/config.rs** @ `ad44f28` (Config)
+**src/engine/config.rs** @ `3131a15` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -220,4 +220,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-022-tui-status-bar.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-022-tui-status-bar.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-022-tui-status-bar.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-022-tui-status-bar.md) · mirror, do not edit here</sub>

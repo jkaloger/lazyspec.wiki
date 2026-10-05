@@ -11,7 +11,7 @@
 
 Document numbering uses sequential integers: `RFC-001`, `RFC-002`, `RFC-003`. The `next_number` function scans the directory, finds the highest existing number, and increments it:
 
-**src/engine/template.rs** @ `ad44f28` (next_number)
+**src/engine/template.rs** @ `3131a15` (next_number)
 ```rust
 pub fn next_number(dir: &Path, prefix: &str) -> u32 {
     let mut max = 0u32;
@@ -103,7 +103,7 @@ With sqids numbering, `next_number` changes behavior:
 }
 ```
 
-**src/engine/template.rs** @ `ad44f28` (next_number)
+**src/engine/template.rs** @ `3131a15` (next_number)
 ```rust
 pub fn next_number(dir: &Path, prefix: &str) -> u32 {
     let mut max = 0u32;
@@ -132,7 +132,7 @@ The `next_number` function signature changes to return a `String` instead of `u3
 
 `resolve_shorthand` currently parses the numeric suffix to match documents:
 
-**src/engine/store.rs** @ `ad44f28` (extract_id_from_name)
+**src/engine/store.rs** @ `3131a15` (extract_id_from_name)
 ```rust
 pub fn extract_id_from_name(name: &str) -> String {
     let parts: Vec<&str> = name.split('-').collect();
@@ -279,4 +279,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-027-sqids-document-numbering.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-027-sqids-document-numbering.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-027-sqids-document-numbering.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-027-sqids-document-numbering.md) · mirror, do not edit here</sub>

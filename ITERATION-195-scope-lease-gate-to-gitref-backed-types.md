@@ -110,4 +110,4 @@ Verify: `cargo test lease` green. Then `cargo test` full suite.
 
 ---
 
-<sub>Source: [docs/iterations/ITERATION-195-scope-lease-gate-to-gitref-backed-types.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/iterations/ITERATION-195-scope-lease-gate-to-gitref-backed-types.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-195-scope-lease-gate-to-gitref-backed-types.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-195-scope-lease-gate-to-gitref-backed-types.md) · mirror, do not edit here</sub>

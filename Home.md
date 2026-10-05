@@ -1,6 +1,6 @@
 # Home
 
-Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [3131a15](https://github.com/jkaloger/lazyspec/commit/3131a15d43616fcdda062f3d8f3af8bd6fac63b5). Manual edits are overwritten on the next sync.
 
 ## Convention
 
@@ -60,6 +60,7 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[RFC-034|RFC-034-spec-certification-and-drift-detection]] Spec Certification and Drift Detection
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
 - 🟡 [[RFC-059|RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue]] Backlog queue: ownership, prioritization, and a computed work queue
+- 🟡 [[RFC-076|RFC-076-workflow-packs-ship-seed-documents]] Workflow packs ship seed documents
 
 **🟣 review**
 
@@ -179,6 +180,13 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[STORY-287|STORY-287-see-findings-for-the-document-i-just-changed]] See findings for the document I just changed
 - 🟡 [[STORY-288|STORY-288-collapse-the-skills-to-methodology-and-human-stops]] Collapse the skills to methodology and human stops
 - 🟡 [[STORY-289|STORY-289-require-a-parent-when-creating-a-document-that-needs-one]] Require a parent when creating a document that needs one
+- 🟡 [[STORY-298|STORY-298-resolve-jest-vitest-test-blocks-as-typescript-ref-symbols]] Resolve Jest/Vitest test blocks as TypeScript @ref symbols
+- 🟡 [[STORY-299|STORY-299-fall-back-to-git-user-name-for-the-template-author]] Fall back to git user.name for the template author
+- 🟡 [[STORY-300|STORY-300-dry-run-pre-transition-hooks-against-a-target-status]] Dry-run pre-transition hooks against a target status
+- 🟡 [[STORY-301|STORY-301-show-inverse-relations-on-a-document]] Show inverse relations on a document
+- 🟡 [[STORY-302|STORY-302-declare-list-attributes-and-update-them-without-comma-splitting]] Declare list attributes and update them without comma splitting
+- 🟡 [[STORY-303|STORY-303-add-an-info-severity-that-never-fails-a-run]] Add an info severity that never fails a run
+- 🟡 [[STORY-304|STORY-304-document-that-reviewed-is-not-approval]] Document that reviewed is not approval
 
 **🟢 accepted**
 
@@ -477,6 +485,7 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[ITERATION-209|ITERATION-209-implement-graph-view-nested-table-with-columns-and-sort]] Implement graph view nested table with columns and sort
 - 🟡 [[ITERATION-343|ITERATION-343-comment-write-path-and-filesystem-maildir-store]] Comment write path and filesystem maildir store
 - 🟡 [[ITERATION-344|ITERATION-344-comment-read-path-and-ordering-fold]] Comment read path and ordering fold
+- 🟡 [[ITERATION-449|ITERATION-449-typescript-test-block-symbol-lookup]] TypeScript test block symbol lookup
 
 **🟢 accepted**
 
@@ -1029,6 +1038,9 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - ⚪ [[BUG-028|BUG-028-git-ref-store-races-itself-on-concurrent-writes-and-wedges-the-remote-after-one-missed-push]] git-ref store races itself on concurrent writes and wedges the remote after one missed push
 - ⚪ [[BUG-034|BUG-034-subdirectory-children-have-inconsistent-identity-across-resolvers]] Subdirectory children have inconsistent identity across resolvers
 - ⚪ [[BUG-035|BUG-035-context-json-emits-target-as-a-path-string-not-a-record]] context --json emits target as a path string, not a record
+- ⚪ [[BUG-036|BUG-036-deleting-a-bundle-removes-only-index-md]] Deleting a bundle removes only index.md
+- ⚪ [[BUG-037|BUG-037-staleness-cache-written-into-working-tree-without-gitignore]] Staleness cache written into working tree without gitignore
+- ⚪ [[BUG-038|BUG-038-rust-symbol-extraction-omits-leading-attributes-and-doc-comments]] Rust symbol extraction omits leading attributes and doc comments
 
 **⚪ triaged**
 

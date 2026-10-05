@@ -137,7 +137,7 @@ The `validate` command gains `--warnings` to include warnings in output (hidden 
 
 ## Relations
 
-**Implemented by** — 1/7 complete
+**Implemented by** — 1/8 complete
 
 - 🟢 [[STORY-019|STORY-019-context-command]] Context Command
 - 🟢 [[STORY-020|STORY-020-status-command]] Status Command
@@ -146,6 +146,7 @@ The `validate` command gains `--warnings` to include warnings in output (hidden 
 - 🟢 [[STORY-023|STORY-023-styled-cli-output]] Styled CLI Output
 - 🟢 [[STORY-054|STORY-054-forward-and-backward-context-with-related-records]] Forward and Backward Context with Related Records
 - 🟢 [[STORY-122|STORY-122-multi-parent-context-graph-and-depth-n-hydration]] Multi-parent context graph and depth-N hydration
+- 🟡 [[STORY-299|STORY-299-fall-back-to-git-user-name-for-the-template-author]] Fall back to git user.name for the template author
 
 **Related to**
 
@@ -157,42 +158,4 @@ The `validate` command gains `--warnings` to include warnings in output (hidden 
 - 🟢 [[RFC-048|RFC-048-config-driven-agent-skills-and-workflow]] Config-driven agent skills and workflow
 - 🟢 [[STORY-002|STORY-002-cli-commands]] CLI Commands
 
-<details><summary>Graph</summary>
-
-```mermaid
-graph LR
-  ADR_008["ADR-008 Context model is a multi-parent DAG, not a linear chain"]
-  ADR_009["ADR-009 Depth-bounded related traversal with distance tagging"]
-  AUDIT_001["AUDIT-001 Architecture Documentation Review"]
-  RFC_002["RFC-002 AI-Driven Development Workflow"]
-  RFC_007["RFC-007 Agent-Native CLI"]
-  RFC_008["RFC-008 Project Health Awareness"]
-  RFC_048["RFC-048 Config-driven agent skills and workflow"]
-  STORY_002["STORY-002 CLI Commands"]
-  STORY_019["STORY-019 Context Command"]
-  STORY_020["STORY-020 Status Command"]
-  STORY_021["STORY-021 JSON Everywhere"]
-  STORY_022["STORY-022 Expanded Validation"]
-  STORY_023["STORY-023 Styled CLI Output"]
-  STORY_054["STORY-054 Forward and Backward Context with Related Records"]
-  STORY_122["STORY-122 Multi-parent context graph and depth-N hydration"]
-  RFC_007 -->|related-to| RFC_002
-  RFC_007 -->|related-to| STORY_002
-  ADR_008 -->|related-to| RFC_007
-  ADR_009 -->|related-to| RFC_007
-  AUDIT_001 -->|related-to| RFC_007
-  RFC_008 -->|related-to| RFC_007
-  RFC_048 -->|related-to| RFC_007
-  STORY_019 -->|implements| RFC_007
-  STORY_020 -->|implements| RFC_007
-  STORY_021 -->|implements| RFC_007
-  STORY_022 -->|implements| RFC_007
-  STORY_023 -->|implements| RFC_007
-  STORY_054 -->|implements| RFC_007
-  STORY_122 -->|implements| RFC_007
-  style RFC_007 stroke-width:3px
-```
-
-</details>
-
-<sub>Source: [docs/rfcs/RFC-007-agent-native-cli.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-007-agent-native-cli.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-007-agent-native-cli.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-007-agent-native-cli.md) · mirror, do not edit here</sub>

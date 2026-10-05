@@ -135,9 +135,11 @@ A pack repo is: `.lazyspec.toml`, `.lazyspec/templates/` (flat templates and dir
 
 - 🟡 [[AUDIT-020|AUDIT-020-rfc-074-chunk-review-follow-ups]] RFC-074 chunk review follow-ups
 - ⚪ [[BUG-034|BUG-034-subdirectory-children-have-inconsistent-identity-across-resolvers]] Subdirectory children have inconsistent identity across resolvers
+- ⚪ [[BUG-036|BUG-036-deleting-a-bundle-removes-only-index-md]] Deleting a bundle removes only index.md
 - 🟢 [[RFC-062|RFC-062-interactive-config-wizard-project-bootstrap-and-type-authoring]] Interactive config wizard: project bootstrap and type authoring
 - 🟢 [[RFC-070|RFC-070-packed-task-context]] Packed task context
 - 🔵 [[RFC-075|RFC-075-user-defined-hooks-external-commands-on-lazyspec-events]] User-defined hooks: external commands on lazyspec events
+- 🟡 [[RFC-076|RFC-076-workflow-packs-ship-seed-documents]] Workflow packs ship seed documents
 
 <details><summary>Graph</summary>
 
@@ -145,10 +147,12 @@ A pack repo is: `.lazyspec.toml`, `.lazyspec/templates/` (flat templates and dir
 graph LR
   AUDIT_020["AUDIT-020 RFC-074 chunk review follow-ups"]
   BUG_034["BUG-034 Subdirectory children have inconsistent identity across resolvers"]
+  BUG_036["BUG-036 Deleting a bundle removes only index.md"]
   RFC_062["RFC-062 Interactive config wizard: project bootstrap and type authoring"]
   RFC_070["RFC-070 Packed task context"]
   RFC_074["RFC-074 Nested document bundles and workflow packs"]
   RFC_075["RFC-075 User-defined hooks: external commands on lazyspec events"]
+  RFC_076["RFC-076 Workflow packs ship seed documents"]
   STORY_291["STORY-291 Scaffold, read and write a bundled document"]
   STORY_292["STORY-292 Warn when a bundle is missing a declared part"]
   STORY_293["STORY-293 Adopt a workflow pack with one command"]
@@ -157,7 +161,9 @@ graph LR
   RFC_074 -->|related-to| RFC_070
   RFC_074 -->|related-to| BUG_034
   AUDIT_020 -->|related-to| RFC_074
+  BUG_036 -->|related-to| RFC_074
   RFC_075 -->|related-to| RFC_074
+  RFC_076 -->|related-to| RFC_074
   STORY_291 -->|implements| RFC_074
   STORY_292 -->|implements| RFC_074
   STORY_293 -->|implements| RFC_074
@@ -167,4 +173,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-074-nested-document-bundles-and-workflow-packs.md) · mirror, do not edit here</sub>

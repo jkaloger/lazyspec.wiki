@@ -27,7 +27,7 @@ The primitive is deliberately larger than its consumer. Marking documents is use
 
 ### Selection primitive
 
-**src/tui/state/app.rs** @ `ad44f28` (App)
+**src/tui/state/app.rs** @ `3131a15` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -325,7 +325,7 @@ The interactive multi run is one terminal handover -- a single handover cannot f
 ## Interfaces
 
 - @draft MarkedSet -- the TUI marked set, keyed by document id; toggled by `space`, cleared on dispatch/`Esc`.
-- **src/tui/state/app.rs** @ `ad44f28` (App)
+- **src/tui/state/app.rs** @ `3131a15` (App)
 ```rust
 pub struct App {
     pub fs: Box<dyn FileSystem>,
@@ -608,4 +608,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-047-tui-multi-document-selection-and-agent-dispatch.md) · mirror, do not edit here</sub>

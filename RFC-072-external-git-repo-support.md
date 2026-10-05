@@ -59,7 +59,7 @@ The clone is managed, not user-visible state: created on first use, brought curr
 A write is a file write, a commit, and a push. Push rejection means the remote moved; the error names the remote and the branch, and says to fetch. Two consequences the implementation has to carry:
 
 - **The rejected commit is rolled back.** Left in place, the orphan file is counted by `next_number` (`fs_ops.rs:154`), so the retry allocates *n+1* while the remote's winner holds *n*. `reserve_next` already sets the precedent with `cleanup_local_ref` (`reservation.rs:255`).
-- **IDs are reserved against the type's remote.** Push rejection does not allocate an ID: `NumberingStrategy::Incremental` scans the target dir only, so two repos both compute STORY-300 and the loser gets a different ID than it just reported. `reservation::reserve_next` (`reservation.rs:226`) solves this already, but `fs_ops.rs:129` points it at `[numbering.reserved].remote` rather than the type's.
+- **IDs are reserved against the type's remote.** Push rejection does not allocate an ID: `NumberingStrategy::Incremental` scans the target dir only, so two repos both compute [[STORY-300|STORY-300-dry-run-pre-transition-hooks-against-a-target-status]] and the loser gets a different ID than it just reported. `reservation::reserve_next` (`reservation.rs:226`) solves this already, but `fs_ops.rs:129` points it at `[numbering.reserved].remote` rather than the type's.
 
 This sits beside `git-ref` rather than inside it. Both are git, and the RFC states the split so the config surface does not read as a duplicate: **`git-ref` stores documents under refs of this repo; `git` stores them as files in another repo's worktree.**
 
@@ -179,4 +179,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-072-external-git-repo-support.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-072-external-git-repo-support.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-072-external-git-repo-support.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-072-external-git-repo-support.md) · mirror, do not edit here</sub>

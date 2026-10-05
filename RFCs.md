@@ -1,6 +1,6 @@
 # RFCs
 
-Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [3131a15](https://github.com/jkaloger/lazyspec/commit/3131a15d43616fcdda062f3d8f3af8bd6fac63b5). Manual edits are overwritten on the next sync.
 
 **🟡 draft**
 
@@ -10,6 +10,7 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - 🟡 [[RFC-034|RFC-034-spec-certification-and-drift-detection]] Spec Certification and Drift Detection
 - 🟡 [[RFC-047|RFC-047-tui-multi-document-selection-and-agent-dispatch]] TUI multi-document selection and agent dispatch
 - 🟡 [[RFC-059|RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue]] Backlog queue: ownership, prioritization, and a computed work queue
+- 🟡 [[RFC-076|RFC-076-workflow-packs-ship-seed-documents]] Workflow packs ship seed documents
 
 **🟣 review**
 

@@ -65,7 +65,7 @@ A new optional field on `TypeDef`:
 singleton = true   # default: false
 ```
 
-**src/engine/config.rs** @ `ad44f28` (TypeDef)
+**src/engine/config.rs** @ `3131a15` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -322,7 +322,7 @@ Two new validation concerns, handled within the existing validation pipeline:
 
 These map naturally to new validation error variants, not new rule shapes. They're structural constraints on the type system, not relationship rules.
 
-**src/engine/validation.rs** @ `ad44f28`
+**src/engine/validation.rs** @ `3131a15`
 ```rust
 use crate::engine::config::{
     AttrKind, Config, EdgeDef, RelSelector, Severity, StoreBackend, TypeDef, TypeSelector,
@@ -2311,6 +2311,7 @@ mod attr_schema_tests {
             body_cache: std::sync::Mutex::new(HashMap::new()),
             governs_root: PathBuf::from("."),
             governs_globs: HashMap::new(),
+            type_dirs: Vec::new(),
         }
     }
 
@@ -2414,6 +2415,7 @@ mod attr_schema_tests {
             body_cache: std::sync::Mutex::new(HashMap::new()),
             governs_root: PathBuf::from("."),
             governs_globs: HashMap::new(),
+            type_dirs: Vec::new(),
         }
     }
 
@@ -2580,6 +2582,7 @@ mod unknown_relationship_tests {
             body_cache: std::sync::Mutex::new(HashMap::new()),
             governs_root: PathBuf::from("."),
             governs_globs: HashMap::new(),
+            type_dirs: Vec::new(),
         }
     }
 
@@ -2904,6 +2907,7 @@ mod edge_tests {
             body_cache: std::sync::Mutex::new(HashMap::new()),
             governs_root: PathBuf::from("."),
             governs_globs: HashMap::new(),
+            type_dirs: Vec::new(),
         }
     }
 
@@ -4866,4 +4870,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-038-convention-and-dictum-document-types.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-038-convention-and-dictum-document-types.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-038-convention-and-dictum-document-types.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-038-convention-and-dictum-document-types.md) · mirror, do not edit here</sub>

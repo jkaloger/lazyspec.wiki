@@ -234,7 +234,7 @@ The `@ref` directive supports several forms. Pinned refs use git blob hashes rat
 
 | Form                           | Targets                     | Drift detection                 | Example                                             |
 | ------------------------------ | --------------------------- | ------------------------------- | --------------------------------------------------- |
-| `> [unresolved: path#symbol]@{blob:hash}` | A named symbol, pinned      | Blob hash comparison            | `**src/engine/document.rs** @ `ad44f28` (DocMeta)
+| `> [unresolved: path#symbol]@{blob:hash}` | A named symbol, pinned      | Blob hash comparison            | `**src/engine/document.rs** @ `3131a15` (DocMeta)
 ```rust
 pub struct DocMeta {
     pub path: PathBuf,
@@ -273,7 +273,7 @@ pub struct DocMeta {
     pub sidecars: Vec<PathBuf>,
 }
 ```` |
-| `> [unresolved: path]@{blob:hash}`        | An entire file, pinned      | Blob hash comparison            | `**.lazyspec.toml** @ `ad44f28`
+| `> [unresolved: path]@{blob:hash}`        | An entire file, pinned      | Blob hash comparison            | `**.lazyspec.toml** @ `3131a15`
 ```toml
 [coordination]
 remote = "origin"
@@ -541,7 +541,7 @@ normalize = false  # hash raw bytes, comments included
 > [!WARNING]
 > Blob hash stability depends on tree-sitter extraction consistency. If a tree-sitter grammar update changes how symbols are parsed (e.g. attribute node boundaries shift), all stored hashes for that language become stale, producing phantom drift across every spec. Mitigate this by pinning tree-sitter grammar versions in `Cargo.toml` and treating grammar bumps as certification-invalidating events that require a re-pinning pass (`lazyspec pin --all`). Normalization reduces (but does not eliminate) this risk, since minor grammar changes that only affect whitespace classification are absorbed.
 
-Whole-file blob hashing is sensitive to _any_ change in the file, including unrelated ones. If a spec pins `**.lazyspec.toml** @ `ad44f28`
+Whole-file blob hashing is sensitive to _any_ change in the file, including unrelated ones. If a spec pins `**.lazyspec.toml** @ `3131a15`
 ```toml
 [coordination]
 remote = "origin"
@@ -1058,7 +1058,7 @@ The developer reads the audit findings and decides what to do. For conformance g
 
 Once an iteration lands (code merged, spec updated if needed), the spec is eligible for re-certification. The system does not auto-certify. The `/build` skill surfaces affected specs after completion and suggests running `/certify-spec`. The developer reviews the signals, confirms the spec accurately describes the current code, and runs `lazyspec certify`.
 
-**src/engine/document.rs** @ `ad44f28` (RelationType)
+**src/engine/document.rs** @ `3131a15` (RelationType)
 ```rust
 pub struct RelationType(String);
 ```
@@ -1355,4 +1355,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-034-spec-certification-and-drift-detection.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-034-spec-certification-and-drift-detection.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-034-spec-certification-and-drift-detection.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-034-spec-certification-and-drift-detection.md) · mirror, do not edit here</sub>

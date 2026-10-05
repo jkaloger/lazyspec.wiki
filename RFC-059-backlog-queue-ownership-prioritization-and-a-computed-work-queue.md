@@ -141,4 +141,4 @@ graph LR
 
 - Feature brainstorm interview 2026-07-11
 
-<sub>Source: [docs/rfcs/RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-059-backlog-queue-ownership-prioritization-and-a-computed-work-queue.md) · mirror, do not edit here</sub>

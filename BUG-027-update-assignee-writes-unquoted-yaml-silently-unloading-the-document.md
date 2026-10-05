@@ -50,4 +50,4 @@ Two callers, one helper. A regression test asserting `update --assignee "@x"` ro
 
 ---
 
-<sub>Source: [docs/bugs/BUG-027-update-assignee-writes-unquoted-yaml-silently-unloading-the-document.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/bugs/BUG-027-update-assignee-writes-unquoted-yaml-silently-unloading-the-document.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-027-update-assignee-writes-unquoted-yaml-silently-unloading-the-document.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/bugs/BUG-027-update-assignee-writes-unquoted-yaml-silently-unloading-the-document.md) · mirror, do not edit here</sub>

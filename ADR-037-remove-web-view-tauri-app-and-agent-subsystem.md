@@ -178,4 +178,4 @@ Real cost: `lazyspec skills` ships by default today through the app-adjacent pat
 - ⚫ [[STORY-186|STORY-186-native-app-project-selection-and-recents]] ~~Native app project selection and recents~~
 - ⚫ [[STORY-188|STORY-188-unsigned-macos-app-bundle]] ~~Unsigned macOS app bundle~~
 
-<sub>Source: [docs/adrs/ADR-037-remove-web-view-tauri-app-and-agent-subsystem.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/adrs/ADR-037-remove-web-view-tauri-app-and-agent-subsystem.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/adrs/ADR-037-remove-web-view-tauri-app-and-agent-subsystem.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/adrs/ADR-037-remove-web-view-tauri-app-and-agent-subsystem.md) · mirror, do not edit here</sub>

@@ -1,6 +1,6 @@
 # BUGs
 
-Generated mirror of the documents in this repository at [ad44f28](https://github.com/jkaloger/lazyspec/commit/ad44f287237e29466c5c29ab015a10d15325d479). Manual edits are overwritten on the next sync.
+Generated mirror of the documents in this repository at [3131a15](https://github.com/jkaloger/lazyspec/commit/3131a15d43616fcdda062f3d8f3af8bd6fac63b5). Manual edits are overwritten on the next sync.
 
 **⚪ reported**
 
@@ -19,6 +19,9 @@ Generated mirror of the documents in this repository at [ad44f28](https://github
 - ⚪ [[BUG-028|BUG-028-git-ref-store-races-itself-on-concurrent-writes-and-wedges-the-remote-after-one-missed-push]] git-ref store races itself on concurrent writes and wedges the remote after one missed push
 - ⚪ [[BUG-034|BUG-034-subdirectory-children-have-inconsistent-identity-across-resolvers]] Subdirectory children have inconsistent identity across resolvers
 - ⚪ [[BUG-035|BUG-035-context-json-emits-target-as-a-path-string-not-a-record]] context --json emits target as a path string, not a record
+- ⚪ [[BUG-036|BUG-036-deleting-a-bundle-removes-only-index-md]] Deleting a bundle removes only index.md
+- ⚪ [[BUG-037|BUG-037-staleness-cache-written-into-working-tree-without-gitignore]] Staleness cache written into working tree without gitignore
+- ⚪ [[BUG-038|BUG-038-rust-symbol-extraction-omits-leading-attributes-and-doc-comments]] Rust symbol extraction omits leading attributes and doc comments
 
 **⚪ triaged**
 

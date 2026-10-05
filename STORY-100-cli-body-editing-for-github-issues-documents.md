@@ -86,4 +86,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/stories/STORY-100-cli-body-editing-for-github-issues-documents.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/stories/STORY-100-cli-body-editing-for-github-issues-documents.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-100-cli-body-editing-for-github-issues-documents.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/stories/STORY-100-cli-body-editing-for-github-issues-documents.md) · mirror, do not edit here</sub>

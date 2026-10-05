@@ -25,7 +25,7 @@ The goal is discoverability first, editing second. Even a read-only settings vie
 
 Settings becomes a new `ViewMode` variant, accessible via a number key (likely `5` or `0`). It follows the same flat navigation pattern as other modes.
 
-**src/tui/state/app.rs** @ `ad44f28` (ViewMode)
+**src/tui/state/app.rs** @ `3131a15` (ViewMode)
 ```rust
 pub enum ViewMode {
     Types,
@@ -93,7 +93,7 @@ Categories map directly to `.lazyspec.toml` sections. The full config surface li
 | Agents | `[agents]` | `interactive` |
 | Interface | `[tui]` | `ascii_diagrams`, `statusbar` (`enabled`, `left`, `center`, `right`), `multiline` (`max_expanded_height`) |
 
-**src/engine/config.rs** @ `ad44f28` (Config)
+**src/engine/config.rs** @ `3131a15` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -172,7 +172,7 @@ Enum variant sets are taken from the config enums: `numbering` is `incremental`/
 
 Field-level editors reject malformed input as it is typed (numeric out of range, unparseable duration). The interaction mirrors the field-cycle and text-entry already in `CreateForm`.
 
-**src/tui/state/forms.rs** @ `ad44f28` (CreateForm)
+**src/tui/state/forms.rs** @ `3131a15` (CreateForm)
 ```rust
 pub struct CreateForm {
     pub active: bool,
@@ -225,7 +225,7 @@ A valid buffer is written with `toml_edit` (preserving the file's existing forma
 
 Some type-field changes have consequences for documents already on disk. When a save changes a type's `dir`, `prefix`, or `store` and that type has existing documents, the save pauses and lists the affected documents (e.g. "12 docs in `docs/rfcs` will no longer be found; files are not moved"), requiring explicit confirmation. The settings screen edits config only; it does not move, rename, or renumber documents. After a confirmed write, validation runs and any new document warnings/errors show inline.
 
-**src/engine/config.rs** @ `ad44f28` (Config)
+**src/engine/config.rs** @ `3131a15` (Config)
 ```rust
 pub struct Config {
     #[serde(flatten)]
@@ -355,4 +355,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-023-tui-settings-screen.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-023-tui-settings-screen.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-023-tui-settings-screen.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-023-tui-settings-screen.md) · mirror, do not edit here</sub>

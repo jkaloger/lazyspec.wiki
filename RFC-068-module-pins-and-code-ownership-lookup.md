@@ -208,4 +208,4 @@ New dependency: `globset`.
 - ⚪ [[BUG-024|BUG-024-state-which-repository-a-reviewed-sha-belongs-to]] State which repository a reviewed sha belongs to
 - ⚪ [[BUG-029|BUG-029-no-cli-subcommand-writes-governs-update-attr-governs-rejects-it-as-unknown]] No CLI subcommand writes governs; update --attr governs rejects it as unknown
 
-<sub>Source: [docs/rfcs/RFC-068-module-pins-and-code-ownership-lookup.md](https://github.com/jkaloger/lazyspec/blob/ad44f287237e29466c5c29ab015a10d15325d479/docs/rfcs/RFC-068-module-pins-and-code-ownership-lookup.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-068-module-pins-and-code-ownership-lookup.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-068-module-pins-and-code-ownership-lookup.md) · mirror, do not edit here</sub>
