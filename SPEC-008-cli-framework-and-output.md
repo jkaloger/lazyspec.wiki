@@ -21,7 +21,7 @@ The CLI is a Clap-derived command router that dispatches to per-command modules 
 
 The top-level `Cli` struct contains an optional `Commands` enum. When no subcommand is provided, the TUI launches. When a subcommand is present, `main()` dispatches to the corresponding module.
 
-**src/cli.rs** @ `3131a15` (Cli)
+**src/cli.rs** @ `7b2e5ae` (Cli)
 ```rust
 pub struct Cli {
     /// Skip every `[[hooks]]` entry for this run
@@ -33,7 +33,7 @@ pub struct Cli {
 }
 ```
 
-**src/cli.rs** @ `3131a15` (Commands)
+**src/cli.rs** @ `7b2e5ae` (Commands)
 ```rust
 pub enum Commands {
     /// Initialize lazyspec in the current project. On a TTY with neither flag,
@@ -402,7 +402,7 @@ Commands that accept `--json` serialize documents through `doc_to_json`, which p
 
 > [unresolved: src/cli/json.rs#doc_to_json]
 
-**src/cli/json.rs** @ `3131a15` (doc_to_json_with_family)
+**src/cli/json.rs** @ `7b2e5ae` (doc_to_json_with_family)
 ```rust
 pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
     let mut json = doc_to_json(doc);
@@ -448,7 +448,7 @@ pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
 
 The `style` module provides primitives used across all human-mode output. The `console` crate handles ANSI detection -- when colors are disabled (piped output, dumb terminal), all styling functions fall back to plain text.
 
-**src/cli/style.rs** @ `3131a15` (doc_card)
+**src/cli/style.rs** @ `7b2e5ae` (doc_card)
 ```rust
 pub fn doc_card(
     colors: &StatusColors,
@@ -474,7 +474,7 @@ pub fn doc_card(
 }
 ```
 
-**src/cli/style.rs** @ `3131a15` (styled_status)
+**src/cli/style.rs** @ `7b2e5ae` (styled_status)
 ```rust
 pub fn styled_status(colors: &StatusColors, type_name: &str, status: &Status) -> String {
     status_style(colors, type_name, status)
@@ -499,7 +499,7 @@ The resolve module also exposes `resolve_to_path`, a convenience wrapper that re
 
 The `completions` subcommand generates shell-specific completion scripts. For shells that support dynamic completions, `CompleteEnv` hooks into clap's runtime completion protocol. For other shells, static scripts are generated via `clap_complete::generate`.
 
-**src/cli/completions.rs** @ `3131a15` (complete_doc_id)
+**src/cli/completions.rs** @ `7b2e5ae` (complete_doc_id)
 ```rust
 pub fn complete_doc_id(current: &OsStr) -> Vec<CompletionCandidate> {
     let cwd = match std::env::current_dir() {
@@ -518,7 +518,7 @@ Dynamic document ID completion loads `Config` and `Store` from the current direc
 
 Creates `.lazyspec.toml` with default configuration, all document-type directories, and the template directory. Fails immediately if `.lazyspec.toml` already exists.
 
-**src/cli/init.rs** @ `3131a15` (run)
+**src/cli/init.rs** @ `7b2e5ae` (run)
 ```rust
 pub fn run(root: &Path, force: bool) -> Result<()> {
     ensure_no_config(root, force)?;
@@ -578,4 +578,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-008-cli-framework-and-output.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/specs/SPEC-008-cli-framework-and-output.md) · mirror, do not edit here</sub>

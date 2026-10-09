@@ -52,7 +52,7 @@ repo = "owner/repo"          # required
 cache_ttl = "60s"             # default, per-document freshness
 ```
 
-**src/engine/config.rs** @ `3131a15` (TypeDef)
+**src/engine/config.rs** @ `7b2e5ae` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -519,4 +519,4 @@ These are not blocked by the above but are lower priority:
 - ⚫ [[RFC-041|RFC-041-agent-orchestration-daemon-revised]] ~~Agent Orchestration Daemon (revised)~~
 - 🟢 [[RFC-055|RFC-055-github-issue-type-as-a-classification-signal-for-the-github-issues-store]] GitHub issue-type as a classification signal for the github-issues store
 
-<sub>Source: [docs/rfcs/RFC-037-github-issues-document-store.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-037-github-issues-document-store.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-037-github-issues-document-store.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/rfcs/RFC-037-github-issues-document-store.md) · mirror, do not edit here</sub>

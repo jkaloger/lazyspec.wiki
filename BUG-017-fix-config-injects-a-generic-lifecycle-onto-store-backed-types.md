@@ -20,4 +20,4 @@ A declared lifecycle beats the store's canonical one ([[STORY-224|STORY-224-remo
 
 ---
 
-<sub>Source: [docs/bugs/BUG-017-fix-config-injects-a-generic-lifecycle-onto-store-backed-types.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/bugs/BUG-017-fix-config-injects-a-generic-lifecycle-onto-store-backed-types.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-017-fix-config-injects-a-generic-lifecycle-onto-store-backed-types.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/bugs/BUG-017-fix-config-injects-a-generic-lifecycle-onto-store-backed-types.md) · mirror, do not edit here</sub>

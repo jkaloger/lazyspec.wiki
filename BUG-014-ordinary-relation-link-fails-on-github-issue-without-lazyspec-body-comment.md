@@ -80,4 +80,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/bugs/BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/bugs/BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/bugs/BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/bugs/BUG-014-ordinary-relation-link-fails-on-github-issue-without-lazyspec-body-comment.md) · mirror, do not edit here</sub>

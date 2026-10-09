@@ -29,16 +29,22 @@ Web view (removed, [[ADR-037|ADR-037-remove-web-view-tauri-app-and-agent-subsyst
 
 - 🔵 [[RFC-074|RFC-074-nested-document-bundles-and-workflow-packs]] Nested document bundles and workflow packs
 
+**Related to**
+
+- ⚪ [[BUG-039|BUG-039-editing-a-bundle-part-raises-a-false-push-conflict]] Editing a bundle part raises a false push conflict
+
 <details><summary>Graph</summary>
 
 ```mermaid
 graph LR
+  BUG_039["BUG-039 Editing a bundle part raises a false push conflict"]
   RFC_074["RFC-074 Nested document bundles and workflow packs"]
   STORY_294["STORY-294 Browse a bundle's parts as nested rows in the TUI"]
   STORY_294 -->|implements| RFC_074
+  BUG_039 -->|related-to| STORY_294
   style STORY_294 stroke-width:3px
 ```
 
 </details>
 
-<sub>Source: [docs/stories/STORY-294-browse-a-bundle-s-parts-as-nested-rows-in-the-tui.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/stories/STORY-294-browse-a-bundle-s-parts-as-nested-rows-in-the-tui.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/stories/STORY-294-browse-a-bundle-s-parts-as-nested-rows-in-the-tui.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/stories/STORY-294-browse-a-bundle-s-parts-as-nested-rows-in-the-tui.md) · mirror, do not edit here</sub>

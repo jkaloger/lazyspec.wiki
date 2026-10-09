@@ -9,7 +9,7 @@
 
 When distributed teams work on the same lazyspec project across git branches, document numbering conflicts are inevitable. `next_number()` assigns the next available number by scanning the local filesystem:
 
-**src/engine/template.rs** @ `3131a15` (next_number)
+**src/engine/template.rs** @ `7b2e5ae` (next_number)
 ```rust
 pub fn next_number(dir: &Path, prefix: &str) -> u32 {
     let mut max = 0u32;
@@ -51,7 +51,7 @@ Extend the existing `fix` command to detect and resolve numbering conflicts. The
 
 Build an ID-frequency map during `fix` by scanning all successfully-loaded documents (not just `store.parse_errors()`). Group documents by their extracted ID (e.g. `RFC-020`). Any ID with more than one document is a conflict.
 
-**src/engine/store.rs** @ `3131a15` (extract_id_from_name)
+**src/engine/store.rs** @ `7b2e5ae` (extract_id_from_name)
 ```rust
 pub fn extract_id_from_name(name: &str) -> String {
     let parts: Vec<&str> = name.split('-').collect();
@@ -212,4 +212,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-020-fix-command-numbering-conflict-resolution.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-020-fix-command-numbering-conflict-resolution.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-020-fix-command-numbering-conflict-resolution.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/rfcs/RFC-020-fix-command-numbering-conflict-resolution.md) · mirror, do not edit here</sub>

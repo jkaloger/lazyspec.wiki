@@ -98,7 +98,7 @@ This is the same logic that exists today, just parameterized. Validation checks 
 
 **Unknown statuses** (present in a document but not in config) get `phase = "open"` and `color = "white"` by default. They load without error, just without semantic meaning. This is important for foreign documents that may use statuses you haven't mapped yet.
 
-**src/engine/document.rs** @ `3131a15` (Status)
+**src/engine/document.rs** @ `7b2e5ae` (Status)
 ```rust
 pub struct Status(String);
 ```
@@ -143,7 +143,7 @@ tags = []
 author = "unknown"
 ```
 
-**src/engine/config.rs** @ `3131a15` (TypeDef)
+**src/engine/config.rs** @ `7b2e5ae` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -595,7 +595,7 @@ The store's document loading pipeline changes minimally:
 
 Steps 3-6 are new. They slot into the existing `load_documents` path as a post-processing step on the parsed frontmatter, before the `Document` is constructed.
 
-**src/engine/store.rs** @ `3131a15` (Store)
+**src/engine/store.rs** @ `7b2e5ae` (Store)
 ```rust
 pub struct Store {
     pub(crate) root: PathBuf,
@@ -678,4 +678,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/rfcs/RFC-025-spec-kit-and-openspec-document-support.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-025-spec-kit-and-openspec-document-support.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-025-spec-kit-and-openspec-document-support.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/rfcs/RFC-025-spec-kit-and-openspec-document-support.md) · mirror, do not edit here</sub>

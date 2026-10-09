@@ -42,18 +42,24 @@
    - When the file watcher fires for a non-doc file (could be a referenced source file): clear entire cache (conservative approach, since we don't track which refs point where).
    - File: `src/tui/mod.rs`
 
-6. **Update `./skills/build/SKILL.md` with **guidance**** @ `3131a15`
+6. **Update `./skills/build/SKILL.md` with **guidance**** @ `7b2e5ae`
 ```
-commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
+commit 7b2e5aefa606dfdc8cabcaad7c42df392818436b
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Mon Oct 5 19:15:35 2026 +1100
+Date:   Wed Oct 7 16:57:39 2026 +1100
 
-    docs: stories and RFC for remaining hydra adoption asks
+    fix(tui): resolve bundle parts before pushing an external edit (BUG-039)
     
-    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
-    STORY-301 show inverse relations, STORY-302 list attribute kind,
-    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
-    workflow packs ship seed documents.
+    Editing a part row with `e` handed its path to every backend push arm.
+    Parts have no frontmatter and no store.docs entry, so the arms failed
+    with "document not found in store" / "no frontmatter found" and the
+    TUI raised a Conflict overlay on every part save.
+    
+    The arms now share resolve_edited_doc, which maps the path to its
+    bundle root and checks the backend before reading the body. git-ref
+    re-commits the whole doc as before; github-issues and clickup-tasks
+    skip part edits, since pushing one part as the body would clobber
+    the remote.
 
 ```
    - In the implementer prompt section, add a note about `@ref` directives:
@@ -62,18 +68,24 @@ Date:   Mon Oct 5 19:15:35 2026 +1100
      - CLI: `lazyspec show -e <id>` to see expanded output
    - File: `skills/build/SKILL.md`
 
-7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `3131a15`
+7. **Update `./skills/write-rfc/SKILL.md` with expanded **docs**** @ `7b2e5ae`
 ```
-commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
+commit 7b2e5aefa606dfdc8cabcaad7c42df392818436b
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Mon Oct 5 19:15:35 2026 +1100
+Date:   Wed Oct 7 16:57:39 2026 +1100
 
-    docs: stories and RFC for remaining hydra adoption asks
+    fix(tui): resolve bundle parts before pushing an external edit (BUG-039)
     
-    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
-    STORY-301 show inverse relations, STORY-302 list attribute kind,
-    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
-    workflow packs ship seed documents.
+    Editing a part row with `e` handed its path to every backend push arm.
+    Parts have no frontmatter and no store.docs entry, so the arms failed
+    with "document not found in store" / "no frontmatter found" and the
+    TUI raised a Conflict overlay on every part save.
+    
+    The arms now share resolve_edited_doc, which maps the path to its
+    bundle root and checks the backend before reading the body. git-ref
+    re-commits the whole doc as before; github-issues and clickup-tasks
+    skip part edits, since pushing one part as the body would clobber
+    the remote.
 
 ```
    - Expand the existing `@ref` mention (around line 88-91) to include:
@@ -126,4 +138,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/iterations/ITERATION-055-tui-async-ref-expansion-and-skill-updates.md) · mirror, do not edit here</sub>

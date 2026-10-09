@@ -104,4 +104,4 @@ Tradeoff: these are manual tests. They sacrifice Fast and Deterministic for Pred
 
 ---
 
-<sub>Source: [docs/iterations/ITERATION-137-tui-event-loop-stale-cache-after-gh-edit-and-keystroke-leakage-during-editor.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-137-tui-event-loop-stale-cache-after-gh-edit-and-keystroke-leakage-during-editor.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-137-tui-event-loop-stale-cache-after-gh-edit-and-keystroke-leakage-during-editor.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/iterations/ITERATION-137-tui-event-loop-stale-cache-after-gh-edit-and-keystroke-leakage-during-editor.md) · mirror, do not edit here</sub>

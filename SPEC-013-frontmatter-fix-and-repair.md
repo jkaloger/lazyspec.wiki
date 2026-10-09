@@ -19,7 +19,7 @@ The `lazyspec fix` command repairs broken or incomplete frontmatter and resolves
 
 ## Entry Point and Output Shape
 
-**src/cli/fix.rs** @ `3131a15` (run)
+**src/cli/fix.rs** @ `7b2e5ae` (run)
 ```rust
 pub fn run(
     root: &Path,
@@ -108,7 +108,7 @@ Both flat files and subfolder documents (where the document is `index.md` inside
 
 ## Renumber Subcommand
 
-**src/cli/fix.rs** @ `3131a15` (run_renumber)
+**src/cli/fix.rs** @ `7b2e5ae` (run_renumber)
 ```rust
 pub fn run_renumber(
     root: &Path,
@@ -198,7 +198,7 @@ pub fn run_renumber(
 
 A separate `fix renumber` subcommand converts all documents of a given type between numbering formats. It supports two formats: `incremental` (zero-padded three-digit numbers) and `sqids` (short hash-like IDs derived from the document's original number and a salt). The renumber operation also triggers reference cascade for every renamed document, and scans for external references that could not be auto-updated.
 
-**src/cli/fix/renumber.rs** @ `3131a15` (scan_external_references)
+**src/cli/fix/renumber.rs** @ `7b2e5ae` (scan_external_references)
 ```rust
 pub fn scan_external_references(
     root: &Path,
@@ -267,7 +267,7 @@ Duplicate IDs affect more than just the fix command. When `resolve_shorthand` en
 
 The validation engine also participates: `validate_full` groups documents by extracted ID and emits a `DuplicateId` error for any ID shared by two or more documents. Documents with `validate_ignore: true` are excluded from this grouping. This diagnostic appears in both human-readable and JSON validation output.
 
-**src/engine/validation.rs** @ `3131a15` (ValidationIssue)
+**src/engine/validation.rs** @ `7b2e5ae` (ValidationIssue)
 ```rust
 pub enum ValidationIssue {
     BrokenLink {
@@ -458,4 +458,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-013-frontmatter-fix-and-repair.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/specs/SPEC-013-frontmatter-fix-and-repair.md) · mirror, do not edit here</sub>

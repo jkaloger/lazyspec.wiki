@@ -29,7 +29,7 @@ The command does not load the Store. It only needs the parsed `Config` to look u
 
 The doc type string is matched against `config.documents.types` by name. If no match is found, the error message lists all valid type names. The type definition carries the target directory, prefix, numbering strategy, and a `subdirectory` flag.
 
-**src/engine/config.rs** @ `3131a15` (TypeDef)
+**src/engine/config.rs** @ `7b2e5ae` (TypeDef)
 ```rust
 pub struct TypeDef {
     /// The type's canonical singular name, used as its identifier in commands,
@@ -162,7 +162,7 @@ pub struct TypeDef {
 
 Each type definition declares a `NumberingStrategy`: `Incremental`, `Sqids`, or `Reserved`. The `run()` function dispatches on this enum before calling `resolve_filename`.
 
-**src/engine/config.rs** @ `3131a15` (NumberingStrategy)
+**src/engine/config.rs** @ `7b2e5ae` (NumberingStrategy)
 ```rust
 pub enum NumberingStrategy {
     #[default]
@@ -174,7 +174,7 @@ pub enum NumberingStrategy {
 
 For `Incremental`, no pre-computation occurs. The `resolve_filename` function scans the target directory for existing files with the type prefix and picks `max + 1`.
 
-**src/engine/template.rs** @ `3131a15` (next_number)
+**src/engine/template.rs** @ `7b2e5ae` (next_number)
 ```rust
 pub fn next_number(dir: &Path, prefix: &str) -> u32 {
     let mut max = 0u32;
@@ -199,7 +199,7 @@ pub fn next_number(dir: &Path, prefix: &str) -> u32 {
 
 For `Sqids`, the sqids config (salt, min_length) is passed through to `resolve_filename`, which calls `next_sqids_id`. That function encodes the current Unix timestamp via the sqids crate, checks for filename collisions in the directory, and increments the input until no collision exists. All sqids IDs are lowercased.
 
-**src/engine/template.rs** @ `3131a15` (next_sqids_id)
+**src/engine/template.rs** @ `7b2e5ae` (next_sqids_id)
 ```rust
 pub fn next_sqids_id(
     dir: &Path,
@@ -229,7 +229,7 @@ pub fn next_sqids_id(
 
 For `Reserved`, the command calls `reserve_next` before resolving the filename. This function queries the remote for existing reservation refs under `refs/reservations/{PREFIX}/*`, picks `max(remote_max, local_max) + 1`, creates a local ref, and atomically pushes it. If the push is rejected (another reservation claimed that number), the local ref is cleaned up, the candidate is incremented, and the push is retried up to `max_retries` times (default 5). Once reserved, the number is formatted according to `ReservedFormat` -- either zero-padded incremental (`{:03}`) or sqids-encoded -- and passed to `resolve_filename` as a pre-computed ID. The template layer never touches git.
 
-**src/engine/reservation.rs** @ `3131a15` (reserve_next)
+**src/engine/reservation.rs** @ `7b2e5ae` (reserve_next)
 ```rust
 pub fn reserve_next(
     repo_root: &Path,
@@ -286,7 +286,7 @@ pub fn reserve_next(
 }
 ```
 
-**src/engine/config.rs** @ `3131a15` (ReservedFormat)
+**src/engine/config.rs** @ `7b2e5ae` (ReservedFormat)
 ```rust
 pub enum ReservedFormat {
     Incremental,
@@ -298,7 +298,7 @@ pub enum ReservedFormat {
 
 `resolve_filename` applies the naming pattern from config (e.g. `{type}-{n:03}-{title}.md`), substituting `{type}` (uppercased), `{title}` (slugified), `{date}`, and `{n}`/`{n:03}`. When a pre-computed ID is provided, it replaces both `{n}` and `{n:03}` directly. When no number placeholder exists in the pattern, numbering is skipped entirely.
 
-**src/engine/template.rs** @ `3131a15` (resolve_filename)
+**src/engine/template.rs** @ `7b2e5ae` (resolve_filename)
 ```rust
 pub fn resolve_filename(
     pattern: &str,
@@ -365,7 +365,7 @@ When `type_def.subdirectory` is true, the command creates a directory named afte
 
 `run_json` wraps `run`, reads the created file back, parses its frontmatter into `DocMeta`, and serializes it as pretty-printed JSON. The path in the output is relative to the repo root.
 
-**src/cli/create.rs** @ `3131a15` (run_json)
+**src/cli/create.rs** @ `7b2e5ae` (run_json)
 ```rust
 pub fn run_json(
     root: &Path,
@@ -400,7 +400,7 @@ The `reservations` subcommand provides `list` and `prune` for managing remote re
 
 `run_list` calls `list_reservations`, which runs `git ls-remote --refs {remote} refs/reservations/*` and parses each line into a `Reservation` struct (prefix, number, ref_path). Human output is tab-separated; `--json` produces a JSON array.
 
-**src/cli/reservations.rs** @ `3131a15` (run_list)
+**src/cli/reservations.rs** @ `7b2e5ae` (run_list)
 ```rust
 pub fn run_list(repo_root: &Path, config: &Config, json: bool) -> Result<()> {
     let Some(reserved_config) = config.documents.reserved.as_ref() else {
@@ -425,7 +425,7 @@ pub fn run_list(repo_root: &Path, config: &Config, json: bool) -> Result<()> {
 
 `run_prune` fetches all reservations, then for each one formats the number (using `ReservedFormat` dispatch) and checks whether a matching document exists in the local store by looking for `{PREFIX}-{formatted_number}` in any document path. Reservations with a local match are pruned (the remote ref is deleted via `git push --delete`). Those without a match are reported as orphans. `--dry-run` previews the actions without deleting. JSON output groups results into `pruned`, `orphaned`, and `errors` arrays.
 
-**src/cli/reservations.rs** @ `3131a15` (run_prune)
+**src/cli/reservations.rs** @ `7b2e5ae` (run_prune)
 ```rust
 pub fn run_prune(
     repo_root: &Path,
@@ -574,4 +574,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/specs/SPEC-009-document-creation.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-009-document-creation.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-009-document-creation.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/specs/SPEC-009-document-creation.md) · mirror, do not edit here</sub>

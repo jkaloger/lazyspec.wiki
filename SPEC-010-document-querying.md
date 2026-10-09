@@ -15,7 +15,7 @@ The `show` command displays a single document resolved by shorthand ID or litera
 
 When multiple documents match an unqualified shorthand (e.g. two documents whose canonical name starts with the same prefix), the resolver returns an `Ambiguous` error. The human output lists each matching path and asks the user to be more specific. The JSON output returns a structured `ambiguous_id` error object with the matching paths.
 
-**src/engine/store.rs** @ `3131a15` (ResolveError)
+**src/engine/store.rs** @ `7b2e5ae` (ResolveError)
 ```rust
 pub enum ResolveError {
     NotFound(String),
@@ -25,7 +25,7 @@ pub enum ResolveError {
 
 The display layout renders a title box, then a metadata line (type, status, author), optional tags, and an optional parent reference. A horizontal separator divides the header from the body. If the document has children (folder-based child documents), a "Children" section is appended listing each child's title and qualified shorthand.
 
-**src/cli/show.rs** @ `3131a15` (run)
+**src/cli/show.rs** @ `7b2e5ae` (run)
 ```rust
 pub fn run(out: &mut dyn std::io::Write, store: &Store, id: &str, args: ShowArgs) -> Result<()> {
     let doc = match resolve_shorthand_or_path(store, id) {
@@ -146,7 +146,7 @@ pub fn run(out: &mut dyn std::io::Write, store: &Store, id: &str, args: ShowArgs
 
 Body content is either raw or expanded. When `-e` / `--expand-references` is passed, `@ref` directives in the body are resolved inline via `RefExpander`, with each expansion truncated to `--max-ref-lines` lines (default 25). Without the flag, `@ref` directives appear as-is.
 
-**src/engine/refs.rs** @ `3131a15` (RefExpander)
+**src/engine/refs.rs** @ `7b2e5ae` (RefExpander)
 ```rust
 pub struct RefExpander {
     pub(crate) root: PathBuf,
@@ -156,7 +156,7 @@ pub struct RefExpander {
 
 JSON output uses `doc_to_json_with_family`, which includes parent and children metadata alongside the standard document fields. The body is added as a string field, respecting the same expand/raw toggle.
 
-**src/cli/json.rs** @ `3131a15` (doc_to_json_with_family)
+**src/cli/json.rs** @ `7b2e5ae` (doc_to_json_with_family)
 ```rust
 pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
     let mut json = doc_to_json(doc);
@@ -202,7 +202,7 @@ pub fn doc_to_json_with_family(doc: &DocMeta, store: &Store) -> Value {
 
 The `list` command retrieves all documents from the store, applies optional `--type` and `--status` filters, and sorts by date ascending (with path as tiebreaker).
 
-**src/cli/list.rs** @ `3131a15` (run)
+**src/cli/list.rs** @ `7b2e5ae` (run)
 ```rust
 pub fn run(store: &Store, doc_type: Option<&str>, status: Option<&str>, json: bool) {
     let mut docs = store.list(&build_filter(doc_type, status));
@@ -238,7 +238,7 @@ pub fn run(store: &Store, doc_type: Option<&str>, status: Option<&str>, json: bo
 
 Filtering is handled by constructing a `Filter` struct with optional `doc_type` and `status` fields. The store's `list` method applies these predicates over its document map.
 
-**src/engine/store.rs** @ `3131a15` (Filter)
+**src/engine/store.rs** @ `7b2e5ae` (Filter)
 ```rust
 pub struct Filter {
     pub doc_type: Option<DocType>,
@@ -249,7 +249,7 @@ pub struct Filter {
 
 Results are sorted via `DocMeta::sort_by_date`, which orders oldest-first and breaks ties lexicographically by path.
 
-**src/engine/document.rs** @ `3131a15` (sort_by_date)
+**src/engine/document.rs** @ `7b2e5ae` (sort_by_date)
 ```rust
 pub fn sort_by_date(a: &DocMeta, b: &DocMeta) -> std::cmp::Ordering {
         a.date.cmp(&b.date).then_with(|| a.path.cmp(&b.path))
@@ -262,7 +262,7 @@ For human output, each document renders as a `doc_card` (type badge, title, stat
 
 The `search` command performs case-insensitive substring matching across three fields in priority order: title, tags, then body. A document appears at most once in results; the first matching field wins.
 
-**src/cli/search.rs** @ `3131a15` (run)
+**src/cli/search.rs** @ `7b2e5ae` (run)
 ```rust
 pub fn run(store: &Store, query: &str, doc_type: Option<&str>, json: bool, fs: &dyn FileSystem) {
     let mut results = store.search(query, fs);
@@ -276,7 +276,7 @@ pub fn run(store: &Store, query: &str, doc_type: Option<&str>, json: bool, fs: &
 }
 ```
 
-**src/engine/store.rs** @ `3131a15` (search)
+**src/engine/store.rs** @ `7b2e5ae` (search)
 ```rust
 pub fn search(&self, query: &str, fs: &dyn FileSystem) -> Vec<SearchResult<'_>> {
         let pattern = Pattern::parse(query, CaseMatching::Ignore, Normalization::Smart);
@@ -322,7 +322,7 @@ Title matches use the full title as the snippet. Tag matches use the matched tag
 
 Results are sorted by date (same ordering as `list`). An optional `--type` filter narrows results after the search completes, retaining only documents of the specified type.
 
-**src/cli/search.rs** @ `3131a15` (filter_results)
+**src/cli/search.rs** @ `7b2e5ae` (filter_results)
 ```rust
 fn filter_results<'a>(results: &mut Vec<SearchResult<'a>>, doc_type: Option<&str>) {
     if let Some(dt) = doc_type {
@@ -337,4 +337,4 @@ Human output renders each result as a `doc_card` annotated with the match field 
 
 ---
 
-<sub>Source: [docs/specs/SPEC-010-document-querying.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/specs/SPEC-010-document-querying.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/specs/SPEC-010-document-querying.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/specs/SPEC-010-document-querying.md) · mirror, do not edit here</sub>

@@ -153,4 +153,4 @@ README, `--help`, and JSON-schema updates are acceptance criteria on whichever s
 - 🟢 [[ADR-035|ADR-035-a-traversal-row-suppresses-the-relationship-s-global-marker-for-both-roles]] A traversal row suppresses the relationship's global marker for both roles
 - 🟢 [[RFC-042|RFC-042-unopinionated-document-types-and-relationships]] Unopinionated document types and relationships
 
-<sub>Source: [docs/rfcs/RFC-067-consolidated-edge-table-for-the-document-dag.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/rfcs/RFC-067-consolidated-edge-table-for-the-document-dag.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/rfcs/RFC-067-consolidated-edge-table-for-the-document-dag.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/rfcs/RFC-067-consolidated-edge-table-for-the-document-dag.md) · mirror, do not edit here</sub>

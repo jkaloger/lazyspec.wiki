@@ -54,18 +54,24 @@ The function iterates every document in `store.all_docs()` and for each:
 
 1. **Related entries** -- read the file, parse frontmatter YAML as `serde_yaml::Value`, walk the `related` sequence. For each mapping value that contains `old_path` as a substring, record a `ReferenceUpdate { field: "related", .. }` and replace the substring with `new_path` in the YAML value. If any replacements occurred and `!dry_run`, rewrite the frontmatter using the pattern from `rewrite_frontmatter`.
 
-2. **Body **directives**** @ `3131a15`
+2. **Body **directives**** @ `7b2e5ae`
 ```
-commit 3131a15d43616fcdda062f3d8f3af8bd6fac63b5
+commit 7b2e5aefa606dfdc8cabcaad7c42df392818436b
 Author: Jack Kaloger <jkaloger@users.noreply.github.com>
-Date:   Mon Oct 5 19:15:35 2026 +1100
+Date:   Wed Oct 7 16:57:39 2026 +1100
 
-    docs: stories and RFC for remaining hydra adoption asks
+    fix(tui): resolve bundle parts before pushing an external edit (BUG-039)
     
-    STORY-299 author falls back to git user.name, STORY-300 hook run --to,
-    STORY-301 show inverse relations, STORY-302 list attribute kind,
-    STORY-303 info severity, STORY-304 reviewed is not approval, RFC-076
-    workflow packs ship seed documents.
+    Editing a part row with `e` handed its path to every backend push arm.
+    Parts have no frontmatter and no store.docs entry, so the arms failed
+    with "document not found in store" / "no frontmatter found" and the
+    TUI raised a Conflict overlay on every part save.
+    
+    The arms now share resolve_edited_doc, which maps the path to its
+    bundle root and checks the backend before reading the body. git-ref
+    re-commits the whole doc as before; github-issues and clickup-tasks
+    skip part edits, since pushing one part as the body would clobber
+    the remote.
 
 ``` -- use `regex::Regex` with `refs::REF_PATTERN` to find `@ref` matches in the body. For each match whose path component contains `old_path` as a substring, record a `ReferenceUpdate { field: "body", .. }` and replace the old path substring with `new_path` in the body text. If any replacements occurred and `!dry_run`, write the full file back (frontmatter + updated body).
 
@@ -137,4 +143,4 @@ graph LR
 
 </details>
 
-<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/3131a15d43616fcdda062f3d8f3af8bd6fac63b5/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>
+<sub>Source: [docs/iterations/ITERATION-062-reference-cascade.md](https://github.com/jkaloger/lazyspec/blob/7b2e5aefa606dfdc8cabcaad7c42df392818436b/docs/iterations/ITERATION-062-reference-cascade.md) · mirror, do not edit here</sub>
